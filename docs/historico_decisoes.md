@@ -12413,3 +12413,26 @@ push da `main` é o deploy e o site só anuncia o xadrez quando o app estiver no
   ou sete linhas.
 - *Desenhar no Claude Design antes:* como em 11/11, só peças que o site já tinha; a única mudança de
   arranjo é a grade 3 + 2, perguntada ao dono junto com a página local.
+
+## 2026-12-01 — Alemão e francês no backend (spec 013 do app, bloco D)
+
+**Contexto.** A 1.6.1 do app ganha o alemão e o francês. O backend escrevia a lista
+"pt, en, es" em sete lugares, e um idioma esquecido num dicionário cairia calado em
+português ou no inglês.
+
+**Decisão.** Uma fonte única, `api/nucleo/idiomas.py` (`IdiomaSuportado`,
+`IDIOMAS_DO_APP`), com cinco idiomas; perfil, aceite legal, `Accept-Language`, tópicos
+de notificação, envio por tópico, página de baixar e frases da reação derivam dela. As
+frases e a página de `de`/`fr` nascem como cópia do inglês (a tradução é a T076/T077). A
+mudança é aditiva: `pt`, `en` e `es` respondem como antes. Os selos da App Store e do
+Google Play só existem em pt, en e es (`IDIOMAS_COM_SELO`): a página em alemão e em
+francês usa os selos em inglês. A `legal/1.0/` não mudou, travada por SHA-256
+(`test_legal_1_0_imutavel.py`); a 1.1 e o `api/legal/rotas.py` ficam para a T116.
+
+**Alternativas consideradas.** Derivar cada lista da outra sem módulo novo (recusado: o
+`Literal` é o que dá o 422 com a lista dos aceitos, e precisa de um dono só).
+
+**Observação.** Quatro testes antigos usavam `de`/`fr` como "idioma que não temos" ou
+fixavam os três tópicos (`test_dependencias`, `test_site`, `test_notificacoes`,
+`test_notificacao_de_reacao`): só essas linhas mudaram (o italiano no lugar de `de`/`fr`,
+e os cinco tópicos). A suíte inteira: 5.584 passaram, 41 pulados.

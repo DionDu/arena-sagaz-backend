@@ -200,7 +200,7 @@ TIPO_DO_PUSH = "reacao_desafio"
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# 2. O texto - funcoes puras, nos tres idiomas
+# 2. O texto - funcoes puras, nos idiomas do app
 # ═══════════════════════════════════════════════════════════════════════════
 
 #: Titulo e corpo, por idioma. `{quantas}` e o unico substituivel.
@@ -245,6 +245,22 @@ FRASES: dict[str, dict[str, str]] = {
         "uma": "1 persona reaccionó a tu solución.",
         "varias": "{quantas} personas reaccionaron a tu solución.",
     },
+    # Alemao e frances ainda em ingles (copia): a traducao e a tarefa T076 da
+    # spec 013.
+    "de": {
+        "titulo_hoje": "The challenge you solved today",
+        "titulo_ontem": "The challenge you solved yesterday",
+        "titulo_anteontem": "The challenge you solved the day before yesterday",
+        "uma": "1 person reacted to your solution.",
+        "varias": "{quantas} people reacted to your solution.",
+    },
+    "fr": {
+        "titulo_hoje": "The challenge you solved today",
+        "titulo_ontem": "The challenge you solved yesterday",
+        "titulo_anteontem": "The challenge you solved the day before yesterday",
+        "uma": "1 person reacted to your solution.",
+        "varias": "{quantas} people reacted to your solution.",
+    },
 }
 
 #: `{dias desde a resolucao: chave do titulo}`.
@@ -265,7 +281,7 @@ def texto_da_notificacao(
         quantas: quantas **pessoas** reagiram. ⚠️ Pessoas, ⛔ nao toques: a troca
             de reacao e um `UPDATE` na mesma linha (`un001_reacao`), entao contar
             linhas e contar gente.
-        idioma: o `co_idioma` do aparelho (`pt`, `en`, `es`). Desconhecido cai em
+        idioma: o `co_idioma` do aparelho (um idioma do app). Desconhecido cai em
             [IDIOMA_DE_RESERVA].
         quando: `hoje`, `ontem` ou `anteontem` - um valor de [QUANDO_POR_DIAS],
             calculado por [quando_foi_resolvido].

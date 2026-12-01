@@ -14,6 +14,8 @@ import html
 import re
 from urllib.parse import quote
 
+from api.nucleo.idiomas import IDIOMAS_DO_APP
+
 # ── As duas lojas ────────────────────────────────────────────────────────────
 #
 # Endereços https, e não `itms-apps://` nem `market://`: nos dois sistemas o https
@@ -131,16 +133,23 @@ def loja_para(user_agent: str | None) -> str | None:
 
 # ── Idioma da página de escolha ──────────────────────────────────────────────
 
-IDIOMAS = ("pt", "en", "es")
+IDIOMAS = IDIOMAS_DO_APP
 IDIOMA_PADRAO = "pt"
+
+# Os idiomas que têm o selo oficial da App Store e do Google Play em
+# `site/img/` (a imagem vem com o texto desenhado). Quem não tem, mostra o selo
+# em inglês, para a página não ficar com imagem quebrada. Um selo novo entra aqui
+# junto com o arquivo.
+IDIOMAS_COM_SELO = ("pt", "en", "es")
+IDIOMA_DO_SELO_DE_RESERVA = "en"
 
 
 def escolher_idioma(accept_language: str | None) -> str:
-    """Escolhe pt, en ou es a partir do cabeçalho ``Accept-Language``.
+    """Escolhe um idioma do app a partir do cabeçalho ``Accept-Language``.
 
     O cabeçalho é uma lista em ordem de preferência, cada item com um peso
     opcional ``q`` (de 0 a 1; sem ``q`` vale 1). Exemplo de um navegador em
-    francês que também lê inglês: ``fr-FR,fr;q=0.9,en;q=0.5`` → aqui dá ``en``,
+    italiano que também lê inglês: ``it-IT,it;q=0.9,en;q=0.5`` → aqui dá ``en``,
     o primeiro idioma da lista que nós temos.
 
     Só a parte antes do hífen conta (``pt-BR`` e ``pt-PT`` são ``pt``; ``es-419``
@@ -193,6 +202,22 @@ TEXTOS = {
         "alt_play": "Disponible en Google Play",
         "link_site": "Conocer Arena Sagaz",
     },
+    # Alemão e francês ainda em inglês (cópia): a tradução é a tarefa T077 da
+    # spec 013.
+    "de": {
+        "titulo": "Get Sharp Arena",
+        "descricao": "Checkers, Tic Tac Toe, Dots and Boxes and Four in a Row against four rivals. Pick your phone's store:",
+        "alt_apple": "Download on the App Store",
+        "alt_play": "Get it on Google Play",
+        "link_site": "Discover Sharp Arena",
+    },
+    "fr": {
+        "titulo": "Get Sharp Arena",
+        "descricao": "Checkers, Tic Tac Toe, Dots and Boxes and Four in a Row against four rivals. Pick your phone's store:",
+        "alt_apple": "Download on the App Store",
+        "alt_play": "Get it on Google Play",
+        "link_site": "Discover Sharp Arena",
+    },
 }
 
 
@@ -212,6 +237,9 @@ def montar_pagina(modelo: str, idioma: str, origem: str | None = None) -> str:
     valores = {
         **TEXTOS[idioma],
         "idioma": idioma,
+        "idioma_selo": (
+            idioma if idioma in IDIOMAS_COM_SELO else IDIOMA_DO_SELO_DE_RESERVA
+        ),
         "loja_apple": com_origem(LOJA_APPLE, origem),
         "loja_play": com_origem(LOJA_PLAY, origem),
     }

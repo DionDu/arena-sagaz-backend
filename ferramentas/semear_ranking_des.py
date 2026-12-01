@@ -37,6 +37,12 @@ import sys
 from pathlib import Path
 
 RAIZ_BACKEND = Path(__file__).resolve().parents[1]
+# Rodado como script, o Python só enxerga a pasta `ferramentas/`: a raiz do
+# backend entra no caminho para o pacote `api` poder ser importado.
+sys.path.insert(0, str(RAIZ_BACKEND))
+
+from api.nucleo.idiomas import IDIOMAS_DO_APP  # noqa: E402
+
 AMBIENTES_ENV = RAIZ_BACKEND.parent / "debug-bancos" / "ambientes.env"
 
 # O console do Windows abre em cp1252, que não sabe escrever emoji nem "→": sem
@@ -281,7 +287,7 @@ async def semear(conn, quantos: int, minha_posicao: int) -> None:
             apelido,
             # Maior de 13 — senão a VIEW o esconde do placar (`ic_publico`).
             _nascimento_adulto(),
-            random.choice(["pt", "en", "es"]),
+            random.choice(IDIOMAS_DO_APP),
         )
         await conn.execute(
             """

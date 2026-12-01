@@ -9,6 +9,8 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
+from api.nucleo.idiomas import IdiomaSuportado
+
 # Categorias válidas de preferência (espelham o data-model e o app). `Literal`
 # faz o Pydantic recusar (422) qualquer valor fora desta lista.
 #
@@ -117,7 +119,7 @@ class BroadcastRequest(BaseModel):
     corpo: str = Field(min_length=1, max_length=500)
     # `Literal` em vez de `str`: um valor errado vira 422 com a lista dos
     # aceitos, em vez de um envio bem-sucedido para um tópico sem ninguém.
-    idioma: Optional[Literal["pt", "en", "es"]] = None
+    idioma: Optional[IdiomaSuportado] = None
     # Faixa real dos fusos do mundo (UTC-12 a UTC+14), em passos de 15 minutos —
     # o menor passo que existe em fuso oficial. A validação é por FAIXA, e não
     # por lista fechada: quem manda o offset é o relógio do aparelho, e uma lista

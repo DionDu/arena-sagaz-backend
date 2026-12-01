@@ -11,10 +11,12 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-# Idiomas suportados pelo app (espelha IDIOMAS_SUPORTADOS em nucleo/dependencias).
-# `Literal` faz o Pydantic recusar (422) qualquer valor fora desta lista, em vez
-# de gravar lixo como "xx"/"zz" (NEG-04).
-IdiomaSuportado = Literal["pt", "en", "es"]
+from api.nucleo.idiomas import IdiomaSuportado
+
+# Os idiomas do app vêm da fonte única (`api/nucleo/idiomas.py`); o nome
+# `IdiomaSuportado` continua exportado aqui para os chamadores deste módulo. O
+# `Literal` faz o Pydantic recusar (422) qualquer valor fora da lista, em vez de
+# gravar lixo como "xx"/"zz" (NEG-04).
 # Documentos legais que aceitam registro de aceite (NEG-04).
 DocumentoLegal = Literal["termos", "privacidade"]
 
@@ -110,7 +112,7 @@ class AceiteLegalRequest(BaseModel):
 
     co_documento: DocumentoLegal  # "termos" | "privacidade" (NEG-04)
     co_versao: str = Field(max_length=20)  # ex.: "1.0"
-    co_idioma: IdiomaSuportado  # "pt" | "en" | "es" (NEG-04)
+    co_idioma: IdiomaSuportado  # um dos idiomas do app (NEG-04)
 
 
 class AceiteLegalResposta(BaseModel):

@@ -16,14 +16,15 @@ from typing import Optional
 from fastapi import Header
 
 from api.nucleo.excecoes import ErroNegocio, ErroNaoAutorizado
+from api.nucleo.idiomas import IDIOMAS_DO_APP
 from api.nucleo.seguranca_firebase import IdentidadeFirebase, obter_verificador
 
 # Plataformas aceitas no cabeçalho `X-Platform` (a diretriz de versionamento da
 # API exige android/ios; aceitamos "web" para o ambiente de desenvolvimento).
 PLATAFORMAS_VALIDAS = {"android", "ios", "web"}
 
-# Idiomas suportados pelo app (o resto cai no padrão pt).
-IDIOMAS_SUPORTADOS = {"pt", "en", "es"}
+# Idiomas suportados pelo app (o resto cai no padrão pt). Saem da fonte única.
+IDIOMAS_SUPORTADOS = frozenset(IDIOMAS_DO_APP)
 
 
 async def usuario_atual(
@@ -84,7 +85,7 @@ class ContextoRequisicao:
 
     versao_app: str
     plataforma: str  # android | ios | web
-    idioma: str  # pt | en | es
+    idioma: str  # um de IDIOMAS_DO_APP
 
 
 def _idioma_principal(accept_language: Optional[str]) -> str:
