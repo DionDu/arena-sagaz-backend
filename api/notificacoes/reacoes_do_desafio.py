@@ -245,21 +245,22 @@ FRASES: dict[str, dict[str, str]] = {
         "uma": "1 persona reaccionó a tu solución.",
         "varias": "{quantas} personas reaccionaron a tu solución.",
     },
-    # Alemao e frances ainda em ingles (copia): a traducao e a tarefa T076 da
-    # spec 013.
+    # Alemao e frances (spec 013, T076). "du" e "tu", como o resto do app. No
+    # frances o texto nao tem "? ! : ;", entao o espaco que nao quebra (U+00A0)
+    # nao aparece aqui - se um dia aparecer, o cadeado o exige.
     "de": {
-        "titulo_hoje": "The challenge you solved today",
-        "titulo_ontem": "The challenge you solved yesterday",
-        "titulo_anteontem": "The challenge you solved the day before yesterday",
-        "uma": "1 person reacted to your solution.",
-        "varias": "{quantas} people reacted to your solution.",
+        "titulo_hoje": "Die Aufgabe, die du heute gelöst hast",
+        "titulo_ontem": "Die Aufgabe, die du gestern gelöst hast",
+        "titulo_anteontem": "Die Aufgabe, die du vorgestern gelöst hast",
+        "uma": "1 Person hat auf deine Lösung reagiert.",
+        "varias": "{quantas} Personen haben auf deine Lösung reagiert.",
     },
     "fr": {
-        "titulo_hoje": "The challenge you solved today",
-        "titulo_ontem": "The challenge you solved yesterday",
-        "titulo_anteontem": "The challenge you solved the day before yesterday",
-        "uma": "1 person reacted to your solution.",
-        "varias": "{quantas} people reacted to your solution.",
+        "titulo_hoje": "Le défi que tu as résolu aujourd’hui",
+        "titulo_ontem": "Le défi que tu as résolu hier",
+        "titulo_anteontem": "Le défi que tu as résolu avant-hier",
+        "uma": "1 personne a réagi à ta solution.",
+        "varias": "{quantas} personnes ont réagi à ta solution.",
     },
 }
 

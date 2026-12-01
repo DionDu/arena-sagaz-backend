@@ -74,3 +74,25 @@ def test_todo_idioma_tem_as_frases_da_reacao():
     for idioma in IDIOMAS_DO_APP:
         assert idioma in FRASES, idioma
         assert FRASES[idioma].keys() == FRASES["pt"].keys(), idioma
+
+
+@pytest.mark.parametrize("idioma", ["de", "fr"])
+def test_a_frase_da_reacao_nao_e_a_copia_do_ingles(idioma: str):
+    """A T076 (spec 013): até ela, `de` e `fr` repetiam o inglês."""
+    for chave, texto in FRASES[idioma].items():
+        assert texto != FRASES["en"][chave], (idioma, chave)
+
+
+def test_a_frase_em_frances_respeita_o_espaco_que_nao_quebra():
+    """Em francês, `? ! : ;` levam antes o espaço que não quebra (U+00A0). Hoje
+    as frases não têm essa pontuação; o cadeado vale para quando tiverem."""
+    for chave, texto in FRASES["fr"].items():
+        for sinal in "?!:;":
+            assert f" {sinal}" not in texto, (chave, sinal)
+
+
+def test_os_marcadores_das_frases_novas_continuam_inteiros():
+    """`{quantas}` é o único substituível: sem ele, o número não chegaria."""
+    for idioma in ("de", "fr"):
+        assert "{quantas}" in FRASES[idioma]["varias"], idioma
+        assert "{quantas}" not in FRASES[idioma]["uma"], idioma

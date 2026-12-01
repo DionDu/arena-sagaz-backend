@@ -195,21 +195,22 @@ TEXTOS = {
         "alt_play": "Disponible en Google Play",
         "link_site": "Conocer Arena Sagaz",
     },
-    # Alemão e francês ainda em inglês (cópia): a tradução é a tarefa T077 da
-    # spec 013.
+    # Alemão e francês (spec 013, T077). "du" e "tu"; a marca é "Sharp Arena" em
+    # alemão e "Arène Sagace" em francês (D-02). Os selos usam o texto oficial de
+    # cada loja. No francês, o " " é o espaço que não quebra antes do ":".
     "de": {
-        "titulo": "Get Sharp Arena",
-        "descricao": "Checkers, Tic Tac Toe, Dots and Boxes and Four in a Row against four rivals. Pick your phone's store:",
-        "alt_apple": "Download on the App Store",
-        "alt_play": "Get it on Google Play",
-        "link_site": "Discover Sharp Arena",
+        "titulo": "Hol dir Sharp Arena",
+        "descricao": "Dame, Tic Tac Toe, Käsekästchen und Vier in einer Reihe gegen vier Rivalen. Wähle den Store deines Handys:",
+        "alt_apple": "Laden im App Store",
+        "alt_play": "Jetzt bei Google Play",
+        "link_site": "Sharp Arena entdecken",
     },
     "fr": {
-        "titulo": "Get Sharp Arena",
-        "descricao": "Checkers, Tic Tac Toe, Dots and Boxes and Four in a Row against four rivals. Pick your phone's store:",
-        "alt_apple": "Download on the App Store",
-        "alt_play": "Get it on Google Play",
-        "link_site": "Discover Sharp Arena",
+        "titulo": "Télécharge Arène Sagace",
+        "descricao": "Dames, Morpion, Pipopipette et Quatre en ligne contre quatre rivaux. Choisis la boutique de ton téléphone :",
+        "alt_apple": "Télécharger dans l’App Store",
+        "alt_play": "Disponible sur Google Play",
+        "link_site": "Découvrir Arène Sagace",
     },
 }
 
