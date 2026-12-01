@@ -7,7 +7,7 @@
   (iPhone/Android, inclusive dentro do Instagram/Facebook/Threads) nunca vê esta
   página: leva um 302 direto para a loja (ver api/site/rotas.py).
 
-  É um MODELO: cada {{chave}} é preenchida no servidor por idioma (pt/en/es), em
+  É um MODELO: cada {{chave}} é preenchida no servidor por idioma do app, em
   api/site/baixar.py → montar_pagina. Nada de fonte embutida aqui, de propósito:
   a página tem de ser leve (quem chega aqui está a um toque de sair), então usa
   as fontes do sistema, na mesma família arredondada do site.
@@ -85,8 +85,8 @@
   <h1>{{titulo}}</h1>
   <p>{{descricao}}</p>
   <div class="lojas">
-    <a class="apple" id="linkApple" href="{{loja_apple}}"><img src="/img/appstore_{{idioma_selo}}.svg" alt="{{alt_apple}}" width="156" height="52"></a>
-    <a class="play" id="linkPlay" href="{{loja_play}}"><img src="/img/googleplay_{{idioma_selo}}.png" alt="{{alt_play}}" width="166" height="64"></a>
+    <a class="apple" id="linkApple" href="{{loja_apple}}"><img src="/img/appstore_{{idioma}}.svg" alt="{{alt_apple}}" width="156" height="52"></a>
+    <a class="play" id="linkPlay" href="{{loja_play}}"><img src="/img/googleplay_{{idioma}}.png" alt="{{alt_play}}" width="166" height="64"></a>
   </div>
   <a class="site" href="/">{{link_site}}</a>
 </main>

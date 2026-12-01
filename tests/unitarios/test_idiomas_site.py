@@ -38,21 +38,15 @@ def test_o_idioma_da_pagina(cabecalho: str, esperado: str):
 
 
 @pytest.mark.parametrize("idioma", IDIOMAS_DO_APP)
-def test_a_pagina_de_cada_idioma_tem_selos_que_existem(cliente: TestClient, idioma: str):
-    """O selo é uma imagem com o texto desenhado: sem arquivo, o inglês entra."""
+def test_a_pagina_de_cada_idioma_tem_os_selos_dele(cliente: TestClient, idioma: str):
+    """O selo é uma imagem com o texto desenhado: cada idioma tem o seu, oficial,
+    em `site/img/`. Um idioma novo sem os dois arquivos reprova aqui."""
     r = cliente.get(
         "/baixar",
         headers={"User-Agent": UA_COMPUTADOR, "Accept-Language": idioma},
     )
     assert f'<html lang="{idioma}"' in r.text
-    selo = idioma if idioma in baixar.IDIOMAS_COM_SELO else "en"
-    for nome in (f"appstore_{selo}.svg", f"googleplay_{selo}.png"):
+    for nome in (f"appstore_{idioma}.svg", f"googleplay_{idioma}.png"):
         assert f"/img/{nome}" in r.text
         assert (RAIZ / "site" / "img" / nome).is_file()
         assert cliente.get(f"/img/{nome}").status_code == 200
-
-
-def test_os_selos_declarados_estao_no_disco():
-    for idioma in baixar.IDIOMAS_COM_SELO:
-        assert (RAIZ / "site" / "img" / f"appstore_{idioma}.svg").is_file()
-        assert (RAIZ / "site" / "img" / f"googleplay_{idioma}.png").is_file()

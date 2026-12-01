@@ -12424,9 +12424,7 @@ português ou no inglês.
 `IDIOMAS_DO_APP`), com cinco idiomas; perfil, aceite legal, `Accept-Language`, tópicos
 de notificação, envio por tópico, página de baixar e frases da reação derivam dela. As
 frases e a página de `de`/`fr` nascem como cópia do inglês (a tradução é a T076/T077). A
-mudança é aditiva: `pt`, `en` e `es` respondem como antes. Os selos da App Store e do
-Google Play só existem em pt, en e es (`IDIOMAS_COM_SELO`): a página em alemão e em
-francês usa os selos em inglês. A `legal/1.0/` não mudou, travada por SHA-256
+mudança é aditiva: `pt`, `en` e `es` respondem como antes. A `legal/1.0/` não mudou, travada por SHA-256
 (`test_legal_1_0_imutavel.py`); a 1.1 e o `api/legal/rotas.py` ficam para a T116.
 
 **Alternativas consideradas.** Derivar cada lista da outra sem módulo novo (recusado: o
@@ -12436,3 +12434,17 @@ francês usa os selos em inglês. A `legal/1.0/` não mudou, travada por SHA-256
 fixavam os três tópicos (`test_dependencias`, `test_site`, `test_notificacoes`,
 `test_notificacao_de_reacao`): só essas linhas mudaram (o italiano no lugar de `de`/`fr`,
 e os cinco tópicos). A suíte inteira: 5.584 passaram, 41 pulados.
+
+## 2026-12-01 — Os selos das lojas em alemão e francês (spec 013 do app)
+
+**Contexto.** A página de baixar em `de` e `fr` não tinha selo próprio e usava o inglês. O
+dono pediu os localizados.
+
+**Decisão.** Os selos oficiais, das mesmas origens de 04/08: Apple pela ferramenta oficial
+(`tools.applemediaservices.com`, que hoje redireciona para
+`toolbox.marketingtools.apple.com`, variante preta, `de-de` e `fr-fr`, o SVG como veio) e
+Google (`play.google.com/intl/en_us/badges/static/images/badges/<idioma>_badge_web_generic.png`,
+só redimensionado de 646x250 para 269x104, o tamanho dos outros). O selo francês da Apple é
+mais largo (126,5 x 40 contra 119,7 x 40); a página já define só a altura, e a largura
+acompanha. Cadeado: `test_a_pagina_de_cada_idioma_tem_os_selos_dele`.
+
