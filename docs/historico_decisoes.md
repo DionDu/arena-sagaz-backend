@@ -12413,3 +12413,64 @@ push da `main` é o deploy e o site só anuncia o xadrez quando o app estiver no
   ou sete linhas.
 - *Desenhar no Claude Design antes:* como em 11/11, só peças que o site já tinha; a única mudança de
   arranjo é a grade 3 + 2, perguntada ao dono junto com a página local.
+
+## 2026-12-01 — Alemão e francês no backend (spec 013 do app, bloco D)
+
+**Contexto.** A 1.6.1 do app ganha o alemão e o francês. O backend escrevia a lista
+"pt, en, es" em sete lugares, e um idioma esquecido num dicionário cairia calado em
+português ou no inglês.
+
+**Decisão.** Uma fonte única, `api/nucleo/idiomas.py` (`IdiomaSuportado`,
+`IDIOMAS_DO_APP`), com cinco idiomas; perfil, aceite legal, `Accept-Language`, tópicos
+de notificação, envio por tópico, página de baixar e frases da reação derivam dela. As
+frases e a página de `de`/`fr` nascem como cópia do inglês (a tradução é a T076/T077). A
+mudança é aditiva: `pt`, `en` e `es` respondem como antes. A `legal/1.0/` não mudou, travada por SHA-256
+(`test_legal_1_0_imutavel.py`); a 1.1 e o `api/legal/rotas.py` ficam para a T116.
+
+**Alternativas consideradas.** Derivar cada lista da outra sem módulo novo (recusado: o
+`Literal` é o que dá o 422 com a lista dos aceitos, e precisa de um dono só).
+
+**Observação.** Quatro testes antigos usavam `de`/`fr` como "idioma que não temos" ou
+fixavam os três tópicos (`test_dependencias`, `test_site`, `test_notificacoes`,
+`test_notificacao_de_reacao`): só essas linhas mudaram (o italiano no lugar de `de`/`fr`,
+e os cinco tópicos). A suíte inteira: 5.584 passaram, 41 pulados.
+
+## 2026-12-01 — Os selos das lojas em alemão e francês (spec 013 do app)
+
+**Contexto.** A página de baixar em `de` e `fr` não tinha selo próprio e usava o inglês. O
+dono pediu os localizados.
+
+**Decisão.** Os selos oficiais, das mesmas origens de 04/08: Apple pela ferramenta oficial
+(`tools.applemediaservices.com`, que hoje redireciona para
+`toolbox.marketingtools.apple.com`, variante preta, `de-de` e `fr-fr`, o SVG como veio) e
+Google (`play.google.com/intl/en_us/badges/static/images/badges/<idioma>_badge_web_generic.png`,
+só redimensionado de 646x250 para 269x104, o tamanho dos outros). O selo francês da Apple é
+mais largo (126,5 x 40 contra 119,7 x 40); a página já define só a altura, e a largura
+acompanha. Cadeado: `test_a_pagina_de_cada_idioma_tem_os_selos_dele`.
+
+## 2026-12-02 — O legal 1.1 no disco, e a versão vigente escolhida por variável (spec 013 do app)
+
+**Contexto.** A 1.1 dos textos legais (alemão e francês incluídos, o item 1 com o desenvolvedor)
+foi aprovada pelo dono em 02/12/2026. Só pode **valer** depois de o backend estar no `prd` e
+de a virada ser decidida; mas a pasta tem de existir antes, para o `des` provar. Antes disso
+a versão vigente era a mais alta que existisse no disco, e criar `legal/1.1/` a faria valer
+na hora, no `prd` também.
+
+**Decisão.** (1) `legal/1.1/{pt,en,es,de,fr}/{termos,privacidade,exclusao-conta}.md` entra no
+disco. (2) A versão vigente passa a poder ser **forçada** pela variável de ambiente
+`LEGAL_VERSAO_VIGENTE` (`api/legal/rotas.py`, `versao_forcada_do_ambiente`); sem ela, vale a
+mais alta no disco, como sempre. Uma versão forçada sem pasta aborta a subida com a lista do
+que existe. (3) O `prd` sobe com `LEGAL_VERSAO_VIGENTE=1.0` até a virada (passo 3 do
+`guia-producao.md` §3 da spec 013); o `des` roda sem ela e mostra a 1.1. (4) A moldura HTML (o
+`<p class="app">` com os títulos das lojas) vale só na 1.0; o seletor de idioma mostra só os
+idiomas que a pasta da versão tem. (5) `conftest.py` na raiz faz `os.environ.setdefault` da
+variável em `1.0`, para a suíte de antes (que fala da 1.0) continuar valendo sem mudança
+(SC-006); na virada o valor passa a `1.1`.
+
+**Alternativas consideradas.** Criar a `1.1` só na hora da virada (recusado: o `des` não
+provaria nada antes, e o texto não passaria pela revisão de quem lê o disco); um arquivo de
+configuração versionado em vez da variável (recusado: a virada é uma decisão de operação,
+reversível sem deploy, como o `ENV_VERSAO_VIGENTE` já deixa).
+
+**Observação.** `test_legal_1_0_imutavel.py` segue travando a 1.0 por SHA-256; os testes
+novos são `test_legal_versao_vigente.py`, `test_legal_referencias.py` e `test_legal_1_1.py`.

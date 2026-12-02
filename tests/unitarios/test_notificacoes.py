@@ -144,11 +144,13 @@ def test_topicos_de_idioma_batem_com_os_do_app():
     """
     from api.notificacoes.servico import IDIOMAS_COM_TOPICO, topico_do_idioma
 
-    assert set(IDIOMAS_COM_TOPICO) == {"pt", "en", "es"}
+    assert set(IDIOMAS_COM_TOPICO) == {"pt", "en", "es", "de", "fr"}
     assert [topico_do_idioma(i) for i in IDIOMAS_COM_TOPICO] == [
         "todos_pt",
         "todos_en",
         "todos_es",
+        "todos_de",
+        "todos_fr",
     ]
 
 

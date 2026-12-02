@@ -14,6 +14,8 @@ import html
 import re
 from urllib.parse import quote
 
+from api.nucleo.idiomas import IDIOMAS_DO_APP
+
 # ── As duas lojas ────────────────────────────────────────────────────────────
 #
 # Endereços https, e não `itms-apps://` nem `market://`: nos dois sistemas o https
@@ -131,16 +133,16 @@ def loja_para(user_agent: str | None) -> str | None:
 
 # ── Idioma da página de escolha ──────────────────────────────────────────────
 
-IDIOMAS = ("pt", "en", "es")
+IDIOMAS = IDIOMAS_DO_APP
 IDIOMA_PADRAO = "pt"
 
 
 def escolher_idioma(accept_language: str | None) -> str:
-    """Escolhe pt, en ou es a partir do cabeçalho ``Accept-Language``.
+    """Escolhe um idioma do app a partir do cabeçalho ``Accept-Language``.
 
     O cabeçalho é uma lista em ordem de preferência, cada item com um peso
     opcional ``q`` (de 0 a 1; sem ``q`` vale 1). Exemplo de um navegador em
-    francês que também lê inglês: ``fr-FR,fr;q=0.9,en;q=0.5`` → aqui dá ``en``,
+    italiano que também lê inglês: ``it-IT,it;q=0.9,en;q=0.5`` → aqui dá ``en``,
     o primeiro idioma da lista que nós temos.
 
     Só a parte antes do hífen conta (``pt-BR`` e ``pt-PT`` são ``pt``; ``es-419``
@@ -192,6 +194,23 @@ TEXTOS = {
         "alt_apple": "Descárgalo en la App Store",
         "alt_play": "Disponible en Google Play",
         "link_site": "Conocer Arena Sagaz",
+    },
+    # Alemão e francês (spec 013, T077). "du" e "tu"; a marca é "Sharp Arena" em
+    # alemão e "Arène Sagace" em francês (D-02). Os selos usam o texto oficial de
+    # cada loja. No francês, o " " é o espaço que não quebra antes do ":".
+    "de": {
+        "titulo": "Hol dir Sharp Arena",
+        "descricao": "Dame, Tic Tac Toe, Käsekästchen und Vier in einer Reihe gegen vier Rivalen. Wähle den Store deines Handys:",
+        "alt_apple": "Laden im App Store",
+        "alt_play": "Jetzt bei Google Play",
+        "link_site": "Sharp Arena entdecken",
+    },
+    "fr": {
+        "titulo": "Télécharge Arène Sagace",
+        "descricao": "Dames, Morpion, Pipopipette et Quatre en ligne contre quatre rivaux. Choisis la boutique de ton téléphone :",
+        "alt_apple": "Télécharger dans l’App Store",
+        "alt_play": "Disponible sur Google Play",
+        "link_site": "Découvrir Arène Sagace",
     },
 }
 

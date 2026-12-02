@@ -435,11 +435,11 @@ def test_baixar_no_computador_mostra_os_dois_selos(cliente: TestClient, user_age
         ("pt-BR,pt;q=0.9,en;q=0.8", "pt"),
         ("en-US,en;q=0.9", "en"),
         ("es-419,es;q=0.9", "es"),
-        # Francês primeiro (não temos), inglês depois: fica o inglês.
-        ("fr-FR,fr;q=0.9,en;q=0.5", "en"),
+        # Italiano primeiro (não temos), inglês depois: fica o inglês.
+        ("it-IT,it;q=0.9,en;q=0.5", "en"),
         # O peso manda, não a ordem: espanhol com peso maior que inglês.
         ("en;q=0.3,es;q=0.8", "es"),
-        ("de-DE", "pt"),  # nada que tenhamos → padrão
+        ("it-IT", "pt"),  # nada que tenhamos → padrão
         ("", "pt"),
     ],
 )

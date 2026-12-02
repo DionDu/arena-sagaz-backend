@@ -200,7 +200,7 @@ TIPO_DO_PUSH = "reacao_desafio"
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# 2. O texto - funcoes puras, nos tres idiomas
+# 2. O texto - funcoes puras, nos idiomas do app
 # ═══════════════════════════════════════════════════════════════════════════
 
 #: Titulo e corpo, por idioma. `{quantas}` e o unico substituivel.
@@ -245,6 +245,23 @@ FRASES: dict[str, dict[str, str]] = {
         "uma": "1 persona reaccionó a tu solución.",
         "varias": "{quantas} personas reaccionaron a tu solución.",
     },
+    # Alemao e frances (spec 013, T076). "du" e "tu", como o resto do app. No
+    # frances o texto nao tem "? ! : ;", entao o espaco que nao quebra (U+00A0)
+    # nao aparece aqui - se um dia aparecer, o cadeado o exige.
+    "de": {
+        "titulo_hoje": "Das Rätsel, das du heute gelöst hast",
+        "titulo_ontem": "Das Rätsel, das du gestern gelöst hast",
+        "titulo_anteontem": "Das Rätsel, das du vorgestern gelöst hast",
+        "uma": "1 Person hat auf deine Lösung reagiert.",
+        "varias": "{quantas} Personen haben auf deine Lösung reagiert.",
+    },
+    "fr": {
+        "titulo_hoje": "Le défi que tu as résolu aujourd’hui",
+        "titulo_ontem": "Le défi que tu as résolu hier",
+        "titulo_anteontem": "Le défi que tu as résolu avant-hier",
+        "uma": "1 personne a réagi à ta solution.",
+        "varias": "{quantas} personnes ont réagi à ta solution.",
+    },
 }
 
 #: `{dias desde a resolucao: chave do titulo}`.
@@ -265,7 +282,7 @@ def texto_da_notificacao(
         quantas: quantas **pessoas** reagiram. ⚠️ Pessoas, ⛔ nao toques: a troca
             de reacao e um `UPDATE` na mesma linha (`un001_reacao`), entao contar
             linhas e contar gente.
-        idioma: o `co_idioma` do aparelho (`pt`, `en`, `es`). Desconhecido cai em
+        idioma: o `co_idioma` do aparelho (um idioma do app). Desconhecido cai em
             [IDIOMA_DE_RESERVA].
         quando: `hoje`, `ontem` ou `anteontem` - um valor de [QUANDO_POR_DIAS],
             calculado por [quando_foi_resolvido].

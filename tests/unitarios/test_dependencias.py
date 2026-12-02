@@ -88,9 +88,9 @@ def test_idioma_default_e_nao_suportado_caem_em_pt():
         x_app_version="1", x_platform="ios", accept_language=None
     )
     assert ctx1.idioma == "pt"
-    # Idioma não suportado (de) → pt
+    # Idioma não suportado (it) → pt
     ctx2 = exigir_cabecalhos(
-        x_app_version="1", x_platform="ios", accept_language="de-DE"
+        x_app_version="1", x_platform="ios", accept_language="it-IT"
     )
     assert ctx2.idioma == "pt"
     # Espanhol é suportado

@@ -266,7 +266,7 @@ def test_uma_pessoa_tem_frase_PROPRIA(idioma: str) -> None:
 
 def test_idioma_desconhecido_cai_no_INGLES() -> None:
     """Fallback igual ao do aplicativo - duas regras diferentes divergiriam."""
-    titulo, corpo = texto_da_notificacao(4, "fr", "ontem")
+    titulo, corpo = texto_da_notificacao(4, "it", "ontem")
     assert (titulo, corpo) == texto_da_notificacao(4, "en", "ontem")
 
 

@@ -17,6 +17,7 @@ from datetime import datetime
 from typing import Callable, Optional
 
 from api.notificacoes.modelos import BroadcastResposta
+from api.nucleo.idiomas import IDIOMAS_DO_APP
 
 # Tópico em que TODOS os aparelhos se inscrevem (espelha o `topicoTodos` do app).
 TOPICO_TODOS = "todos"
@@ -24,7 +25,7 @@ TOPICO_TODOS = "todos"
 # ── Tópicos POR IDIOMA ────────────────────────────────────────────────────
 #
 # Desde 02/09/2026 cada aparelho também se inscreve num tópico do idioma em que
-# o app está: `todos_pt`, `todos_en`, `todos_es`. Quem faz a inscrição (e a
+# o app está: um por idioma do app (`todos_pt`, `todos_de`...). Quem faz a inscrição (e a
 # DESinscrição do idioma anterior) é o app, em
 # `lib/core/notificacoes/topico_de_idioma.dart`.
 #
@@ -38,9 +39,9 @@ TOPICO_TODOS = "todos"
 # notificação simplesmente não chega a ninguém.
 PREFIXO_TOPICO_IDIOMA = "todos_"
 
-# Os idiomas que o app publica. Espelha o `supportedLocales` do Flutter; um
-# idioma novo entra aqui e no app na mesma mudança.
-IDIOMAS_COM_TOPICO = ("pt", "en", "es")
+# Os idiomas que o app publica: a fonte única do backend, que espelha a do app
+# (`idiomas_do_app.dart`); um idioma novo entra nas duas na mesma mudança.
+IDIOMAS_COM_TOPICO = IDIOMAS_DO_APP
 
 
 def topico_do_idioma(idioma: str) -> str:
