@@ -249,9 +249,9 @@ FRASES: dict[str, dict[str, str]] = {
     # frances o texto nao tem "? ! : ;", entao o espaco que nao quebra (U+00A0)
     # nao aparece aqui - se um dia aparecer, o cadeado o exige.
     "de": {
-        "titulo_hoje": "Die Aufgabe, die du heute gelöst hast",
-        "titulo_ontem": "Die Aufgabe, die du gestern gelöst hast",
-        "titulo_anteontem": "Die Aufgabe, die du vorgestern gelöst hast",
+        "titulo_hoje": "Das Rätsel, das du heute gelöst hast",
+        "titulo_ontem": "Das Rätsel, das du gestern gelöst hast",
+        "titulo_anteontem": "Das Rätsel, das du vorgestern gelöst hast",
         "uma": "1 Person hat auf deine Lösung reagiert.",
         "varias": "{quantas} Personen haben auf deine Lösung reagiert.",
     },
