@@ -12448,3 +12448,29 @@ só redimensionado de 646x250 para 269x104, o tamanho dos outros). O selo franc�
 mais largo (126,5 x 40 contra 119,7 x 40); a página já define só a altura, e a largura
 acompanha. Cadeado: `test_a_pagina_de_cada_idioma_tem_os_selos_dele`.
 
+## 2026-12-02 — O legal 1.1 no disco, e a versão vigente escolhida por variável (spec 013 do app)
+
+**Contexto.** A 1.1 dos textos legais (alemão e francês incluídos, o item 1 com o desenvolvedor)
+foi aprovada pelo dono em 02/12/2026. Só pode **valer** depois de o backend estar no `prd` e
+de a virada ser decidida; mas a pasta tem de existir antes, para o `des` provar. Antes disso
+a versão vigente era a mais alta que existisse no disco, e criar `legal/1.1/` a faria valer
+na hora, no `prd` também.
+
+**Decisão.** (1) `legal/1.1/{pt,en,es,de,fr}/{termos,privacidade,exclusao-conta}.md` entra no
+disco. (2) A versão vigente passa a poder ser **forçada** pela variável de ambiente
+`LEGAL_VERSAO_VIGENTE` (`api/legal/rotas.py`, `versao_forcada_do_ambiente`); sem ela, vale a
+mais alta no disco, como sempre. Uma versão forçada sem pasta aborta a subida com a lista do
+que existe. (3) O `prd` sobe com `LEGAL_VERSAO_VIGENTE=1.0` até a virada (passo 3 do
+`guia-producao.md` §3 da spec 013); o `des` roda sem ela e mostra a 1.1. (4) A moldura HTML (o
+`<p class="app">` com os títulos das lojas) vale só na 1.0; o seletor de idioma mostra só os
+idiomas que a pasta da versão tem. (5) `conftest.py` na raiz faz `os.environ.setdefault` da
+variável em `1.0`, para a suíte de antes (que fala da 1.0) continuar valendo sem mudança
+(SC-006); na virada o valor passa a `1.1`.
+
+**Alternativas consideradas.** Criar a `1.1` só na hora da virada (recusado: o `des` não
+provaria nada antes, e o texto não passaria pela revisão de quem lê o disco); um arquivo de
+configuração versionado em vez da variável (recusado: a virada é uma decisão de operação,
+reversível sem deploy, como o `ENV_VERSAO_VIGENTE` já deixa).
+
+**Observação.** `test_legal_1_0_imutavel.py` segue travando a 1.0 por SHA-256; os testes
+novos são `test_legal_versao_vigente.py`, `test_legal_referencias.py` e `test_legal_1_1.py`.

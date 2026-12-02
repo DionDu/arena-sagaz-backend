@@ -19,20 +19,26 @@ entrada de usuário chegando ao caminho do arquivo (sem path traversal).
 """
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
-from typing import Optional
+from typing import Mapping, Optional
 
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
 
 from api.legal.markdown_html import renderizar_markdown
 from api.nucleo.excecoes import ErroNaoEncontrado
+from api.nucleo.idiomas import IDIOMAS_DO_APP
 
 router = APIRouter()
 
 # Whitelists — só estes valores são aceitos nas rotas (segurança + clareza).
-IDIOMAS = ("pt", "en", "es")
+# Os idiomas vêm da fonte única do backend (`api/nucleo/idiomas.py`, spec 013): são
+# os CINCO do app. Isso não faz o `de` e o `fr` existirem na 1.0 - quem decide que
+# idioma uma VERSÃO tem é a pasta dela (`idiomas_da_versao`), e `/legal/1.0/de/...`
+# responde 404 para sempre porque `legal/1.0/de/` não existe.
+IDIOMAS = IDIOMAS_DO_APP
 DOCUMENTOS = ("termos", "privacidade", "exclusao-conta")
 
 # Pasta raiz dos documentos: <raiz-do-backend>/legal.
@@ -63,25 +69,74 @@ def versoes_publicadas(dir_legal: Path = _DIR_LEGAL) -> list[str]:
     return sorted(nomes, key=_chave_ordem_versao)
 
 
-def detectar_versao_vigente(dir_legal: Path = _DIR_LEGAL) -> str:
-    """A MAIOR versão presente em legal/ — a "versão vigente" que o site e o app
-    servem.
+# Nome da variável de ambiente que FIXA a versão vigente (spec 013, R-09 §9.3).
+ENV_VERSAO_VIGENTE = "LEGAL_VERSAO_VIGENTE"
 
-    É o coração da automação pedida em 14/07: publicar uma versão nova passou a ser
-    só **criar a pasta** (copiar `legal/1.0/` para `legal/1.1/`, editar e subir).
-    Ninguém precisa lembrar de mexer em código — o número vem da pasta.
 
-    Fallback "1.0" se, por algum acidente, não houver nenhuma pasta: um valor
-    seguro é melhor do que derrubar o boot da API por causa de uma pasta faltando.
+def versao_forcada_do_ambiente(ambiente: Optional[Mapping[str, str]] = None) -> Optional[str]:
+    """A versão que a variável `LEGAL_VERSAO_VIGENTE` fixa, ou `None` se ela não
+    está definida (ou está vazia).
+
+    `ambiente` é o dicionário de variáveis de ambiente; o padrão é o do processo
+    (`os.environ`). Receber o dicionário por parâmetro é o que deixa o teste
+    escrever o cenário sem mexer no ambiente de verdade.
+    """
+    if ambiente is None:
+        ambiente = os.environ
+    valor = ambiente.get(ENV_VERSAO_VIGENTE, "").strip()
+    return valor or None
+
+
+def idiomas_da_versao(versao: str, dir_legal: Path = _DIR_LEGAL) -> list[str]:
+    """Os idiomas que uma versão tem no disco, na ordem de `IDIOMAS`.
+
+    A 1.0 tem pt, en e es; a 1.1, os cinco. É por esta lista que o seletor de idioma
+    da página (`<nav class="idiomas">`) só oferece idioma que abre: um link para
+    `/legal/1.0/de/termos` levaria a um 404 que a própria página criou.
+    """
+    return [i for i in IDIOMAS if (dir_legal / versao / i).is_dir()]
+
+
+def detectar_versao_vigente(
+    dir_legal: Path = _DIR_LEGAL, versao_forcada: Optional[str] = None
+) -> str:
+    """A "versão vigente" que o site e o app servem.
+
+    - **Sem** `versao_forcada`: a MAIOR versão presente em legal/. É o coração da
+      automação pedida em 14/07: publicar uma versão nova passou a ser só **criar a
+      pasta** (copiar `legal/1.0/` para `legal/1.1/`, editar e subir). Ninguém
+      precisa lembrar de mexer em código - o número vem da pasta.
+    - **Com** `versao_forcada` (vinda da variável `LEGAL_VERSAO_VIGENTE`): essa, e
+      ela TEM de existir como pasta em legal/. Existe para a virada da 1.1 (spec
+      013): a pasta `legal/1.1/` entra no `prd` antes de a 1.6.1 estar nas lojas, e
+      sem a variável o backend a promoveria sozinho no boot - as URLs das fichas
+      mostrariam a 1.1 como "em vigor" sem ninguém a ter aceitado.
+
+    Se a versão forçada não existe, **levanta `RuntimeError` com o nome da pasta**:
+    o boot falha de propósito. Uma variável com erro de digitação que caísse em
+    silêncio na maior pasta faria exatamente o que ela existe para impedir.
+
+    Fallback "1.0" se, por algum acidente, não houver nenhuma pasta e nada foi
+    forçado: um valor seguro é melhor do que derrubar o boot da API por causa de
+    uma pasta faltando.
     """
     versoes = versoes_publicadas(dir_legal)
+    if versao_forcada is not None:
+        # `versoes` só tem nomes que casam com `_PADRAO_VERSAO`, então a checagem
+        # também barra qualquer valor com "/" ou ".." (nada de sair de legal/).
+        if versao_forcada not in versoes:
+            raise RuntimeError(
+                f"{ENV_VERSAO_VIGENTE}={versao_forcada!r}, mas não existe a pasta "
+                f"legal/{versao_forcada}/ (existem: {', '.join(versoes) or 'nenhuma'})."
+            )
+        return versao_forcada
     return versoes[-1] if versoes else "1.0"
 
 
 # Versão vigente dos documentos. Calculada UMA VEZ, no import: as pastas de legal/
-# estão dentro da imagem Docker e só mudam num novo deploy — que reinicia o
-# processo e recalcula isto. Não há por que varrer o diretório a cada requisição.
-VERSAO_LEGAL = detectar_versao_vigente()
+# e a variável de ambiente só mudam num novo deploy - que reinicia o processo e
+# recalcula isto. Não há por que varrer o diretório a cada requisição.
+VERSAO_LEGAL = detectar_versao_vigente(versao_forcada=versao_forcada_do_ambiente())
 
 # Títulos amigáveis por documento e idioma (usados no <title> e cabeçalho).
 _TITULOS = {
@@ -99,6 +154,18 @@ _TITULOS = {
         "termos": "Términos de Uso",
         "privacidade": "Política de Privacidad",
         "exclusao-conta": "Eliminación de Cuenta",
+    },
+    # `de` e `fr` (spec 013): os mesmos nomes da 1ª linha de cada markdown da 1.1
+    # (`specs/013-idiomas-alemao-frances/legal-1.1/textos-da-moldura.md` §1).
+    "de": {
+        "termos": "Nutzungsbedingungen",
+        "privacidade": "Datenschutzerklärung",
+        "exclusao-conta": "Kontolöschung",
+    },
+    "fr": {
+        "termos": "Conditions d’utilisation",
+        "privacidade": "Politique de confidentialité",
+        "exclusao-conta": "Suppression du compte",
     },
 }
 
@@ -149,6 +216,11 @@ _TITULO_LOJA = {
     "pt": "Xadrez, Damas e Jogo da Velha",
     "en": "Chess, Checkers &amp; Tic Tac Toe",
     "es": "Ajedrez, Damas y Tres en Raya",
+    # `de` e `fr` (spec 013, D-03): o título da ficha de cada idioma. ⚠️ O `en`
+    # continua o americano: a página `/legal/en/...` serve as duas fichas inglesas
+    # (a `en-GB` não tem página própria) e é o link global da Google Play.
+    "de": "Schach, Dame &amp; Tic Tac Toe",
+    "fr": "Échecs, Dames et Morpion",
 }
 
 # Par de marcas na ordem natural de cada idioma (usado no `<title>` e no `<h1>`).
@@ -156,6 +228,9 @@ _MARCAS_DUPLAS = {
     "pt": "Arena Sagaz / Sharp Arena",
     "en": "Sharp Arena / Arena Sagaz",
     "es": "Arena Sagaz / Sharp Arena",
+    # `de` e `fr` (spec 013): a marca do idioma primeiro, a original depois.
+    "de": "Sharp Arena / Arena Sagaz",
+    "fr": "Arène Sagace / Arena Sagaz",
 }
 
 _IDENTIFICACAO = {
@@ -192,7 +267,22 @@ _IDENTIFICACAO = {
 }
 
 # A marca como cada idioma a conhece: em inglês o app se chama Sharp Arena.
-_MARCA = {"pt": "Arena Sagaz", "en": "Sharp Arena", "es": "Arena Sagaz"}
+_MARCA = {
+    "pt": "Arena Sagaz",
+    "en": "Sharp Arena",
+    "es": "Arena Sagaz",
+    "de": "Sharp Arena",
+    "fr": "Arène Sagace",
+}
+
+# As versões cuja MOLDURA HTML traz o bloco `<p class="app">` de identificação
+# (`_IDENTIFICACAO`). Na 1.0 ele é o que responde à recusa da Google Play de
+# 26/11/2026 e continua exatamente como era. Na 1.1 o que o bloco dizia virou o
+# item 1 de cada documento (decisão do dono, §8zzzz85), e repetir o bloco em cima
+# do item seria dizer a mesma coisa duas vezes na página. Um conjunto escrito, e
+# não "versão < 1.1": a regra é decisão por versão, não ordem numérica.
+# `_IDENTIFICACAO` só tem pt, en e es porque só serve a esta versão.
+_VERSOES_COM_IDENTIFICACAO_NA_MOLDURA = {"1.0"}
 
 # Casa o primeiro `<h1>...</h1>` gerado pelo `renderizar_markdown` a partir da 1ª
 # linha `# ...` dos arquivos `.md` (que dizem só "Arena Sagaz" ou "Sharp Arena").
@@ -243,12 +333,18 @@ def _pagina(
     idioma: str,
     corpo_html: str,
     idiomas_base: str,
+    versao: str,
     substituir_h1: bool = False,
 ) -> str:
     """Monta a página HTML completa em torno do [corpo_html] renderizado.
 
     [idiomas_base] é o prefixo de URL para o seletor de idioma (ex.:
     "/legal" para a versão mais recente, "/legal/1.0" para a fixa).
+
+    [versao] é a versão do documento que a página mostra (ou a vigente, no índice
+    e no 404). Ela decide duas coisas da moldura: o bloco de identificação
+    (`_VERSOES_COM_IDENTIFICACAO_NA_MOLDURA`) e os idiomas do seletor
+    (`idiomas_da_versao`).
 
     Quando [substituir_h1] é `True` (nas páginas dos documentos legais), o
     primeiro `<h1>` vindo do Markdown (que traz só a marca antiga) é trocado
@@ -260,7 +356,7 @@ def _pagina(
     # Links de troca de idioma (mantêm o mesmo documento).
     troca = " · ".join(
         f'<a href="{idiomas_base}/{lng}/{{doc}}">{lng.upper()}</a>'
-        for lng in IDIOMAS
+        for lng in idiomas_da_versao(versao)
     )
     # `.get(..., pt)` porque a página de 404 e o índice caem em português por
     # padrão caso recebam código fora da lista.
@@ -271,18 +367,26 @@ def _pagina(
         f"{titulo} - {titulo_loja} ({marcas_duplas}) - Fernando da Silva"
     )
 
+    # O bloco de identificação só existe nas páginas das versões que o pedem (a 1.0);
+    # na 1.1 ele é o item 1 do próprio documento. String vazia = a linha some.
+    if versao in _VERSOES_COM_IDENTIFICACAO_NA_MOLDURA:
+        bloco_identificacao = f'<p class="app">{identificacao}</p>\n'
+    else:
+        bloco_identificacao = ""
+
     if substituir_h1:
         # Remove o `<h1>` original do Markdown e põe o `<h1>` completo no topo
-        # de `<main>`, seguido imediatamente pelo bloco de identificação.
+        # de `<main>`, seguido imediatamente pelo bloco de identificação (se a
+        # versão o tem).
         corpo_sem_h1 = _PRIMEIRO_H1.sub("", corpo_html, count=1)
         miolo_main = (
             f"<h1>{titulo_completo}</h1>\n"
-            f'<p class="app">{identificacao}</p>\n'
+            f"{bloco_identificacao}"
             f"{corpo_sem_h1}"
         )
     else:
         # Índice (`/legal`) e 404 já trazem seu próprio `<h1>` em `corpo_html`.
-        miolo_main = f'<p class="app">{identificacao}</p>\n{corpo_html}'
+        miolo_main = f"{bloco_identificacao}{corpo_html}"
 
     return (
         "<!DOCTYPE html>\n"
@@ -330,6 +434,7 @@ def _resposta_documento(
         idioma=idioma,
         corpo_html=renderizar_markdown(texto),
         idiomas_base=idiomas_base,
+        versao=versao,
         substituir_h1=True,
     ).replace("{doc}", documento)
 
@@ -351,6 +456,7 @@ def _resposta_404() -> HTMLResponse:
         "<code>termos</code>, <code>privacidade</code>, "
         "<code>exclusao-conta</code>.</p>",
         idiomas_base="/legal",
+        versao=VERSAO_LEGAL,
     ).replace("{doc}", "privacidade")
     return HTMLResponse(
         content=corpo, status_code=404, headers={"Cache-Control": "no-cache"}
@@ -383,6 +489,7 @@ async def indice() -> HTMLResponse:
         idioma="pt",
         corpo_html=corpo,
         idiomas_base="/legal",
+        versao=VERSAO_LEGAL,
     ).replace("{doc}", "privacidade")
     return HTMLResponse(content=pagina, headers={"Cache-Control": "no-cache"})
 
