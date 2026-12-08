@@ -1,0 +1,60 @@
+[package]
+name = "motor_gamao"
+# ⚠️ Esta é a versão que `gamao_versao()` devolve ao app - ela vem daqui, por
+# `env!("CARGO_PKG_VERSION")`, e o app a grava no log como `rust_0.1.0`.
+# Suba-a sempre que o motor mudar de comportamento (outra jogada em algum vetor
+# de paridade ou de dados). Um binário que mente sobre a própria versão torna o
+# log de campo inútil.
+#
+# 0.1.0 (04/12/2026): a fase 0 da spec 014 - a posição, as regras, o gerador
+# das jogadas, os dados com semente, a vez, a recusa, os fatos, a corrida, a
+# busca PROVISÓRIA (só a corrida, sem medir nada) e a porta JSON.
+#
+# 0.2.0 (08/12/2026): a T030 - a avaliação inteira (os sete termos com contato,
+# a corrida pura com a tabela da retirada da T029), em milésimos de rolada, com
+# os pesos novos do contrato. A busca (ainda a provisória) escolhe outras jogadas.
+#
+# 0.3.0 (08/12/2026): a T031 - a busca de verdade: a Cacau e a Pita avaliam
+# cada posição final; o Tex leva as N melhores (o contrato) à média das 21
+# respostas do adversário. A 2ª conta usa o gerador leve (`posicoes_finais`),
+# que chega às MESMAS posições do `jogadas` (tests/gerador_leve.rs).
+#
+# 0.4.0 (08/12/2026): a T032 - os níveis: a cegueira e o erro sorteados pela
+# semente da vez (a Cacau e a Pita passam a errar), a vitória na cara antes de
+# qualquer ruído, e a ação de cada escolha.
+#
+# 0.5.0 (08/12/2026): a T033 - a meta do desafio: o `buscar` e a
+# `jogada_ideal` aceitam o campo `meta` (a busca dirigida: o avanço primeiro, a
+# avaliação no desempate); com meta, a `jogada_ideal` é a dica e traz a pista.
+#
+# 0.6.0 (08/12/2026): a recalibração (§8zzzz103) - a tabela por triângulo
+# (`pesos.por_triangulo` do contrato, `avaliacao::posicional`) somada à nota com
+# contato; sem a tabela no contrato, a nota é a de antes.
+version = "0.7.0"
+edition = "2021"
+
+[lib]
+name = "motor_gamao"
+# cdylib  -> o `.so` do Android, a `.dll`/`.dylib` dos testes do Flutter
+# staticlib -> entra no `.a` guarda-chuva do iOS (research.md R-16)
+# rlib    -> os testes de integração (`tests/`) e o crate `ferramentas_rust`
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[profile.release]
+# LTO "fat" e uma unidade de compilação: o binário sai menor e mais rápido. É
+# lento de compilar de propósito - isto não roda a cada build do app.
+lto = "fat"
+codegen-units = 1
+# ⚠️ NUNCA ponha `panic = "abort"` aqui (o mesmo aviso das damas e do xadrez).
+# Com "abort", qualquer índice fora de faixa dentro do motor mata o PROCESSO -
+# o app fecha sozinho, sem exceção em Dart e sem nada no log. Com "unwind", o
+# `catch_unwind` da borda FFI (src/ffi.rs) transforma o mesmo acidente num JSON
+# `{"ok": false, "erro": "panico"}`, e o app continua vivo.
+panic = "unwind"
+
+[dependencies]
+# SÓ o JSON, nas mesmas versões do xadrez (o `Cargo.lock` foi copiado de lá).
+# Nenhuma biblioteca de regras de gamão (RF-GAM-031: a regra é pequena e é
+# nossa) e nenhum `rand` (RF-GAM-040: os dados saem do gerador nosso).
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"

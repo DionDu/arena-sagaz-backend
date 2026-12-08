@@ -293,6 +293,54 @@ ARQUIVOS_ESPELHADOS: tuple[str, ...] = (
     # ao log tem de existir dos dois lados. O espelho é `-text`, e o manifesto
     # confere o SHA-256 dos bytes.
     "jogos/jogo_xadrez/posicoes/posicoes_adiantadas.txt",
+    # ── O MOTOR RUST DO GAMÃO (spec 014, T044, 08/12/2026) ─────────────────
+    #
+    # ⚠️ **O 2º motor em Rust do servidor, no molde do xadrez**: o mesmo crate
+    # que o app embarca (`libmotor_gamao.so`), do qual a imagem do job compila o
+    # executável `servidor_de_jogadas_gamao` (T909) e cujo carimbo o backend
+    # recalcula pelos mesmos `PADROES_RUST` (`motores/nucleo/processo_dart.py`,
+    # sem nenhuma mudança no núcleo). É ele quem joga as 60 partidas da
+    # calibração e o gabarito do desafio do gamão.
+    #
+    # Vai só o que a compilação lê: `src/` inteiro (com `src/bin/`), o
+    # `Cargo.toml`, o `Cargo.lock` e o `rust-toolchain.toml`. ⛔ `tests/`,
+    # `target/` e os scripts de build do app ficam de fora, como no xadrez.
+    #
+    # ⛔ **E NADA da `calibracao/` nem de `ia/ferramentas_externas/`**: ali mora a
+    # conversa com o GNU Backgammon, que é GPL e fica SÓ no PC do dono, como
+    # régua (RF-GAM-036). O cadeado `test_o_espelho_do_gamao_nao_traz_o_gnubg`
+    # (em `test_espelho_laboratorio.py`) reprova qualquer arquivo de lá.
+    "jogos/jogo_gamao/motor_rust/Cargo.toml",
+    "jogos/jogo_gamao/motor_rust/Cargo.lock",
+    "jogos/jogo_gamao/motor_rust/rust-toolchain.toml",
+    "jogos/jogo_gamao/motor_rust/src/aleatorio.rs",
+    "jogos/jogo_gamao/motor_rust/src/avaliacao.rs",
+    "jogos/jogo_gamao/motor_rust/src/busca.rs",
+    "jogos/jogo_gamao/motor_rust/src/contrato.rs",
+    "jogos/jogo_gamao/motor_rust/src/corrida.rs",
+    "jogos/jogo_gamao/motor_rust/src/dados.rs",
+    "jogos/jogo_gamao/motor_rust/src/despacho.rs",
+    "jogos/jogo_gamao/motor_rust/src/fatos.rs",
+    "jogos/jogo_gamao/motor_rust/src/ffi.rs",
+    "jogos/jogo_gamao/motor_rust/src/gerador.rs",
+    "jogos/jogo_gamao/motor_rust/src/lib.rs",
+    "jogos/jogo_gamao/motor_rust/src/meta.rs",
+    "jogos/jogo_gamao/motor_rust/src/niveis.rs",
+    # A escrita padrão internacional (T043a, motor 0.7.0): o GNU Backgammon ID e
+    # a notação `8/5* 6/5` que o log e o banco guardam (data-model §2.0).
+    "jogos/jogo_gamao/motor_rust/src/padrao.rs",
+    "jogos/jogo_gamao/motor_rust/src/posicao.rs",
+    "jogos/jogo_gamao/motor_rust/src/recusa.rs",
+    "jogos/jogo_gamao/motor_rust/src/regras.rs",
+    "jogos/jogo_gamao/motor_rust/src/relogio.rs",
+    "jogos/jogo_gamao/motor_rust/src/retirada.rs",
+    "jogos/jogo_gamao/motor_rust/src/vez.rs",
+    "jogos/jogo_gamao/motor_rust/src/bin/servidor_de_jogadas_gamao.rs",
+    # O contrato do gamão, do laboratório (a fonte; a do app é cópia), que o
+    # executável recebe por `--contrato`, como o do xadrez. ⚠️ Ele fica na MESMA
+    # posição relativa ao crate que no laboratório: o `ffi.rs` o lê, só no
+    # teste, por `include_str!("../../contrato/contrato_gamao.json")`.
+    "jogos/jogo_gamao/contrato/contrato_gamao.json",
 )
 
 
@@ -480,7 +528,7 @@ def montar_manifesto() -> dict:
             "SEM precisar do ia/ no disco, e por isso NUNCA pula."
         ),
         "origens": [
-            "ia/ (repositório arena-sagaz) - o motor de damas e o contrato dele",
+            "ia/ (repositório arena-sagaz) - os motores (damas, Pontinhos, Quatro, xadrez, gamão) e os contratos deles",
             "arena-sagaz-frontend/ - o contrato de dificuldade do Pontinhos, cuja fonte da verdade é o Dart do aplicativo (R-20)",
         ],
         "como_atualizar": (

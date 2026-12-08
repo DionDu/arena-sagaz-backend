@@ -1,0 +1,55 @@
+{
+  "_comentario": "FONTE do contrato do gamao (spec 014, contracts/motor-gamao.md 4; research.md R-05, R-07, R-09, R-18). Copias byte-identicas: arena-sagaz-frontend/assets/jogos/gamao/contrato_gamao.json (T025) e o espelho do servidor (fase 2). O Magno NAO e nivel do contrato (R-18): a recusa e do app, e o motor responde nivel_desconhecido. Os niveis e os pesos foram medidos na fase 1 contra o GNU Backgammon (08/12/2026, DECISOES-do-dono.md 8zzzz103): os alvos sao vitorias contra o gnubg no nivel Beginner (a 'pessoa'). A constante de dominio dos dados foi escolhida na T006 (04/12/2026) e NUNCA muda: muda-la troca os dados de todas as partidas e desafios ja jogados.",
+  "versao": "1.0.0",
+  "jogo": "gamao",
+  "formula_da_semente": "semente_da_vez = (mestra + ordem * 2654435761) & 0x7FFFFFFF; ordem = 1 na 1a vez contada a partir da posicao em que a partida comecou (lib/core/jogos/semente_da_partida.dart)",
+  "dados": {
+    "dominio": 1234567891,
+    "formula": "rolada(s, n): SplitMix64(s * dominio + n), com wrapping; dado = 1 + (saida >> 32) % 6, duas saidas seguidas: a 1a e o 1o dado, a 2a o 2o",
+    "abertura": "roladas 0, 1, ... ate d1 != d2; d1 = J1, d2 = J2; quem tirou mais comeca e joga a vez 0 com essa rolada; a vez i usa a rolada (a - 1 + i), em que a e o total de roladas da abertura"
+  },
+  "por_modalidade": {
+    "tradicional": {
+      "_comentario": "O gamao de sempre: partida simples, sem cubo e sem vitoria grande (D-01). A nota da avaliacao e em milesimos de rolada (T030): o peso da corrida e por passo (49/6 passos por rolada = 122), o da pedra sozinha por passo x rolada em 36, os outros por unidade da medida (src/avaliacao.rs, Termos). Desde 8zzzz103 (08/12/2026) a nota com contato soma a tabela por_triangulo (98 pesos para o lado sem a vez, 98 para o lado com a vez; avaliacao::atributos_do_lado), e os sete pesos e a tabela saem juntos do treino misto de calibracao/ajustar_pesos_gamao.py contra o gnubg (ordenar as jogadas e acertar o valor; 1 logit de chance = 1433 milesimos de rolada). As margens e chances dos niveis sao na mesma unidade e foram escolhidas pela escada contra o gnubg Beginner (alvos: cacau vence menos de 20%, pita de 35% a 55%, tex mais de 65%). O erro_medio_medido (milesimos de equidade por jogada, a regua de calibrar_gamao.py: gnubg a 2 vezes, sem atalhos) veio de 6413 jogadas da cacau, 6951 jogadas da pita, 6441 jogadas da tex (08/12/2026). O limiar do bem atras (800 = precisar andar 80% a mais que o outro) da a Virada em ~7 a 15% das vitorias.",
+      "posicao_inicial": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/1",
+      "tamanho_da_reta_final": 6,
+      "limiar_bem_atras_milesimos": 800,
+      "niveis": {
+        "cacau": {"profundidade": 1, "candidatas": 0, "margem": 2000, "chance_do_erro_milesimos": 550, "chance_da_cegueira_milesimos": 500, "relogio_s": null},
+        "pita": {"profundidade": 1, "candidatas": 0, "margem": 1000, "chance_do_erro_milesimos": 350, "chance_da_cegueira_milesimos": 0, "relogio_s": 45},
+        "tex": {"profundidade": 2, "candidatas": 8, "margem": 0, "chance_do_erro_milesimos": 0, "chance_da_cegueira_milesimos": 0, "relogio_s": 30}
+      },
+      "pesos": {"corrida": 20, "sozinha_exposta": 1, "bloqueio": 53, "reta_final_trancada": 132, "ancora": -89, "meio": 104, "tirada": 246,
+        "por_triangulo": {
+          "sem_vez": [
+            -311, -370, -756, -297, -231, -249, -563, -261, -112, -1, -210, -180, -57, 141,
+            42, -175, -15, 237, 237, -161, -105, 295, 384, -121, -2, 77, 72, -73,
+            40, 140, 191, -48, 43, 167, 192, -103, 59, 241, 236, 40, 70, 206,
+            235, -82, 51, 144, 136, -141, 37, 202, 284, 5, 71, 117, 55, -75,
+            69, 198, 120, -276, 75, 196, 194, -151, 26, 120, -9, -120, -1, 251,
+            127, -9, 133, 93, 15, 33, 148, 426, 248, -234, 157, 407, 238, -164,
+            193, 437, 314, -182, 105, 327, 247, -25, 146, 97, 59, 96, 0, 144
+          ],
+          "com_vez": [
+            -217, -67, -211, -112, -244, -149, -353, -121, -121, 19, -88, -56, -33, 152,
+            122, -28, 31, 151, 226, -82, 192, 355, 529, -69, 129, 1, 22, 31,
+            82, 184, 269, -2, 113, 74, 427, -341, 37, 59, 122, 226, 104, 118,
+            126, 292, 28, -203, -52, -286, 54, 183, 315, -10, -37, -161, -171, -207,
+            -12, -193, 206, -16, -42, -223, -68, 456, -101, -208, -251, -1064, 7, -115,
+            -116, -141, -388, -491, -489, 432, -20, -80, -91, -108, -58, -44, -157, -175,
+            -65, -111, 18, -369, -139, -97, -30, -46, -237, -273, -278, 61, -238, 57
+          ]
+        }
+      },
+      "erro_medio_medido": {"cacau": 58, "pita": 39, "tex": 17},
+      "guia": {"chaves": ["gamaoGuiaPasso1", "gamaoGuiaPasso2", "gamaoGuiaPasso3", "gamaoGuiaPasso4", "gamaoGuiaPasso5", "gamaoGuiaPasso6", "gamaoGuiaPasso7", "gamaoGuiaPasso8", "gamaoGuiaPasso9", "gamaoGuiaPasso10"]}
+    }
+  },
+  "desafio": {
+    "sequencias": 20,
+    "faixas_milesimos": {"cacau": [0, 350], "pita": [450, 750], "tex": [850, 1000]},
+    "j_minimo": 2,
+    "j_maximo": 8,
+    "maximo_de_ajustes": 6
+  }
+}

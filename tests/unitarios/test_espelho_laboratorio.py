@@ -341,6 +341,84 @@ def test_a_base_adiantada_do_xadrez_viaja_no_espelho():
         assert len(campos) == 6 and campos[1] in ("w", "b"), f"linha {numero}: {fen!r}"
 
 
+# ── O motor Rust do gamão (spec 014, T044) ──────────────────────────────────
+
+CRATE_DO_GAMAO_NO_ESPELHO = ESPELHO / "jogos" / "jogo_gamao" / "motor_rust"
+
+
+def test_o_motor_rust_do_gamao_tem_cada_modulo_dentro_do_espelho():
+    """O irmão do teste do xadrez: todo `mod x;` de todo `.rs` espelhado do
+    gamão aponta para um arquivo que ESTÁ no espelho. Um módulo novo no
+    laboratório esquecido na lista faria o `cargo build` falhar no build da
+    imagem do Railway (T909), e não aqui."""
+    src = CRATE_DO_GAMAO_NO_ESPELHO / "src"
+    assert (src / "lib.rs").is_file(), "o espelho não traz o motor Rust do gamão"
+    assert (src / "bin" / "servidor_de_jogadas_gamao.rs").is_file(), (
+        "o espelho não traz o executável do servidor (src/bin/)"
+    )
+    for compilacao in ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml"):
+        assert (CRATE_DO_GAMAO_NO_ESPELHO / compilacao).is_file(), compilacao
+
+    modulos = 0
+    for arquivo in sorted(src.rglob("*.rs")):
+        for nome in _MOD_RUST.findall(arquivo.read_text("utf-8")):
+            modulos += 1
+            um, outro = _onde_mora_o_modulo(arquivo, nome)
+            assert um.is_file() or outro.is_file(), (
+                f"{arquivo.relative_to(ESPELHO)} declara `mod {nome};`, que não "
+                "está no espelho. Acrescente-o a `ARQUIVOS_ESPELHADOS` em "
+                f"`scripts/espelhar_laboratorio.py` e rode:\n"
+                f"  {COMANDO_PARA_REESPELHAR}"
+            )
+    # O `lib.rs` do gamão declara 20 módulos; sem esta guarda, uma expressão
+    # regular quebrada passaria sem achar nenhum.
+    assert modulos >= 15, f"achei só {modulos} `mod` no crate do gamão"
+
+
+def test_o_espelho_do_gamao_e_exatamente_o_que_o_carimbo_le():
+    """Nada espelhado que o carimbo ignore, e nada que o carimbo leia faltando:
+    o mesmo conjunto de `PADROES_RUST` do xadrez, sem mudança no núcleo."""
+    from motores.nucleo.processo_dart import PADROES_RUST, hashes_dos_fontes
+
+    no_espelho = {
+        a.relative_to(CRATE_DO_GAMAO_NO_ESPELHO).as_posix()
+        for a in CRATE_DO_GAMAO_NO_ESPELHO.rglob("*")
+        if a.is_file()
+    }
+    assert set(hashes_dos_fontes(CRATE_DO_GAMAO_NO_ESPELHO, PADROES_RUST)) == no_espelho
+
+
+def test_o_contrato_do_gamao_viaja_no_espelho():
+    """O executável do gamão recebe o contrato por `--contrato`, como o xadrez.
+    E o Magno não é nível do gamão (R-18): o contrato do servidor não o tem."""
+    contrato = ESPELHO / "jogos" / "jogo_gamao" / "contrato" / "contrato_gamao.json"
+    assert contrato.is_file(), f"o espelho não traz {contrato.relative_to(ESPELHO)}"
+    dados = json.loads(contrato.read_text(encoding="utf-8"))
+    assert dados["por_modalidade"], "o contrato do gamão veio sem modalidade"
+    for nome, modalidade in dados["por_modalidade"].items():
+        assert "magno" not in modalidade["niveis"], f"o Magno apareceu em {nome}"
+
+
+def test_o_espelho_do_gamao_nao_traz_o_gnubg():
+    """⛔ O GNU Backgammon (GPL) fica SÓ no PC do dono, como régua (RF-GAM-036).
+
+    A conversa com ele mora em `ia/jogos/jogo_gamao/calibracao/` e o programa em
+    `ia/ferramentas_externas/`: nenhum arquivo de lá entra no espelho, nem na
+    lista nem no disco, e nenhum nome de arquivo do espelho cita o gnubg.
+    """
+    from scripts.espelhar_laboratorio import ARQUIVOS_ESPELHADOS
+
+    proibidos = ("calibracao/", "ferramentas_externas/", "gnubg")
+    na_lista = [r for r in ARQUIVOS_ESPELHADOS if any(p in r for p in proibidos)]
+    assert not na_lista, f"a lista do espelho traz o que é do PC: {na_lista}"
+    no_disco = [
+        a.relative_to(ESPELHO).as_posix()
+        for a in ESPELHO.rglob("*")
+        if a.is_file() and any(p in a.relative_to(ESPELHO).as_posix() for p in proibidos)
+    ]
+    assert not no_disco, f"o espelho tem arquivos do PC: {no_disco}"
+
+
 def test_o_espelho_nao_e_uma_dependencia_de_caminho_disfarcada():
     """⛔ O que não estiver no repositório do backend não existe na nuvem.
 

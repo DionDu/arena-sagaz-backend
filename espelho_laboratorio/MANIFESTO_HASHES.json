@@ -2,7 +2,7 @@
   "versao_do_manifesto": "1.0.0",
   "sobre": "SHA-256 de cada arquivo copiado do laboratório para dentro do backend. A fonte da verdade continua sendo o código em ia/ - esta é uma cópia autorizada, não a posse (RF-DES-148/149). O cadeado tests/unitarios/test_espelho_laboratorio.py confere estes valores SEM precisar do ia/ no disco, e por isso NUNCA pula.",
   "origens": [
-    "ia/ (repositório arena-sagaz) - o motor de damas e o contrato dele",
+    "ia/ (repositório arena-sagaz) - os motores (damas, Pontinhos, Quatro, xadrez, gamão) e os contratos deles",
     "arena-sagaz-frontend/ - o contrato de dificuldade do Pontinhos, cuja fonte da verdade é o Dart do aplicativo (R-20)"
   ],
   "como_atualizar": "Não edite nada dentro de espelho_laboratorio/. Mexa no laboratório e rode, na máquina do dono: .venv\\\\Scripts\\\\python scripts\\\\espelhar_laboratorio.py",
@@ -471,6 +471,131 @@
       "caminho": "jogos/jogo_xadrez/posicoes/posicoes_adiantadas.txt",
       "sha256": "807aeccf4840d24e23d6b2e525993228af13ea584f6dfb5721823a85f9e825ae",
       "tamanho_bytes": 177494
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/Cargo.toml",
+      "sha256": "efd94ed9d140be9402456bc37f978a643c96f48308a6ebf1618e8a0b0f42bd4a",
+      "tamanho_bytes": 3073
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/Cargo.lock",
+      "sha256": "354ea7ce143a9caeb089071b78fe8874875c98f5dfe67b1787157d4a80ce7fa6",
+      "tamanho_bytes": 2669
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/rust-toolchain.toml",
+      "sha256": "cf9d7d1c4d0d0370b3e4d1d0aaea59ee17ee2af423ee575a885323c90bbce353",
+      "tamanho_bytes": 899
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/aleatorio.rs",
+      "sha256": "50485623569c9888e0ef3de35cc6fe50ca49f701a26c2f351ccd154b1b01d377",
+      "tamanho_bytes": 3266
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/avaliacao.rs",
+      "sha256": "da4cd521addb20ff04b1de29540763cd8335f060d755d2d6a1019872d6babe55",
+      "tamanho_bytes": 16279
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/busca.rs",
+      "sha256": "280fcdc41876f3d8db4c4f9930df26e88946f8acf3273f7d3747b9970a4acaad",
+      "tamanho_bytes": 10837
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/contrato.rs",
+      "sha256": "3b2b2d49ba1f3337fea51e6bd63ade13921fd2f9f2d16d4850a9ec77393f10cd",
+      "tamanho_bytes": 18225
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/corrida.rs",
+      "sha256": "eac4f884961f5b06e25fbb23727c840e483d3e73bb755498d7c3f0ad316bf0e9",
+      "tamanho_bytes": 2680
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/dados.rs",
+      "sha256": "c621451ad4eb157577ce2991eb7b0ff86c8392273bf46158d6fb2fddddd866c6",
+      "tamanho_bytes": 3355
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/despacho.rs",
+      "sha256": "32d47902bf78ff7e5c6dfac0d49fdd4cf17cf6563b941750459e6a72760d1fae",
+      "tamanho_bytes": 22428
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/fatos.rs",
+      "sha256": "270081e8f7c1e68ecfe01e021ae684ba431c3374d1ac617f68783880f60b4a21",
+      "tamanho_bytes": 7021
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/ffi.rs",
+      "sha256": "a557d039d847d2d0773a40c4b5a518ebd33a606b6badf5b43891dcac79a42799",
+      "tamanho_bytes": 7946
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/gerador.rs",
+      "sha256": "b81810ca9839302d3bc7a85931d118c8799d85196191d3e84fa5562f28eadad3",
+      "tamanho_bytes": 9302
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/lib.rs",
+      "sha256": "c022fcefdb6e32ee61344c5f67c5a5984d4982f4f9a231ea6fe87708f00e6475",
+      "tamanho_bytes": 2626
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/meta.rs",
+      "sha256": "8e2af8c12d94efd2140e9ff4d6fbfda6fcfb014c70feb553b3fcf04ce382cf9e",
+      "tamanho_bytes": 7473
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/niveis.rs",
+      "sha256": "e6633ab5672c14e279f1680cdbbf8353afd14199b41a7a145e6fbf75b0c41a60",
+      "tamanho_bytes": 5374
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/padrao.rs",
+      "sha256": "158bf5ac8a9a06f302d60f0d709eabc1fb70459580af269ef58794781c6ad8d6",
+      "tamanho_bytes": 12759
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/posicao.rs",
+      "sha256": "61597ad062877542c6dd9900988855a7e16973d3dce14651e678a1510fdde4b9",
+      "tamanho_bytes": 11057
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/recusa.rs",
+      "sha256": "6e131592daa8ae9306fae21520c8cfd664f9a7bba71aa9346a11e2ece32e76b5",
+      "tamanho_bytes": 9853
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/regras.rs",
+      "sha256": "7a68dacd172d06adba5ecee18b9119e9eed174b990fe8c2ffbeed1adaae1ce6a",
+      "tamanho_bytes": 5495
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/relogio.rs",
+      "sha256": "d6d8994db4782e2ebfab3c8faceffb3f2dfb601ce919d0965b9cf6ec8c58c45e",
+      "tamanho_bytes": 1443
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/retirada.rs",
+      "sha256": "b53b7a6067ba7477df17827d999f8f1d2e76b3765a65d389ba2e051bbdae217e",
+      "tamanho_bytes": 13550
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/vez.rs",
+      "sha256": "6f8badb2f3d828323b0a2839c587f9b1a5b92ad53d703b1052c7846da4544460",
+      "tamanho_bytes": 7243
+    },
+    {
+      "caminho": "jogos/jogo_gamao/motor_rust/src/bin/servidor_de_jogadas_gamao.rs",
+      "sha256": "99a640259dc355f23206e05d8941fd396c52ff5ecef1bccf05ff7de5c0a70c6c",
+      "tamanho_bytes": 22227
+    },
+    {
+      "caminho": "jogos/jogo_gamao/contrato/contrato_gamao.json",
+      "sha256": "653567d7128b29b056f2a75c4a9fc686e88c51bfebeba5e6831db3b5a4e45d11",
+      "tamanho_bytes": 5082
     },
     {
       "caminho": "contrato_dificuldade_pontinhos.json",

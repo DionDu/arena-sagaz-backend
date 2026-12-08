@@ -1,0 +1,16 @@
+# O compilador do motor do gamão, TRAVADO no MESMO do xadrez (spec 014,
+# research.md R-01): o `.a` guarda-chuva do iOS liga os três motores num
+# binário só, e dois compiladores diferentes ali seriam uma fonte de surpresa.
+#
+# Por quê travar: o binário que vai ao app, aos testes e ao servidor tem de sair
+# igual em qualquer máquina. Um `rustup update` que trocasse o compilador poderia
+# mudar o código gerado sem nenhum `.rs` mudar. Este arquivo entra no
+# `fonteSha256` do manifesto: trocar o compilador troca o carimbo, e o portão do
+# build pede o binário regerado.
+#
+# Era o `rustc --version` desta máquina em 04/12/2026 (o mesmo do xadrez):
+#   rustc 1.98.0 (88d9e12ae 2026-08-18)
+[toolchain]
+channel = "1.98.0"
+# Os alvos que o build_android.ps1 usa (o rustup os instala junto com o canal).
+targets = ["aarch64-linux-android", "armv7-linux-androideabi", "x86_64-linux-android"]
