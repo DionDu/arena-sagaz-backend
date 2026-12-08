@@ -505,6 +505,11 @@ def formato_do_jogo(co_jogo: str) -> str:
         # e o das damas: quem o confere e `_conferir_xadrez`, pelo `jogo` de
         # dentro da posicao.
         "xadrez": FORMATO_FEN,
+        # ⚠️ O gamao tambem e `fen`, no mesmo sentido do xadrez: "o texto de
+        # posicao do proprio jogo" (`data-model.md` §3.4 da spec 014). O `CHECK`
+        # da coluna so aceita `sequencia_lances` e `fen`, e troca-lo seria
+        # `ALTER` numa tabela com dados (item 14 da folha da T003).
+        "gamao": FORMATO_FEN,
     }
     if co_jogo not in formatos:
         raise PosicaoInvalida(

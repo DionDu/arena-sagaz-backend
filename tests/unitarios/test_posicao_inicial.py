@@ -161,7 +161,14 @@ def test_formato_inventado_e_recusado() -> None:
 
 @pytest.mark.parametrize(
     "co_jogo, esperado",
-    [("pontinhos", FORMATO_SEQUENCIA), ("damas", FORMATO_FEN), ("quatro", FORMATO_SEQUENCIA)],
+    [
+        ("pontinhos", FORMATO_SEQUENCIA),
+        ("damas", FORMATO_FEN),
+        ("quatro", FORMATO_SEQUENCIA),
+        ("xadrez", FORMATO_FEN),
+        # O gamão (T908 da spec 014): `fen` no sentido "o texto do próprio jogo".
+        ("gamao", FORMATO_FEN),
+    ],
 )
 def test_cada_jogo_declara_o_seu_formato(co_jogo: str, esperado: str) -> None:
     assert formato_do_jogo(co_jogo) == esperado
