@@ -598,6 +598,21 @@
       "tamanho_bytes": 5082
     },
     {
+      "caminho": "jogos/jogo_gamao/vetores/vetores_dados_gamao.json",
+      "sha256": "f7f0972ca8d88a42b97cb1eedc433773ff3523604872b7c7f3ae4395c324b63d",
+      "tamanho_bytes": 8950
+    },
+    {
+      "caminho": "jogos/jogo_gamao/vetores/vetores_paridade_gamao.json",
+      "sha256": "530163e7c6ace7fca9f440f76aa34da9fc936a94835faae8bee7393ce4a4ae3a",
+      "tamanho_bytes": 345966
+    },
+    {
+      "caminho": "jogos/jogo_gamao/vetores/vetores_padrao_gamao.json",
+      "sha256": "7147d78b3cba1edc13886c6365edd15fbb378bb5e7903d701d2e89652cc35808",
+      "tamanho_bytes": 175501
+    },
+    {
       "caminho": "contrato_dificuldade_pontinhos.json",
       "sha256": "0971d48f329419d6f71aa11de7aaa9e384c20bc1a15bda58eddf78ade0591c74",
       "tamanho_bytes": 7203

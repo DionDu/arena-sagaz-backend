@@ -1,0 +1,8040 @@
+{
+  "_comentario": "Vetores da ESCRITA PADRAO do gamao (spec 014, T043a; data-model.md §2.0; contracts/motor-gamao.md §2.11). GERADO por ferramentas_rust (cargo run --release --bin gerar_vetores_gamao): nao edite a mao. Cada caso e um pedido `padrao` (o GNU Backgammon ID e a jogada na notacao padrao) ou `recusa` (os lugares no vocabulario padrao), sem o contrato (cada ponta poe o seu), e os campos da resposta que as tres pontas comparam: cargo test (motor_rust/tests/vetores.rs), flutter test pela ponte (vetores_padrao_pela_ponte_test.dart) e o executavel do servidor (testes/test_vetores_padrao_pelo_executavel.py). O proprio GNU Backgammon confere este arquivo no PC (calibracao/conferir_padrao_com_gnubg.py).",
+  "campos_comparados": [
+    "gnubg_id",
+    "jogada",
+    "regra",
+    "de_padrao",
+    "para_padrao"
+  ],
+  "casos": [
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-14",
+          "12-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwATDgc/ABMA:MIEqAAAAAAAE",
+        "jogada": "13/11 13/8"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "modalidade": "tradicional",
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwATDgc/ABMA:MAEgAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_dados"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2",
+        "quem": 1
+      },
+      "resposta": {
+        "de_padrao": "1",
+        "para_padrao": null,
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j1",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "2",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "de_padrao": "24",
+        "para_padrao": "23",
+        "regra": "sem_destino_com_esses_dados"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "2",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2",
+        "quem": 1
+      },
+      "resposta": {
+        "de_padrao": "1",
+        "para_padrao": "2",
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "6",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "de_padrao": "24",
+        "para_padrao": "19",
+        "regra": "triangulo_trancado"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "de_padrao": "24",
+        "para_padrao": "off",
+        "regra": "ainda_nao_pode_tirar"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2",
+        "quem": 1
+      },
+      "resposta": {
+        "de_padrao": "1",
+        "para_padrao": "off",
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j1",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "6",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "de_padrao": "19",
+        "para_padrao": null,
+        "regra": "nao_e_sua_pedra"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "6",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "1",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "de_padrao": "19",
+        "para_padrao": "24",
+        "regra": "nao_e_sua_pedra"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "6",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "de_padrao": "19",
+        "para_padrao": "off",
+        "regra": "nao_e_sua_pedra"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2",
+        "quem": 1
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": null,
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j1",
+        "recusa_do_bar",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "1",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2",
+        "quem": 1
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": "1",
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j1",
+        "recusa_do_bar"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-18",
+          "18-16"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-3,5,-1,0,0,-4,0,-5,0,0,0,0,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4PPIATDgc/ABMA:cAkrAAAAAAAE",
+        "jogada": "24/18 18/16"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-20",
+          "14-20"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-3,5,-1,0,1,-4,0,-5,0,0,0,0,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwESDg88gBMA:MAEvAAAAAAAE",
+        "jogada": "8/5 11/5"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "16-10",
+          "13-10"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-3,5,0,0,1,-3,0,-5,-2,0,0,0,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "sM/BATDgc/ARIA:cAkvAAAAAAAE",
+        "jogada": "16/10 13/10"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-7",
+          "1-7",
+          "17-23",
+          "17-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,2,0,-3,4,0,0,0,-3,0,-5,-2,0,0,0,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4HPGAyCwz8EBMA:MAE7AAAAAAAE",
+        "jogada": "24/18 24/18 8/2 8/2"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-11",
+          "10-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "xj7BwQDgc8YDIA:cIkqAAAAAAAE",
+        "jogada": "13/11 10/5"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "6",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1",
+        "quem": 2
+      },
+      "resposta": {
+        "de_padrao": "19",
+        "para_padrao": null,
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j2",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "6",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "1",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1",
+        "quem": 2
+      },
+      "resposta": {
+        "de_padrao": "19",
+        "para_padrao": "24",
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "6",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "2",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "6",
+        "para_padrao": "2",
+        "regra": "sem_destino_com_esses_dados"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "6",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "6",
+        "para_padrao": "off",
+        "regra": "ainda_nao_pode_tirar"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "6",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1",
+        "quem": 2
+      },
+      "resposta": {
+        "de_padrao": "19",
+        "para_padrao": "off",
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j2",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "7",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "7",
+        "para_padrao": null,
+        "regra": "nao_e_sua_pedra"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "7",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "1",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "7",
+        "para_padrao": "1",
+        "regra": "nao_e_sua_pedra"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "7",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "7",
+        "para_padrao": "off",
+        "regra": "nao_e_sua_pedra"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "24",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "19",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "24",
+        "para_padrao": "19",
+        "regra": "triangulo_trancado"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1",
+        "quem": 2
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": null,
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j2",
+        "recusa_do_bar",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "1",
+        "posicao": "0,0,0,0,0,5,-2,3,0,2,0,-3,4,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/1",
+        "quem": 2
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": "24",
+        "regra": "nao_e_sua_vez"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j2",
+        "recusa_do_bar"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "7-10",
+          "7-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,0,1,5,-2,3,0,1,1,-3,3,0,0,0,-1,0,-5,-2,0,0,-2,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "0OeUAyDGPsHBAA:MAEuAAAAAAAE",
+        "jogada": "18/15* 18/14*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,0,1,5,0,3,0,-1,-1,-3,3,0,0,0,-1,0,-5,-2,0,0,-2,1/2,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "xj7BFQDQ5+AAaA:cAklAAAAAAAE",
+        "jogada": "bar/24"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "10-12",
+          "17-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,0,1,5,0,3,0,-1,-1,-3,3,0,0,0,-1,0,-5,-2,0,0,-2,2/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "0OfgAFjGPsEVAA:MIEqAAAAAAAE",
+        "jogada": "15/13 8/3"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-21",
+          "13-9",
+          "9-5",
+          "8-4"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,0,1,5,0,3,0,0,-1,-4,3,0,0,0,0,0,-5,-2,0,-1,-2,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "ln3ACwDQ5+AAWA:cAkyAAAAAAAE",
+        "jogada": "bar/21 13/9 9/5 8/4"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "11-17",
+          "12-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,1,2,5,0,2,0,0,-1,-4,2,0,0,0,0,0,-5,-2,1,-1,-2,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "aJ/BADGWfcALAA:MAE3AAAAAAAE",
+        "jogada": "14/8 13/8"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "de": "19",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "0,0,0,1,2,5,0,2,0,0,-1,-4,2,0,0,0,0,0,-5,-2,1,-1,-2,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "de_padrao": "6",
+        "para_padrao": null,
+        "regra": "triangulo_trancado"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "de": "20",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "0,0,0,1,2,5,0,2,0,0,-1,-4,2,0,0,0,0,0,-5,-2,1,-1,-2,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "de_padrao": "5",
+        "para_padrao": null,
+        "regra": "ainda_nao_pode_tirar"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "4-1",
+          "6-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,1,2,5,0,2,0,0,0,-3,2,0,0,0,-2,0,-5,-2,1,-1,-2,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "ln0GBwBon8EAMQ:cIkuAAAAAAAE",
+        "jogada": "4/1 6/1"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-16",
+          "16-20",
+          "17-21",
+          "17-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-3,2,0,0,0,-2,0,-5,-2,1,-1,-2,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "w57BADGWfQYHAA:MAEyAAAAAAAE",
+        "jogada": "13/9 9/5 8/4* 8/4"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-5,-3,-2,-1,-2,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "1u4DBgDDnsEAWA:cAk3AAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-23",
+          "19-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-5,-3,-2,-1,-2,2/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "w57BAFjW7gMGAA:MAEuAAAAAAAE",
+        "jogada": "6/2 6/3"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-3,-3,-2,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "brsDBgDDnsEAWA:cIkqAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-3,-3,-2,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "1",
+        "para_padrao": null,
+        "regra": "pedra_do_meio_primeiro"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "2",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-3,-3,-2,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "1",
+        "para_padrao": "2",
+        "regra": "pedra_do_meio_primeiro"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-3,-3,-2,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "1",
+        "para_padrao": "off",
+        "regra": "pedra_do_meio_primeiro"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-3,-3,-2,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": null,
+        "regra": "triangulo_trancado"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_do_bar",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "1",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-3,-3,-2,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": "1",
+        "regra": "sem_destino_com_esses_dados"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_do_bar"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "18",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-3,-3,-2,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": "18",
+        "regra": "triangulo_trancado"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_do_bar"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-16",
+          "16-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-2,2,0,0,0,0,0,-3,-3,-2,-2,-3,2/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "w57BAFhuuwMGAA:MAEmAAAAAAAE",
+        "jogada": "13/9 9/8"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-1,2,0,0,0,-1,0,-3,-3,-2,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "brsTBADDnsEAWA:cIkuAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-21",
+          "12-15"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,-1,2,0,0,0,-1,0,-3,-3,-2,-2,-3,2/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "w57BAFhuuxMEAA:MAEuAAAAAAAE",
+        "jogada": "8/4 13/10"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,-1,0,0,0,-3,-3,-3,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "bneHAADDnsEAWA:cAk3AAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "15-17",
+          "17-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,-1,0,0,0,-3,-3,-3,-2,-3,2/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "w57BAFhud4cAAA:MAEqAAAAAAAE",
+        "jogada": "10/8 8/4"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,0,0,0,0,-3,-3,-4,-2,-3,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "bu8OAADDnsEAWA:cIkuAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-f",
+          "19-f",
+          "19-f",
+          "20-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,0,0,0,0,-3,-3,-4,-2,-3,2/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "w57BAFhu7w4AAA:MAE7AAAAAAAE",
+        "jogada": "6/off 6/off 6/off 5/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,0,0,0,0,0,-2,-4,-2,-3,2/1,0/0,4/1"
+      },
+      "resposta": {
+        "gnubg_id": "bm8AADDsGQyABQ:cIkyAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "20-f",
+          "23-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,0,0,0,0,0,-2,-4,-2,-3,2/1,0/0,4/2"
+      },
+      "resposta": {
+        "gnubg_id": "w57BAFhubwAAAA:MAErAAAAAAAE",
+        "jogada": "5/off 2/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-20",
+          "24-20"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,0,0,0,0,0,-1,-4,-2,-2,2/1,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "thcAAAx7BgNgAQ:cIkyAAAAAAAE",
+        "jogada": "bar/20* 24/20"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,0,0,0,0,0,2,-4,-2,-2,1/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "w57BgCG2BwAAAQ:MAE3AAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-19",
+          "19-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,0,0,0,0,0,2,-4,-2,-2,1/0,1/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "tgcAAA17BgOGAA:cIkqAAAAAAAE",
+        "jogada": "24/19 19/17"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,0,0,2,4,0,2,0,0,0,0,2,0,0,0,1,0,0,2,-4,-2,-2,0/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "w57BEAO2BwAAAQ:MIEuAAAAAAAE",
+        "jogada": "bar/22"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-8",
+          "13-8",
+          "8-3",
+          "8-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,-1,0,2,4,0,2,0,0,0,0,2,0,0,0,1,0,0,2,-4,-2,-2,0/0,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "tgcAIAx7BkMMAA:cIk2AAAAAAAE",
+        "jogada": "13/8 13/8 8/3* 8/3"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,2,4,0,2,0,0,0,0,0,0,0,0,1,0,0,2,-4,-2,-2,0/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "M3sGEAO2BwAAAQ:MIEmAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "de": "21",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "2,0,2,0,2,4,0,2,0,0,0,0,0,0,0,0,1,0,0,2,-4,-2,-2,0/0,1/0,6/2"
+      },
+      "resposta": {
+        "de_padrao": "4",
+        "para_padrao": null,
+        "regra": "pedra_do_meio_primeiro"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "de": "21",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "1",
+        "posicao": "2,0,2,0,2,4,0,2,0,0,0,0,0,0,0,0,1,0,0,2,-4,-2,-2,0/0,1/0,6/2"
+      },
+      "resposta": {
+        "de_padrao": "4",
+        "para_padrao": "24",
+        "regra": "pedra_do_meio_primeiro"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "de": "21",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "2,0,2,0,2,4,0,2,0,0,0,0,0,0,0,0,1,0,0,2,-4,-2,-2,0/0,1/0,6/2"
+      },
+      "resposta": {
+        "de_padrao": "4",
+        "para_padrao": "off",
+        "regra": "pedra_do_meio_primeiro"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "2,0,2,0,2,4,0,2,0,0,0,0,0,0,0,0,1,0,0,2,-4,-2,-2,0/0,1/0,6/2"
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": null,
+        "regra": "triangulo_trancado"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_do_bar",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "1",
+        "posicao": "2,0,2,0,2,4,0,2,0,0,0,0,0,0,0,0,1,0,0,2,-4,-2,-2,0/0,1/0,6/2"
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": "24",
+        "regra": "triangulo_trancado"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_do_bar"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "2",
+        "posicao": "2,0,2,0,2,4,0,2,0,0,0,0,0,0,0,0,1,0,0,2,-4,-2,-2,0/0,1/0,6/2"
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": "23",
+        "regra": "sem_destino_com_esses_dados"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_do_bar"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-12",
+          "5-4"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,2,4,0,2,0,0,0,0,0,0,0,0,1,0,0,2,-4,-2,-2,0/0,1/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "tgcAAM3sGUAMAA:cIkmAAAAAAAE",
+        "jogada": "17/12 5/4"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-4",
+          "4-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,1,1,4,0,2,0,0,0,1,0,0,0,0,0,0,0,2,-4,-2,-2,0/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "s3qGAAO2BwAAAQ:MAEmAAAAAAAE",
+        "jogada": "bar/21* 21/20*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-19"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,-1,4,0,2,0,0,0,1,0,0,0,0,0,0,0,2,-4,-2,-2,0/2,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "tgcACMx4hgCDAQ:cAkzAAAAAAAE",
+        "jogada": "bar/19"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "23-24",
+          "21-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,-1,4,0,2,0,0,0,1,0,0,0,0,0,0,1,2,-4,-2,-2,0/1,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "M54hoEG2BwAIAA:MIElAAAAAAAE",
+        "jogada": "2/1 4/1"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-23",
+          "8-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,-1,4,0,2,0,0,0,1,0,0,0,0,0,0,1,2,-3,-2,-1,-2/1,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "awcACMx4hoAGAQ:cIkpAAAAAAAE",
+        "jogada": "bar/23* 8/5*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,1,4,0,1,0,0,0,1,0,0,0,0,0,0,1,2,-3,-2,1,-2/0,2/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "Mz0hoBGzAwCAAQ:MIEuAAAAAAAE",
+        "jogada": "bar/20*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-19",
+          "8-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,-1,4,0,1,0,0,0,1,0,0,0,0,0,0,1,2,-3,-2,1,-2/1,1/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "swMABM14QkAjAQ:cAkvAAAAAAAE",
+        "jogada": "bar/19 8/5*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-5",
+          "m-4"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,1,4,0,0,0,0,0,1,0,0,0,0,0,0,2,2,-3,-2,1,-2/0,2/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "Mz0QsBGzAwCAAQ:MIEyAAAAAAAE",
+        "jogada": "bar/20* bar/21"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-20",
+          "23-19"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,-1,-1,4,0,0,0,0,0,1,0,0,0,0,0,0,2,2,-3,-2,1,-2/1,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "swMAFMx4IGAjAQ:cIkyAAAAAAAE",
+        "jogada": "bar/20 23/19"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "4-7",
+          "7-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,-1,-1,4,0,0,0,0,0,1,0,0,0,0,0,0,3,3,-3,-2,0,-2/0,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "Mx4IuAOzAwAUAA:MAEvAAAAAAAE",
+        "jogada": "21/18 18/12"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-17",
+          "17-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,-1,4,0,0,0,0,0,1,-1,0,0,0,0,0,3,3,-3,-2,0,-2/0,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "swMECMx4IOAOAA:cAkqAAAAAAAE",
+        "jogada": "19/17 17/13*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-2",
+          "2-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,-1,4,0,0,0,0,0,1,1,0,0,0,0,0,2,3,-3,-2,0,-2/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "Mx4osAOzAwAEAQ:MIEpAAAAAAAE",
+        "jogada": "bar/23 23/20"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-2",
+          "2-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,0,2,0,-2,4,0,0,0,0,0,1,1,0,0,0,0,0,2,3,-3,-2,0,-2/0,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "swMADMx4oMAOAA:cAkmAAAAAAAE",
+        "jogada": "6/2 2/1"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-23",
+          "21-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-2,3,0,0,0,0,0,1,1,0,0,0,0,0,2,3,-3,-2,0,-2/0,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "ZxwosAOzAwAMAA:MAElAAAAAAAE",
+        "jogada": "3/2 4/2"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-18",
+          "19-14"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-2,3,0,0,0,0,0,1,1,0,0,0,0,0,2,3,-2,-1,-2,-2/0,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "WwMADJxxoMAOAA:cIkmAAAAAAAE",
+        "jogada": "19/18 19/14"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "3,0,2,0,-2,3,0,0,0,0,0,1,1,0,0,0,0,0,2,3,-2,-1,-2,-2/0,0/0,6/1"
+      },
+      "resposta": {
+        "de_padrao": "1",
+        "para_padrao": null,
+        "regra": "ainda_nao_pode_tirar"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "5-8",
+          "8-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-2,3,0,0,0,0,0,1,1,1,0,0,0,1,0,3,-2,-1,-2,-2/0,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "ZxyokANbAwAMAA:MIEuAAAAAAAE",
+        "jogada": "20/17 17/12*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-22",
+          "18-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-1,3,0,0,0,0,0,1,-1,1,0,0,0,1,0,3,-2,-1,-2,-2/1,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "WwMECJxxICEHAQ:cIkuAAAAAAAE",
+        "jogada": "bar/22* 18/13*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-1,3,0,0,0,0,0,1,1,1,0,0,0,0,0,3,-2,1,-2,-2/0,2/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "ZxyowAmbAQCCAQ:MIEuAAAAAAAE",
+        "jogada": "bar/20"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-17",
+          "17-16"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-2,3,0,0,0,0,0,1,1,1,0,0,0,0,0,3,-2,1,-2,-2/0,1/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwEABp1xoAInAA:cIkmAAAAAAAE",
+        "jogada": "22/17 17/16"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-5",
+          "5-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-2,3,0,0,0,0,0,1,1,1,0,1,0,0,0,3,-2,0,-2,-2/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "ZxyohAObAQAGAQ:MAE3AAAAAAAE",
+        "jogada": "bar/20 20/14"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-11",
+          "20-16"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-2,3,0,0,0,0,-1,1,1,1,0,1,0,0,0,3,-2,0,-2,-2/0,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwEIDJxxoBIOAA:cAkmAAAAAAAE",
+        "jogada": "12/11* 20/16"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-2",
+          "5-7",
+          "7-9",
+          "9-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-2,3,0,0,0,0,1,0,1,1,0,2,0,0,0,2,-2,0,-2,-2/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "ZxykDAObAQAGAQ:MAEpAAAAAAAE",
+        "jogada": "bar/23 20/18 18/16 16/14*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-22",
+          "14-8"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,-1,2,0,-1,3,0,0,0,0,-1,0,1,1,0,2,0,0,0,2,-2,0,-2,-2/1,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwEIRJxxQBkGAQ:cAkvAAAAAAAE",
+        "jogada": "bar/22 14/8"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "11-12",
+          "2-8"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,-1,2,0,-1,3,0,1,0,0,-1,0,1,0,0,2,0,0,0,2,-2,1,-2,-2/0,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "Z5wghgmbAQhEAA:MAEnAAAAAAAE",
+        "jogada": "14/13 23/17*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-20",
+          "16-12"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-1,3,0,-1,0,0,0,-1,1,0,0,2,0,0,0,2,-2,1,-2,-2/1,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwGECJxxQAwTAQ:cIkyAAAAAAAE",
+        "jogada": "bar/20 16/12*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-1,3,0,-1,0,0,0,1,1,0,0,1,0,0,0,3,-2,1,-2,-2/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "ZxwowgmbAUAEAQ:MAEvAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-9",
+          "9-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,2,0,-1,3,0,-1,0,0,0,1,1,0,0,1,0,0,0,3,-2,1,-2,-2/0,1/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwFABJ1xoAgnAA:cAkzAAAAAAAE",
+        "jogada": "13/9 9/3"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-5",
+          "5-8"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,-1,3,0,-1,0,0,0,1,0,0,0,1,0,0,0,3,-2,1,-2,-2/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zgQwgmbAUAEAQ:MIEuAAAAAAAE",
+        "jogada": "bar/20 20/17"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "20-19",
+          "16-12"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,-1,3,0,-2,0,0,0,1,0,0,0,1,0,0,0,3,-2,1,-2,-2/0,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwHACJzjQAgnAA:cAkmAAAAAAAE",
+        "jogada": "20/19 16/12"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "5-7",
+          "8-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,-1,3,0,-2,0,0,0,2,0,0,0,0,0,0,1,2,-2,1,-2,-2/0,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zgwoAmbAcAIAA:MIEqAAAAAAAE",
+        "jogada": "20/18 17/12"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "20-19",
+          "19-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,-1,-1,0,0,0,2,-1,0,0,0,0,0,1,2,-2,1,-2,-2/0,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwGCApzjwIAmAA:cAknAAAAAAAE",
+        "jogada": "20/19 19/13*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-2",
+          "2-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,-1,-1,0,0,0,2,1,0,0,0,0,0,1,1,-2,1,-2,-2/0,1/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "5ziwQAmbAUABAQ:MIEpAAAAAAAE",
+        "jogada": "bar/23 23/20"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-20",
+          "20-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,-1,3,-1,-1,0,0,0,2,1,0,0,0,0,0,1,1,-2,1,-2,-2/0,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwFACZzjwAIlAA:cIkpAAAAAAAE",
+        "jogada": "22/20 20/17"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "8-9",
+          "9-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,-1,3,-1,-1,0,0,0,2,1,0,0,0,1,0,1,1,-2,0,-2,-2/0,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "5ziwkAKbAUAJAA:MAEmAAAAAAAE",
+        "jogada": "17/16 16/12*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,-1,3,-1,0,0,0,0,2,-1,0,0,0,1,0,1,1,-2,0,-2,-2/1,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwECCZzjwCAFAQ:cAkmAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "5-10",
+          "10-15",
+          "13-18",
+          "15-20"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,-1,3,-1,0,0,0,0,2,-1,0,0,0,1,0,1,1,-2,0,-2,-2/1,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zgwSEGbAQIJAA:MIE2AAAAAAAE",
+        "jogada": "20/15 15/10 12/7 10/5*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,-1,0,0,0,0,2,0,0,0,0,1,-1,1,-1,-2,0,-2,-2/2,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "myUAApzjwCCBAQ:cIkpAAAAAAAE",
+        "jogada": "bar/22"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "18-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,-1,0,0,0,0,2,0,0,0,0,1,-1,1,-1,-2,1,-2,-2/1,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zgwSESbJQACAA:MIE2AAAAAAAE",
+        "jogada": "7/2"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,-1,0,0,0,0,2,0,0,0,0,1,0,1,-1,-2,1,-3,-2/1,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "OwsAApzjwCARAQ:cAkqAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "7-11",
+          "11-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,-1,0,0,0,0,2,0,0,0,0,1,0,1,-1,-2,1,-3,-2/1,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zgwSEQ7CwACAA:MAEzAAAAAAAE",
+        "jogada": "18/14 14/8*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-22",
+          "m-22",
+          "22-19",
+          "19-16"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,0,0,0,0,0,2,0,0,0,0,-1,0,1,-1,-2,1,-3,-2/2,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "O4sAAJzjwICIAQ:cIktAAAAAAAE",
+        "jogada": "bar/22 bar/22 22/19 19/16"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-21",
+          "23-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,0,0,0,0,0,2,0,0,0,1,-1,0,1,-1,-2,2,-3,-2/0,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zgwRAw7iwAAAA:MAEqAAAAAAAE",
+        "jogada": "8/4 2/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-16",
+          "22-20"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,0,0,0,0,0,2,0,0,0,1,0,0,1,-1,-3,2,-2,-2/0,0/0,7/1"
+      },
+      "resposta": {
+        "gnubg_id": "mwsAAM5xYIgYAA:cAkrAAAAAAAE",
+        "jogada": "22/16 22/20*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-5",
+          "21-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,0,0,0,0,0,2,0,0,0,2,0,0,1,1,-3,0,-2,-2/0,1/0,7/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zgwjAKbAwCAAA:MIEmAAAAAAAE",
+        "jogada": "bar/20 4/3"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "20-17",
+          "19-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,-1,3,0,0,0,0,0,2,0,0,0,2,0,0,1,1,-2,-1,-2,-2/0,0/0,7/1"
+      },
+      "resposta": {
+        "gnubg_id": "WwMABM5xYBgFAA:cIkpAAAAAAAE",
+        "jogada": "20/17 19/17"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "5-10",
+          "10-15",
+          "15-20",
+          "20-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,-1,3,0,0,0,0,0,2,0,0,0,2,2,0,0,0,-2,-1,-2,-2/0,0/0,7/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zgwbABbAwAEAA:MIE2AAAAAAAE",
+        "jogada": "20/15 15/10 10/5 5/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-3",
+          "12-8"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,3,0,0,3,0,0,0,0,0,2,0,0,0,2,2,0,0,0,-2,-1,-2,-2/0,0/0,8/1"
+      },
+      "resposta": {
+        "gnubg_id": "WwMAAOc4MGwAAA:cAkuAAAAAAAE",
+        "jogada": "6/3 12/8"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "21-f",
+          "21-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,4,0,0,2,0,1,0,0,0,1,0,0,0,2,2,0,0,0,-2,-1,-2,-2/0,0/0,8/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zEhbABbAwAAAA:MAEuAAAAAAAE",
+        "jogada": "4/off 4/1"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-13",
+          "17-16"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,4,0,0,2,0,1,0,0,0,1,0,0,0,2,2,0,0,0,0,-1,-2,-3/0,0/0,9/1"
+      },
+      "resposta": {
+        "gnubg_id": "twAAgPOYEDYAAA:cAkmAAAAAAAE",
+        "jogada": "17/13 17/16"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-f",
+          "23-f",
+          "23-f",
+          "24-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,4,0,0,2,0,1,0,0,0,1,1,0,0,3,0,0,0,0,0,-1,-2,-3/0,0/0,9/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zGhOAC3AAAAAA:MAEyAAAAAAAE",
+        "jogada": "3/off 2/off 2/off 1/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "de": "23",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "3,0,4,0,0,2,0,1,0,0,0,1,1,0,0,3,0,0,0,0,0,-1,-2,-3/0,0/0,9/2"
+      },
+      "resposta": {
+        "de_padrao": "2",
+        "para_padrao": null,
+        "regra": "tirar_so_a_mais_longe"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "de": "23",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "3,0,4,0,0,2,0,1,0,0,0,1,1,0,0,3,0,0,0,0,0,-1,-2,-3/0,0/0,9/2"
+      },
+      "resposta": {
+        "de_padrao": "2",
+        "para_padrao": "off",
+        "regra": "tirar_so_a_mais_longe"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "16-12",
+          "16-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,4,0,0,2,0,1,0,0,0,1,1,0,0,3,0,0,0,0,0,0,0,-2/0,0/0,13/1"
+      },
+      "resposta": {
+        "gnubg_id": "AwAAOI8JxQEAAA:cIkyAAAAAAAE",
+        "jogada": "16/12 16/11"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-f",
+          "24-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,0,4,0,0,2,0,1,0,0,1,2,1,0,0,1,0,0,0,0,0,0,0,-2/0,0/0,13/2"
+      },
+      "resposta": {
+        "gnubg_id": "5zHRIgADAAAAAA:MAE3AAAAAAAE",
+        "jogada": "1/off 1/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "0,0,0,0,0,14,0,0,0,0,0,0,-3,0,0,0,0,0,-2,-2,-2,-2,-2,-2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "27aBAwDg/wcAQA:cAk3AAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-18",
+          "18-16"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwATDgc/ABMA:cAkrAAAAAAAE",
+        "jogada": "24/18 18/16"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "modalidade": "tradicional",
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwATDgc/ABMA:cAkgAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_dados"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-17",
+          "1-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,1,-3,0,-5,0,0,0,0,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwESDgc/ABMA:MIEqAAAAAAAE",
+        "jogada": "13/8 24/22"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "16-11",
+          "24-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,-1,0,0,5,0,3,0,0,0,-4,5,0,0,1,-4,0,-5,0,0,0,0,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4PPgASTgc/ARIA:cIkmAAAAAAAE",
+        "jogada": "16/11 24/23"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-3",
+          "12-15"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,-1,0,0,5,0,3,0,0,1,-4,5,0,0,0,-4,0,-5,0,0,0,1,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4HPkAxDg8+ABJA:MIEpAAAAAAAE",
+        "jogada": "24/22 13/10"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-11",
+          "13-9"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,-2,0,0,5,0,3,0,0,1,-3,5,0,-1,0,-4,0,-5,0,0,0,1,0/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4PPEAQzgc+QDEA:cAkqAAAAAAAE",
+        "jogada": "13/11 13/9"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-17",
+          "15-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,-2,0,0,5,0,3,1,0,2,-3,3,0,-1,0,-4,0,-5,0,0,0,1,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4HOZAxDg88QBDA:MIEqAAAAAAAE",
+        "jogada": "13/8 10/8"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-8",
+          "9-8"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,-2,0,0,5,0,3,1,0,2,-2,3,0,0,0,-6,0,-5,0,0,0,1,0/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4PODAQzgc5kDEA:cIkmAAAAAAAE",
+        "jogada": "13/8 9/8"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "3-7",
+          "7-12"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,-2,0,0,5,0,5,0,0,2,-2,2,0,0,0,-6,0,-5,0,0,0,1,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4PMxAxDg84MBDA:MIEyAAAAAAAE",
+        "jogada": "22/18 18/13"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "8-7",
+          "8-7",
+          "6-5",
+          "6-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,-1,0,0,5,0,5,0,0,2,-3,2,0,0,0,-6,0,-5,0,0,0,1,0/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4PODAwjg8zEDEA:cIkkAAAAAAAE",
+        "jogada": "8/7 8/7 6/5 6/5"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "3-4",
+          "4-9"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,-1,0,2,3,2,3,0,0,2,-3,2,0,0,0,-6,0,-5,0,0,0,1,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sNsxAxDg84MDCA:MIEmAAAAAAAE",
+        "jogada": "22/21 21/16"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-9",
+          "11-10"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,0,2,3,2,3,-1,0,2,-3,2,0,0,0,-6,0,-5,0,0,0,1,0/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4PODIwCw2zEDEA:cAkmAAAAAAAE",
+        "jogada": "13/9* 11/10"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-1",
+          "17-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,0,2,3,2,3,1,1,1,-3,1,0,0,0,-6,0,-5,0,0,0,1,0/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sNtVAhDg84MDQA:MAEnAAAAAAAE",
+        "jogada": "bar/24 8/2*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-22",
+          "13-7"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,2,3,2,3,1,1,1,-3,1,0,0,0,-5,0,-5,0,0,0,-1,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "wueDAyCw21UCQA:cAkvAAAAAAAE",
+        "jogada": "bar/22 13/7"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-20",
+          "17-20",
+          "19-22",
+          "19-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,2,3,3,3,1,1,1,-3,0,0,0,0,-5,0,-5,0,0,1,-1,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sLurAAjC54MDIA:MIEtAAAAAAAE",
+        "jogada": "8/5 8/5 6/3* 6/3"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-21",
+          "21-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,2,3,3,3,1,1,1,-3,0,0,0,0,-3,0,-3,-2,0,-2,-1,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "mp2DAyCwu6sAQA:cAkuAAAAAAAE",
+        "jogada": "bar/21 21/18"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-23",
+          "12-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,2,3,3,3,1,1,1,-3,0,0,0,0,-3,1,-3,-2,0,-2,-1,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sLurgACanYMDIA:MAEzAAAAAAAE",
+        "jogada": "6/2 13/7*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-21",
+          "10-9"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,2,3,3,3,1,1,1,-2,0,0,0,0,-3,-1,-2,-2,0,-2,-2,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "NlsHAyCwu6sAQA:cAkmAAAAAAAE",
+        "jogada": "bar/21 10/9"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-21",
+          "12-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,2,3,3,3,2,0,1,-2,0,0,0,0,-3,-1,-2,-2,1,-2,-2,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sLubAAQ2WwcDIA:MAEzAAAAAAAE",
+        "jogada": "8/4* 13/7"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-21",
+          "11-10"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,2,3,3,3,2,0,1,-1,0,0,0,0,-2,-2,-2,-2,-1,-2,-2,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "trYNAiCwu5sAQA:cAkmAAAAAAAE",
+        "jogada": "bar/21* 11/10"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-2",
+          "17-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,2,3,3,3,2,1,0,-1,0,0,0,0,-2,-2,-2,-2,1,-2,-2,0/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sLtbAAQ22wYBUA:MAEqAAAAAAAE",
+        "jogada": "bar/23 8/4*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "-1,-1,0,0,2,3,3,3,2,1,0,-1,0,0,0,0,-1,-2,-2,-2,-1,-2,-2,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "trYFASiwu1sAQA:cIkuAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-20",
+          "20-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,-1,0,0,2,3,3,3,2,1,0,-1,0,0,0,0,-1,-2,-2,-2,-1,-2,-2,0/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sLtbAEC2tgUBKA:MIElAAAAAAAE",
+        "jogada": "8/5 5/4"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "-1,-1,0,0,2,3,3,3,2,1,0,-1,0,0,0,0,0,-2,-2,-2,-2,-2,-2,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "tm0DASiwu1sAQA:cAk7AAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-4",
+          "2-4"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,-1,0,0,2,3,3,3,2,1,0,-1,0,0,0,0,0,-2,-2,-2,-2,-2,-2,0/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sLtbAEC2bQMBKA:MIEpAAAAAAAE",
+        "jogada": "24/21 23/21"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,2,3,3,3,2,1,0,-1,0,0,0,0,0,-2,-2,-2,-2,-2,-2,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "tm0DAQawu1sAQA:cIkqAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-15",
+          "15-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,2,3,3,3,2,1,0,-1,0,0,0,0,0,-2,-2,-2,-2,-2,-2,0/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sLtbAEC2bQMBBg:MIEpAAAAAAAE",
+        "jogada": "13/10 10/8"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,2,3,3,3,2,1,0,0,0,0,0,0,-1,-2,-2,-2,-2,-2,-2,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "tm0LAAawu1sAQA:cIkpAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-19",
+          "19-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,2,3,3,3,2,1,0,0,0,0,0,0,-1,-2,-2,-2,-2,-2,-2,0/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sLtbAEC2bQsABg:MIEpAAAAAAAE",
+        "jogada": "8/6 6/3"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24",
+          "10-9",
+          "7-6",
+          "6-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,2,3,3,3,2,1,0,0,0,0,0,0,0,-2,-2,-2,-2,-3,-2,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "dtsGAAawu1sAQA:cIkkAAAAAAAE",
+        "jogada": "bar/24 10/9 7/6 6/5"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-23",
+          "23-24",
+          "23-24",
+          "23-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,3,3,2,3,3,0,0,0,0,0,0,0,0,-2,-2,-2,-2,-3,-2,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "cLc7ACB22wYABg:MIEkAAAAAAAE",
+        "jogada": "3/2 2/1* 2/1 2/1"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-23",
+          "9-6"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,3,3,2,3,3,0,0,0,0,0,0,0,0,-2,-2,-2,-2,-2,0,-3/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "Z9sGAAZwtzsAQA:cIkpAAAAAAAE",
+        "jogada": "bar/23 9/6"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "18-21",
+          "20-23",
+          "20-23",
+          "21-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,3,4,2,3,2,0,0,0,0,0,0,0,0,-2,-2,-2,-2,-2,1,-3/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "cG83ABBn2wYABg:MIEtAAAAAAAE",
+        "jogada": "7/4 5/2* 5/2 4/1"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-20",
+          "20-16"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,3,4,2,3,2,0,0,0,0,0,0,0,0,-1,-2,0,-2,-2,-2,-4/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b5sFAAZwbzcAQA:cIkyAAAAAAAE",
+        "jogada": "bar/20 20/16"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-22",
+          "18-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,3,4,2,3,2,0,0,0,0,0,0,1,0,-1,-2,0,-2,-2,-2,-4/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "cG83IABvmwUABg:MAEuAAAAAAAE",
+        "jogada": "6/3 7/3"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "16-14",
+          "6-2"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,0,-2,3,4,2,3,2,0,0,0,0,0,0,1,0,0,-1,0,-2,-4,-2,-4/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28CAAZwbzcgAA:cAkqAAAAAAAE",
+        "jogada": "16/14 6/2"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "4-10",
+          "10-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,1,0,-2,3,3,2,3,2,0,0,0,0,1,0,0,0,0,-1,0,-2,-4,-2,-4/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4m43CABvbwIABg:MAEnAAAAAAAE",
+        "jogada": "21/15 15/14"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "14-12",
+          "12-7"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,1,0,-1,3,3,2,3,2,0,-1,0,0,1,0,0,0,0,-1,0,-2,-4,-2,-4/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28CBATibjcIAA:cIkqAAAAAAAE",
+        "jogada": "14/12 12/7"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "11-16",
+          "16-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,1,0,-1,3,3,3,3,2,0,-1,0,0,0,0,0,0,0,-1,0,-2,-4,-2,-4/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4u5uAABvbwIEBA:MIEmAAAAAAAE",
+        "jogada": "14/9 9/8"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-4",
+          "8-4"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,1,0,-1,3,3,3,3,2,0,0,0,0,0,0,0,-1,0,-1,0,-2,-4,-2,-4/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28SAATi7m4AAA:cAkqAAAAAAAE",
+        "jogada": "6/4* 8/4"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-2",
+          "17-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,1,0,2,3,2,3,2,2,0,0,0,0,0,0,0,-1,0,-1,0,-2,-4,-2,-4/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "stttAABvbxIAQA:MAElAAAAAAAE",
+        "jogada": "bar/23* 8/7"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-19",
+          "7-2"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,-1,0,2,3,2,3,2,2,0,0,0,0,0,0,0,0,-1,-1,0,-2,-4,-2,-4/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28KABDY7TYAQA:cAk3AAAAAAAE",
+        "jogada": "bar/19* 7/2*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "0,1,0,2,3,2,2,2,2,0,0,0,0,0,0,0,0,-1,1,0,-2,-4,-2,-4/0,2/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "sts2AAFvbwQAYA:MAE3AAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "5-2",
+          "19-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,1,0,2,3,2,2,2,2,0,0,0,0,0,0,0,0,-1,1,0,-2,-4,-2,-4/0,2/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28EAGCy2zYAAQ:cIklAAAAAAAE",
+        "jogada": "5/2 19/18*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,2,0,2,2,2,2,2,2,0,0,0,0,0,0,0,0,1,0,0,-2,-4,-2,-4/0,3/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "Zts2gABvbwAAcA:MIEpAAAAAAAE",
+        "jogada": "bar/22"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "18-17",
+          "17-16",
+          "4-3",
+          "4-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,2,-1,2,2,2,2,2,2,0,0,0,0,0,0,0,0,1,0,0,-2,-4,-2,-4/0,2/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28AAGJm2zaAAA:cIkkAAAAAAAE",
+        "jogada": "18/17 17/16 4/3* 4/3"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,2,2,0,2,2,2,2,2,0,0,0,0,0,0,1,0,0,0,0,-2,-4,-2,-4/0,3/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "Nts2IABvbwAAcA:MAEnAAAAAAAE",
+        "jogada": "bar/24"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "16-12",
+          "12-9"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,2,2,0,2,2,2,2,2,0,0,0,0,0,0,1,0,0,0,0,-2,-4,-2,-4/0,2/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28AAGg22zYgAA:cAkuAAAAAAAE",
+        "jogada": "16/12 12/9"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "-1,2,2,0,2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-2,-4/0,2/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "Ntt2AABvbwAAaA:MAErAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "9-5",
+          "9-8"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,2,2,0,2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-2,-4/0,2/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28AAGg223YAAA:cAkmAAAAAAAE",
+        "jogada": "9/5 9/8"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-4"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,2,2,0,3,2,2,3,1,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-2,-4/0,2/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "NrddAABvbwAAaA:MAEqAAAAAAAE",
+        "jogada": "bar/21"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "9-4",
+          "8-2"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,2,2,-1,3,2,2,3,1,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-2,-4/0,1/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28AAFE2t10AAA:cAk3AAAAAAAE",
+        "jogada": "9/4* 8/2"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,3,2,1,3,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-2,-4/0,2/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "bt02AABvbwAAaA:MIElAAAAAAAE",
+        "jogada": "bar/24"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "7-2",
+          "5-4"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,3,2,1,3,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-2,-4/0,1/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28AAFhu3TYAAA:cIkmAAAAAAAE",
+        "jogada": "7/2 5/4"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-1",
+          "1-7"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,4,2,2,2,2,1,2,0,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-2,-4/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "3rY1AABvbwAAWA:MAEnAAAAAAAE",
+        "jogada": "bar/24 24/18*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-19",
+          "19-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,4,2,2,2,2,-1,2,0,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-2,-4/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28AIDDethkAQA:cAkrAAAAAAAE",
+        "jogada": "bar/19 19/17"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "7-10",
+          "10-15"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,4,2,2,2,2,-1,2,0,0,0,0,0,0,0,0,1,0,0,0,-2,-4,-2,-4/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "3rYZQABvbwAgMA:MIEuAAAAAAAE",
+        "jogada": "18/15 15/10"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-12",
+          "12-6"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,4,2,2,2,2,0,2,0,0,0,0,0,0,-1,0,1,0,0,0,-2,-4,-2,-4/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28gADDethlAAA:cAk3AAAAAAAE",
+        "jogada": "17/12 12/6"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "15-16",
+          "16-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,4,2,2,2,3,0,2,0,0,0,0,0,0,-1,0,0,0,0,0,-2,-4,-2,-4/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "3rYzAABvbyAAMA:MAElAAAAAAAE",
+        "jogada": "10/9 9/7"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-4",
+          "8-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,4,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,-1,0,0,-2,-4,-2,-4/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "b28EADDetjMAAA:cIkqAAAAAAAE",
+        "jogada": "6/4 8/3"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-24",
+          "18-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,4,3,3,2,2,0,1,0,0,0,0,0,0,0,0,0,-1,0,0,-2,-4,-2,-4/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "3t0mAABvbwQAMA:MIEqAAAAAAAE",
+        "jogada": "3/1 7/2"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "3-2",
+          "8-6"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,4,3,3,2,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,-2,-3,-3,-5/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "390AADDe3SYAAA:cAklAAAAAAAE",
+        "jogada": "3/2 8/6"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "de": "2",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "-2,4,3,3,2,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,-2,-3,-3,-5/0,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "2",
+        "para_padrao": null,
+        "regra": "triangulo_trancado"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "21-24",
+          "22-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,5,2,3,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-3,-3,-5/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "vt0OAADf3QAAMA:MIEpAAAAAAAE",
+        "jogada": "4/1 3/1"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-2",
+          "4-f",
+          "4-f",
+          "4-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,5,2,3,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-2,-3,-7/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "f7cAADC+3Q4AAA:cAkyAAAAAAAE",
+        "jogada": "6/2 4/off 4/off 4/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-4",
+          "21-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,6,2,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-2,-3,-7/0,0/3,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "frMBAODvFgAABg:MIEpAAAAAAAE",
+        "jogada": "24/21 4/2"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "5-f",
+          "2-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,6,2,-1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-7/0,0/3,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "f28AACJ+swEAAA:cIkqAAAAAAAE",
+        "jogada": "5/off 2/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-5",
+          "4-10"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,5,2,-1,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-7/0,0/5,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "vmkAAPh7AwAQAQ:MAEzAAAAAAAE",
+        "jogada": "24/20* 21/15"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "0,5,2,0,-1,2,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-7/1,0/5,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "f28ACAK+MQAAAg:cIktAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "5-7",
+          "7-9",
+          "9-11",
+          "10-12"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,5,2,0,-1,2,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,-2,-4,-7/1,0/5,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "vjEAAPp7A0AQAA:MAEpAAAAAAAE",
+        "jogada": "20/18 18/16 16/14 15/13"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-20",
+          "3-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,5,2,0,0,2,0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,0,-2,-4,-7/1,0/5,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "f28ACgC+MQAAAg:cIkqAAAAAAAE",
+        "jogada": "bar/20 3/1"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "11-17",
+          "17-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,5,1,0,0,2,0,0,0,0,-1,-1,0,0,0,0,0,0,0,1,0,-2,-4,-7/0,0/5,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "fTEAEPh7A1AAAA:MAEnAAAAAAAE",
+        "jogada": "14/8 8/7"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "20-16",
+          "2-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,5,1,0,0,2,0,0,0,0,0,-1,0,0,0,0,0,-1,0,1,0,-2,-4,-7/0,0/5,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "f28IBAB9MQAQAA:cAkmAAAAAAAE",
+        "jogada": "20/16 2/1"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-14",
+          "18-19"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,1,0,0,2,0,0,0,0,0,-1,0,0,0,1,0,-1,0,0,0,-2,-4,-7/0,0/5,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "ezEAAfh7QyAAAA:MAElAAAAAAAE",
+        "jogada": "13/11 7/6"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-5",
+          "6-2"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,1,0,0,2,0,0,0,0,0,0,0,-1,0,1,0,0,-1,0,0,-2,-4,-7/0,0/5,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "f28EAQB7MQABAA:cAkmAAAAAAAE",
+        "jogada": "6/5 6/2"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "14-16",
+          "16-19"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,5,1,0,1,0,0,0,0,0,0,0,0,-1,0,1,0,0,-1,0,0,-2,-4,-7/0,0/5,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "+xIAAfh7IwgAAA:MIEpAAAAAAAE",
+        "jogada": "11/9* 9/6"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-20",
+          "3-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,5,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,0,0,-2,-4,-7/1,0/5,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "f28MAAD7EgAAAg:cIkqAAAAAAAE",
+        "jogada": "bar/20 3/1"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "23-f",
+          "19-20"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,1,0,-2,-4,-7/0,0/5,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "9xEAEPh7YwAAAA:MAElAAAAAAAE",
+        "jogada": "2/off 6/5*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "de": "19",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "3,5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,1,0,-2,-4,-7/0,0/5,0/2"
+      },
+      "resposta": {
+        "de_padrao": "6",
+        "para_padrao": "off",
+        "regra": "sem_destino_com_esses_dados"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "3,5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,0,-2,-3,-7/1,0/5,1/1"
+      },
+      "resposta": {
+        "gnubg_id": "fzcFAID7CAAAAQ:cIklAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-f",
+          "20-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,0,-2,-3,-7/1,0/5,1/2"
+      },
+      "resposta": {
+        "gnubg_id": "9xEAAPq7KQAAAA:MIEmAAAAAAAE",
+        "jogada": "1/off 5/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "3,5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-2,-3,-6/1,0/5,3/1"
+      },
+      "resposta": {
+        "gnubg_id": "vxsBAOA+AgBAAA:cAklAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-f",
+          "22-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-2,-3,-6/1,0/5,3/2"
+      },
+      "resposta": {
+        "gnubg_id": "9xEAAPrdCAAAAA:MAE3AAAAAAAE",
+        "jogada": "6/off 3/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-21",
+          "21-17",
+          "17-13",
+          "13-9"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,5,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,-3,-6/1,0/5,5/1"
+      },
+      "resposta": {
+        "gnubg_id": "vwsAALiPAAAQAA:cAkyAAAAAAAE",
+        "jogada": "bar/21 21/17 17/13 13/9"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-f",
+          "23-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,5,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,-1,-3,-6/0,0/5,5/2"
+      },
+      "resposta": {
+        "gnubg_id": "9xECAPhdAAAAAA:MAEqAAAAAAAE",
+        "jogada": "3/off 2/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "9-8",
+          "8-7",
+          "5-4",
+          "4-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,5,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-6/0,0/5,7/1"
+      },
+      "resposta": {
+        "gnubg_id": "vwEAAO4jBAAAAA:cIkkAAAAAAAE",
+        "jogada": "9/8 8/7 5/4 4/3"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "23-f",
+          "23-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,5,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,-6/0,0/5,7/2"
+      },
+      "resposta": {
+        "gnubg_id": "94UAAPgNAAAAAA:MAE3AAAAAAAE",
+        "jogada": "2/off 2/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "7-1",
+          "2-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,5,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-6/0,0/5,9/1"
+      },
+      "resposta": {
+        "gnubg_id": "PwAAgPtCAAAAAA:cAkrAAAAAAAE",
+        "jogada": "7/1 2/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-f",
+          "24-f",
+          "24-f",
+          "24-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "4,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-6/0,0/6,9/2"
+      },
+      "resposta": {
+        "gnubg_id": "7wUAAPwAAAAAAA:MIEtAAAAAAAE",
+        "jogada": "1/off 1/off 1/off 1/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "2-f",
+          "3-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "4,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2/0,0/6,13/1"
+      },
+      "resposta": {
+        "gnubg_id": "AwAAeC8AAAAAAA:cIkpAAAAAAAE",
+        "jogada": "2/off 3/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-f",
+          "24-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2/0,0/8,13/2"
+      },
+      "resposta": {
+        "gnubg_id": "7wAAAAMAAAAAAA:MAElAAAAAAAE",
+        "jogada": "1/off 1/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-18",
+          "13-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwATDgc/ABMA:cAkrAAAAAAAE",
+        "jogada": "24/18 13/11"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "modalidade": "tradicional",
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwATDgc/ABMA:cAkgAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_dados"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-22",
+          "17-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,1,-5,4,0,0,0,-3,1,-5,0,0,0,0,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4HPkQSDgc/ABMA:MIEuAAAAAAAE",
+        "jogada": "6/3 8/3"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "18-13",
+          "13-8",
+          "8-3",
+          "8-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,1,-5,4,0,0,0,-2,1,-4,0,0,-2,0,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "jGfwATDgc+RBIA:cIk2AAAAAAAE",
+        "jogada": "18/13 13/8 8/3 8/3"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-23",
+          "12-16"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,2,0,0,5,0,2,0,0,1,-5,4,0,0,0,-2,0,-4,0,0,-2,0,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "jM/IAyCMZ/ABMA:MAEmAAAAAAAE",
+        "jogada": "3/2 13/9"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-22",
+          "22-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,2,0,0,5,0,2,0,0,1,-4,4,0,0,-1,-2,0,-4,0,0,-1,-1,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "imfhATCMz8gDIA:cAklAAAAAAAE",
+        "jogada": "24/22* 22/21"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-2",
+          "12-14",
+          "19-21",
+          "21-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,2,0,0,5,0,2,0,0,1,-4,4,0,0,-1,-2,0,-4,0,1,0,-1,0/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "jM/IAwTCs/AAWA:MAEpAAAAAAAE",
+        "jogada": "bar/23 13/11 6/4* 4/2"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-22",
+          "13-9"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,-1,2,0,0,5,0,2,0,0,1,-3,4,-1,0,-1,-2,0,-3,0,0,0,-2,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "hrPkADSMz8gDQA:cAkuAAAAAAAE",
+        "jogada": "bar/22 13/9"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-5",
+          "5-9",
+          "14-18",
+          "18-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,-1,2,0,0,5,0,2,1,0,1,-3,3,-1,0,-1,-2,0,-3,0,0,1,-2,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "jM+SAwiGs+QANA:MAEyAAAAAAAE",
+        "jogada": "24/20 20/16* 11/7 7/3*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,-1,2,0,0,5,0,2,-1,0,1,-3,3,0,0,-1,-2,0,-3,0,0,-1,-2,0/2,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "FmfhCCiMz8gBYA:cAkzAAAAAAAE",
+        "jogada": "bar/21"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-4",
+          "17-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,-1,2,0,0,5,0,2,-1,0,1,-3,3,0,0,-1,-2,0,-3,0,1,-1,-2,0/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "jM/IAUIWZ+EIKA:MAEuAAAAAAAE",
+        "jogada": "24/21 8/4*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24",
+          "m-20"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,-1,2,-1,0,5,0,2,-1,0,1,-3,3,0,0,-1,-1,0,-3,0,-1,-1,-2,0/2,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "Vk7hCBKMz8gBYA:cIkmAAAAAAAE",
+        "jogada": "bar/24 bar/20"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "9-10",
+          "10-11",
+          "16-17",
+          "21-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,-1,2,-1,0,5,0,2,-1,0,1,-3,3,0,0,-1,-1,0,-3,1,-1,-1,-2,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "jM/IASFWTuEIEg:MIEkAAAAAAAE",
+        "jogada": "16/15 15/14* 9/8 4/3"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-20",
+          "24-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,-1,2,-1,0,5,0,2,0,0,-1,-3,3,0,0,0,-2,0,-3,1,0,-2,-2,1/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "Ns7gAhKMz+CAUA:cAk3AAAAAAAE",
+        "jogada": "bar/20 24/18"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-18",
+          "18-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,-1,2,-1,0,5,0,2,0,0,-1,-3,3,0,0,0,-2,1,-3,2,0,-2,-2,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "jM/gIAM2zuACEg:MAE3AAAAAAAE",
+        "jogada": "13/7* 7/2"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-21",
+          "21-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,-1,2,-1,0,5,0,2,0,0,-1,-2,3,0,0,0,-2,0,-3,2,0,-2,-3,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "bpzBAhKMz+CAQQ:cAkuAAAAAAAE",
+        "jogada": "bar/21 21/18"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "2-5",
+          "17-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,-1,2,-1,0,5,0,2,0,0,-1,-2,3,0,0,0,-2,1,-3,2,0,-2,-3,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "jM/gIANunMECEg:MIElAAAAAAAE",
+        "jogada": "23/20 8/7*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-20",
+          "20-15",
+          "20-15",
+          "20-15"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,2,-1,-1,5,0,2,0,0,-1,-2,3,0,0,0,-1,-1,-3,2,0,-2,-3,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "blzBAgWMz+CAQQ:cIk2AAAAAAAE",
+        "jogada": "bar/20 20/15 20/15 20/15"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "4-5",
+          "17-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,2,-1,-1,5,0,2,0,0,-1,-2,3,0,3,0,-1,-1,-3,0,0,-2,-3,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "jM/gHABuXMECBQ:MAEmAAAAAAAE",
+        "jogada": "21/20 8/4"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "15-11",
+          "11-8"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,2,0,-2,5,0,2,0,0,-1,-2,3,0,3,0,0,-1,-3,0,-1,-2,-3,0/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "brnAAgOMz+AcAA:cAkuAAAAAAAE",
+        "jogada": "15/11* 11/8"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-4",
+          "21-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,2,0,-2,5,0,3,0,0,0,-2,3,0,2,0,0,-1,-3,0,-1,-2,-3,0/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "jM/BGQBuucCAQQ:MAEuAAAAAAAE",
+        "jogada": "bar/21 4/1"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "8-7",
+          "7-2"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,2,-1,-2,5,0,3,0,0,0,-2,3,0,2,0,0,-1,-3,0,0,-2,-3,-1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "3bjAgAWMz8EZAA:cIkmAAAAAAAE",
+        "jogada": "8/7 7/2"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-23",
+          "12-14"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,1,2,-1,-2,5,0,2,0,0,0,-2,3,0,2,0,0,-1,-3,0,0,-2,-3,-1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "Gp/BGQDduMCABQ:MAEqAAAAAAAE",
+        "jogada": "6/2 13/11"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "15-12",
+          "6-2"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,1,2,-1,-2,5,0,2,0,0,0,-1,3,-1,2,0,0,-1,-2,0,0,-2,-4,-1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "vbGQgAUan8EZAA:cAkuAAAAAAAE",
+        "jogada": "15/12* 6/2"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-4",
+          "14-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,2,2,-1,-2,4,0,2,0,0,0,1,3,-1,1,0,0,-1,-2,0,0,-2,-4,-1/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "Np6hEwC9sRDAQg:MAEuAAAAAAAE",
+        "jogada": "bar/21 11/8"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-11",
+          "15-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,2,2,-2,-2,4,0,2,0,0,0,1,3,0,1,0,-1,-1,-2,0,0,-2,-4,-1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "vbECwAY2nqETAA:cAkmAAAAAAAE",
+        "jogada": "12/11 15/11"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "4-5",
+          "5-9"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,2,2,-2,-2,4,0,2,0,0,2,0,3,0,0,0,-1,-1,-2,0,0,-2,-4,-1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "Np4xBwC9sQLABg:MAEmAAAAAAAE",
+        "jogada": "21/20 20/16"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-9",
+          "9-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,2,2,-1,-2,4,0,2,-1,0,2,0,3,0,0,0,-1,-1,-2,0,0,-2,-4,-1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "vbEChAU2njEHAA:cAkzAAAAAAAE",
+        "jogada": "13/9* 9/3"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-4",
+          "23-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,2,3,-1,-2,4,0,2,0,0,2,0,2,0,0,0,-1,-1,-2,0,0,-2,-4,-1/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "djxjBgC9sQLAQg:MAEmAAAAAAAE",
+        "jogada": "bar/21 2/1"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "11-6",
+          "11-6",
+          "6-1",
+          "6-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,2,3,-2,-2,4,0,2,0,0,2,0,2,0,0,0,-1,-1,-2,0,0,-2,-3,-2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "u7ECwAZ2PGMGAA:cIk2AAAAAAAE",
+        "jogada": "11/6 11/6 6/1 6/1"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-21",
+          "18-19"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,3,-2,-2,4,0,2,0,0,0,0,2,0,0,0,-1,-1,-2,0,0,-2,-3,-2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "2/EMBgC7sQLABg:MAEmAAAAAAAE",
+        "jogada": "8/4 7/6"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-2",
+          "6-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,3,-2,-2,4,0,2,0,0,0,0,2,0,0,0,0,0,-3,0,-1,-2,-3,-2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "u+UAwAbb8QwGAA:cAkuAAAAAAAE",
+        "jogada": "6/2 6/3"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-23",
+          "19-20"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,3,4,-2,-2,2,0,2,0,0,0,0,2,0,0,0,0,0,-3,0,-1,-2,-3,-2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "u8cMBgC75QDABg:MAEmAAAAAAAE",
+        "jogada": "6/2 6/5"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "8-2",
+          "8-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,3,4,-2,-2,2,0,2,0,0,0,0,2,0,0,0,0,0,-1,-1,-1,-2,-4,-2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "e6sAwAa7xwwGAA:cAk3AAAAAAAE",
+        "jogada": "8/2 8/3"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "20-23",
+          "19-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,5,-2,-2,2,0,0,0,0,0,0,2,0,0,0,0,0,-1,-1,-1,-2,-4,-2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "ex8DBgB7qwDABg:MIEpAAAAAAAE",
+        "jogada": "5/2 6/4"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-9",
+          "9-7"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,5,-2,-2,2,0,0,0,0,0,0,2,0,0,0,0,0,0,0,-2,-2,-5,-2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "+zYAwAZ7HwMGAA:cAkqAAAAAAAE",
+        "jogada": "13/9 9/7"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "4-7",
+          "22-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,5,-2,-2,2,1,0,0,0,0,0,1,0,0,0,0,0,0,0,-2,-2,-5,-2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "ex8LBAD7NgDABg:MIElAAAAAAAE",
+        "jogada": "21/18* 3/2"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,4,5,-1,-2,2,-1,0,0,0,0,0,1,0,0,0,0,0,0,0,-2,-1,-6,-2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "+zUAkAV7HwMCQA:cAklAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "7-9",
+          "5-9"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,5,-1,-2,2,-1,0,0,0,0,0,1,0,0,0,0,0,0,0,-2,-1,-6,-2/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "ex8DAkD7NQCQBQ:MAEqAAAAAAAE",
+        "jogada": "18/16 20/16"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-19",
+          "19-15"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,5,-1,-1,2,0,0,-2,0,0,0,1,0,0,0,0,0,0,0,-2,-1,-6,-2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "+zUADAV7HwMCQA:cAkzAAAAAAAE",
+        "jogada": "bar/19 19/15"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "9-11",
+          "11-13",
+          "13-15",
+          "22-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,5,-1,-1,2,0,0,-2,0,0,0,1,0,1,0,0,0,0,0,-2,-1,-6,-2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "ex8DEgD7NQAMBQ:MAEpAAAAAAAE",
+        "jogada": "16/14 14/12* 12/10* 3/1"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,5,-1,-1,2,0,0,-1,0,0,0,0,0,-1,0,0,0,0,0,-2,0,-6,-3/2,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9zMQCAV7HwMAYA:cIkpAAAAAAAE",
+        "jogada": "bar/22"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "20",
+        "posicao": "2,4,5,-1,-1,2,0,0,-1,0,0,0,0,0,-1,0,0,0,0,0,-2,0,-6,-3/2,0/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": "20",
+        "regra": "precisa_usar_o_maior"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_do_bar"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "4-8",
+          "5-9",
+          "8-12",
+          "9-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,5,-1,-1,2,0,0,-1,0,0,0,0,0,-1,0,0,0,0,0,-2,1,-6,-3/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "ex8DAET3MxAIBQ:MAEyAAAAAAAE",
+        "jogada": "21/17 20/16 17/13 16/12"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-22",
+          "6-2"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,4,5,0,0,2,0,0,-1,0,0,-1,-1,0,-1,0,0,0,0,0,-2,1,-6,-3/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9zOQIgB7HwMARA:cAkuAAAAAAAE",
+        "jogada": "bar/22 6/2"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "21-23",
+          "15-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,5,5,0,0,1,0,0,-1,0,0,-1,-1,0,-1,0,0,0,0,0,-2,2,-6,-3/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "+z4CAAz3M5AiAA:MIEpAAAAAAAE",
+        "jogada": "4/2 10/7"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-20",
+          "22-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,5,5,0,0,1,0,0,-1,0,0,-1,-1,0,0,0,0,-1,0,0,-1,2,-7,-3/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9yeCIgD7PgIADA:cAklAAAAAAAE",
+        "jogada": "22/20 22/21*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,5,5,0,0,1,0,0,-1,0,0,-1,-1,0,0,0,0,-1,0,1,1,0,-7,-3/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "+z4CAAX3B0ERQA:MIEtAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "21-15",
+          "20-14",
+          "15-9",
+          "14-8"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,5,5,0,0,1,0,0,-1,0,0,-1,-1,0,0,0,0,-1,0,1,1,0,-7,-3/0,1/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9wdBEUD7PgIABQ:cAk7AAAAAAAE",
+        "jogada": "21/15 20/14 15/9* 14/8"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,5,5,0,0,1,0,1,1,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "+z5SAAD3B0EBYA:MIElAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "8-4",
+          "9-4"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,5,5,0,0,1,0,1,1,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9wdBAWD7PlIAAA:cIkyAAAAAAAE",
+        "jogada": "8/4 9/4"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,5,5,2,0,1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "+74JAAD3B0EBYA:MIEpAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-1",
+          "4-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,5,5,2,0,1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9wdBAWD7vgkAAA:cIkyAAAAAAAE",
+        "jogada": "6/1 4/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "posicao": "2,5,5,2,0,1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "1",
+        "para_padrao": null,
+        "regra": "tirar_so_a_mais_longe"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_sem_destino"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "de": "1",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "2,5,5,2,0,1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "1",
+        "para_padrao": "off",
+        "regra": "tirar_so_a_mais_longe"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "de": "6",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "f",
+        "posicao": "2,5,5,2,0,1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/0,0/1"
+      },
+      "resposta": {
+        "de_padrao": "6",
+        "para_padrao": "off",
+        "regra": "sem_destino_com_esses_dados"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "recusa_vista_pelo_j1",
+        "recusa_para_off"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "3,5,5,1,0,0,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/1,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "930BAID7g6AAMA:MIElAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "2-f",
+          "4-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,5,5,1,0,0,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/1,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9wdBAWD3fQEAAA:cAkqAAAAAAAE",
+        "jogada": "2/off 4/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "3,4,5,0,0,0,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/3,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "9z4AAOD+ICgADA:MIEpAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "2-1",
+          "2-1",
+          "1-f",
+          "1-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,4,5,0,0,0,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/3,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9wdBAWD3PgAAAA:cIkkAAAAAAAE",
+        "jogada": "2/1 2/1 1/off 1/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-6"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,2,5,0,0,0,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/5,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "tw8AALg/CAoAAw:MAErAAAAAAAE",
+        "jogada": "bar/19"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          6
+        ],
+        "de": "m",
+        "feitos": [],
+        "modalidade": "tradicional",
+        "operacao": "recusa",
+        "para": "8",
+        "posicao": "3,2,5,0,0,0,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,2/5,0/2"
+      },
+      "resposta": {
+        "de_padrao": "bar",
+        "para_padrao": "17",
+        "regra": "precisa_usar_o_maior"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "recusa_vista_pelo_j2",
+        "recusa_do_bar"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "3-2",
+          "2-1",
+          "1-f",
+          "1-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "3,2,5,0,0,-1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,1/5,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9wdBgUC3DwAAAA:cIkkAAAAAAAE",
+        "jogada": "3/2 2/1 1/off 1/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,2,4,0,0,-1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,1/7,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "2wMAAO4PggKBAA:MAEpAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "3-f",
+          "3-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,4,0,0,-1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,1/7,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9wdBgUDbAwAAAA:cAkvAAAAAAAE",
+        "jogada": "3/off 3/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,2,2,0,0,-1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,1/9,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "2wAAgPuDoEAgAA:MAElAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "3-2",
+          "3-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,0,0,-1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,1/9,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9wdBgUDbAAAAAA:cAkmAAAAAAAE",
+        "jogada": "3/2 3/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-3",
+          "18-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,3,0,0,0,-1,0,0,0,0,0,-1,-1,0,0,0,0,-1,0,0,0,0,-7,-3/0,1/10,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "OwAAwP1BUCAQAA:MAEuAAAAAAAE",
+        "jogada": "bar/22 7/3"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "2-f",
+          "2-f",
+          "2-f",
+          "1-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,3,-1,0,0,-1,0,0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,-1,-7,-3/0,0/10,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "9xdAgQg7AAAAAA:cIktAAAAAAAE",
+        "jogada": "2/off 2/off 2/off 1/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-24",
+          "23-24"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,0,-1,0,0,-1,0,0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,-1,-7,-3/0,0/14,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "AQAA3F8ABSIAAA:MAElAAAAAAAE",
+        "jogada": "3/1 2/1"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,0,-1,0,0,-1,0,0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,0,-6,-5/0,0/14,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "3w9AgQgBAAAAAA:cAkrAAAAAAAE",
+        "jogada": "1/off"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-7",
+          "13-8"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwATDgc/ABMA:cAk3AAAAAAAE",
+        "jogada": "13/7 13/8"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "modalidade": "tradicional",
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwATDgc/ABMA:cAkgAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_dados"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-7",
+          "7-12"
+        ],
+        "operacao": "padrao",
+        "posicao": "-2,0,0,0,0,5,1,4,0,0,0,-5,3,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4OvBATDgc/ABMA:MAE3AAAAAAAE",
+        "jogada": "24/18* 18/13"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-21",
+          "24-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,0,5,0,4,0,0,0,-6,3,0,0,0,-3,0,-5,0,0,0,0,2/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "4HPwAyDg8+AAWA:cAkzAAAAAAAE",
+        "jogada": "bar/21 24/18"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-21",
+          "12-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,0,5,0,4,0,0,0,-6,3,0,0,0,-3,1,-5,0,1,0,0,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4PPgICLgc/ADIA:MAErAAAAAAAE",
+        "jogada": "6/4* 13/7*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-20"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,0,5,0,4,0,0,0,-5,3,0,0,0,-3,-1,-4,0,-1,0,0,1/2,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "yOvgAyDg8+AAaA:cAk3AAAAAAAE",
+        "jogada": "bar/20"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-20",
+          "17-20",
+          "17-20",
+          "18-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,0,5,0,4,0,0,0,-5,3,0,0,0,-3,-1,-4,1,-1,0,0,1/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4PPggFDI6+ADIA:MIEtAAAAAAAE",
+        "jogada": "8/5* 8/5 8/5 7/4"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24",
+          "m-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,0,5,0,4,0,0,0,-5,3,0,0,0,0,0,-4,-3,-2,0,0,1/2,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "2D3gAyDg8+AAaA:cAklAAAAAAAE",
+        "jogada": "bar/24 bar/23"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "1-2",
+          "2-3",
+          "19-20",
+          "20-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "-1,0,0,0,0,5,0,4,0,0,0,-5,3,0,0,0,0,0,-4,-3,-2,0,1,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4PPgADTYPeADIA:MIEkAAAAAAAE",
+        "jogada": "24/23 23/22 6/5 5/4"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-22",
+          "23-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,-1,0,0,5,0,4,0,0,0,-5,3,0,0,0,0,0,-3,-3,-3,0,1,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "uDvgAwjg8+AANA:cAklAAAAAAAE",
+        "jogada": "24/22 23/22"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-16",
+          "16-19"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,-1,0,0,5,0,4,0,0,0,-5,3,0,0,0,0,0,-3,-3,-3,2,0,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "4PPgACa4O+ADCA:MAEuAAAAAAAE",
+        "jogada": "13/9 9/6"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-5",
+          "5-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,-1,0,0,5,0,4,0,0,0,-4,3,0,0,0,0,0,-4,-3,-3,2,0,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "uHvAAwjg8+AAJg:cAklAAAAAAAE",
+        "jogada": "6/5 5/3*"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-5",
+          "5-9"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,0,0,4,0,4,0,0,0,-4,3,0,0,0,0,0,-4,-3,-3,2,0,1/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "xPPgACa4e8ADQA:MIEyAAAAAAAE",
+        "jogada": "bar/20 20/16"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "13-8",
+          "13-7"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,0,0,4,0,4,-1,0,0,-4,3,0,0,0,0,0,-4,-3,-3,2,0,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "uHvAIwDE8+AAJg:cAk3AAAAAAAE",
+        "jogada": "13/8 13/7"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-13",
+          "9-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,0,0,4,1,5,-1,0,0,-4,1,0,0,0,0,0,-4,-3,-3,2,0,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "xOuDACa4e8AjAA:MAElAAAAAAAE",
+        "jogada": "13/12* 16/14"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24",
+          "8-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,0,0,4,1,5,0,0,-1,-3,-1,0,0,0,0,0,-4,-3,-3,2,0,1/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "uHugCwDE6wMAUw:cIklAAAAAAAE",
+        "jogada": "bar/24 8/5"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "11-16",
+          "12-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,0,1,4,1,4,0,0,-1,-3,-1,0,0,0,0,0,-4,-3,-3,2,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "pNcDADO4e6ALAA:MIEmAAAAAAAE",
+        "jogada": "14/9 13/12"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "7-5",
+          "6-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,0,1,4,1,4,0,0,0,-2,-2,0,0,-1,0,0,-4,-3,-3,2,0,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "uHvEBgCk1wMAMw:cAklAAAAAAAE",
+        "jogada": "7/5 6/5"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-16",
+          "13-17",
+          "19-23",
+          "19-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,0,3,3,0,4,0,0,0,-2,-2,0,0,-1,0,0,-4,-3,-3,2,0,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "5M4DADO4e8QGAA:MAEyAAAAAAAE",
+        "jogada": "13/9 12/8 6/2 6/2"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "8-4",
+          "24-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,0,3,3,0,4,0,0,0,-1,-1,0,0,-2,-1,0,-2,-3,-3,2,-2,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "5m4aBQDkzgMAMw:cAkzAAAAAAAE",
+        "jogada": "8/4 24/18"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "16-18",
+          "13-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,1,3,3,0,3,0,0,0,-1,-1,0,0,-2,-1,1,-2,-3,-3,2,-2,1/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "1J0DECbmbhoFAA:MAEqAAAAAAAE",
+        "jogada": "9/7* 12/8"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "0,0,1,1,3,3,0,3,0,0,0,-1,0,0,0,-1,-2,-1,-2,-3,-3,2,-2,1/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "5m4tBADUnQMAUw:cIkyAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-17",
+          "17-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,1,3,3,0,3,0,0,0,-1,0,0,0,-1,-2,-1,-2,-3,-3,2,-2,1/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "1J0DAFPmbi0EAA:MIEmAAAAAAAE",
+        "jogada": "13/8 8/7"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24",
+          "8-7",
+          "3-2",
+          "2-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "0,0,1,1,3,3,0,3,0,0,0,0,0,0,0,-1,-2,-2,-2,-3,-3,2,-2,1/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "5m5bAADUnQMAUw:cIkkAAAAAAAE",
+        "jogada": "bar/24 8/7 3/2 2/1"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "16-18",
+          "17-19",
+          "17-19",
+          "19-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,0,0,1,3,3,1,2,0,0,0,0,0,0,0,-1,-2,-2,-2,-3,-3,2,-2,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "0V0DADPmblsAAA:MAEpAAAAAAAE",
+        "jogada": "9/7 8/6 8/6 6/4"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-2",
+          "7-2"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,0,0,1,3,3,1,2,0,0,0,0,0,0,0,0,0,-3,-3,-3,-4,2,-2,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "5t0dAADRXQMAMw:cIkyAAAAAAAE",
+        "jogada": "6/2 7/2"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "18-19",
+          "19-20",
+          "20-21",
+          "20-21"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,2,0,1,3,2,0,2,0,0,0,0,0,0,0,0,0,-3,-3,-3,-4,2,-2,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "TTcDADPm3R0AAA:MIEkAAAAAAAE",
+        "jogada": "7/6 6/5 5/4 5/4"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "8-3",
+          "5-2"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,2,0,1,3,2,0,2,0,0,0,0,0,0,0,0,0,-2,-3,-2,-6,2,-2,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "5rcbAABNNwMAMw:cIkuAAAAAAAE",
+        "jogada": "8/3 5/2"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "21-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,3,1,1,2,2,0,1,0,0,0,0,0,0,0,0,0,-2,-3,-2,-6,2,-2,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "XW0CADPmtxsAAA:MAErAAAAAAAE",
+        "jogada": "4/2"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "8-4",
+          "2-1"
+        ],
+        "operacao": "padrao",
+        "posicao": "1,3,1,1,2,2,0,1,0,0,0,0,0,0,0,0,0,-2,-3,-2,-5,2,-3,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "zrcbAABdbQIAMw:cAkmAAAAAAAE",
+        "jogada": "8/4 2/1"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,1,2,2,2,0,0,0,0,0,0,0,0,0,0,0,-2,-3,-2,-5,2,-3,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "W9sAADPOtxsAAA:MAEzAAAAAAAE",
+        "jogada": "6/2"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-5",
+          "6-5",
+          "5-4",
+          "4-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,1,2,2,2,0,0,0,0,0,0,0,0,0,0,0,-2,-2,-2,-5,2,-4,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "nm8bAABb2wAAMw:cIkkAAAAAAAE",
+        "jogada": "6/5 6/5 5/4 4/3"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "18-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,-2,-2,-2,-5,2,-4,2/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YAADOebxsAAA:MAE3AAAAAAAE",
+        "jogada": "7/2"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-18",
+          "18-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,-1,-2,-2,-5,2,-5,2/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "Pt8WAADbdgAAMw:cAkmAAAAAAAE",
+        "jogada": "22/18* 18/17"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,1,0,-2,-2,-5,1,-5,2/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YACDI+3wYAQA:MIEkAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-22",
+          "17-13"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,1,0,-2,-2,-5,1,-5,2/0,1/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "Pt8GAEDbdgAIMg:cAkqAAAAAAAE",
+        "jogada": "24/22 17/13"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          4,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-6",
+          "6-10"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,1,0,0,0,0,0,-2,-2,-5,2,-5,1/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23aAACY+3wYAQA:MAEzAAAAAAAE",
+        "jogada": "bar/19 19/15"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-18",
+          "13-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,-1,0,0,1,0,0,0,0,0,-2,-2,-5,2,-5,1/0,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "Pt8GEADbdoAAJg:cAkrAAAAAAAE",
+        "jogada": "24/18 13/11"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "10-12",
+          "12-14",
+          "14-16",
+          "16-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,-1,1,0,0,0,0,0,0,1,-2,-2,-5,2,-5,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YgIAw+3wYQAA:MAEpAAAAAAAE",
+        "jogada": "15/13 13/11 11/9 9/7*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,1,0,0,0,0,0,0,-1,-2,-2,-5,2,-5,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "Pt8WAADbdiAARg:cAkrAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "21-24",
+          "18-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,1,0,0,0,0,0,0,-1,-2,-2,-5,2,-5,0/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YgAEY+3xYAAA:MIEuAAAAAAAE",
+        "jogada": "4/1 7/2"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24",
+          "24-18"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,1,0,0,0,0,0,0,0,-2,-2,-4,2,-6,-1/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "/bwNAADbdiAARg:cAknAAAAAAAE",
+        "jogada": "bar/24* 24/18"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,1,0,0,0,0,0,0,1,-2,-2,-4,2,-6,0/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YgIAx+3gYAQA:MIEpAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "22-17",
+          "17-15"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,1,0,0,0,0,0,0,1,-2,-2,-4,2,-6,0/0,1/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "ft4GAEDbdiAgDA:cIkqAAAAAAAE",
+        "jogada": "22/17 17/15"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-6",
+          "6-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,1,0,0,0,1,0,0,1,-2,-2,-4,1,-6,0/0,1/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YgRAh+3gYAQA:MAE3AAAAAAAE",
+        "jogada": "bar/19 19/14*"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,-1,0,0,0,1,0,0,1,-2,-2,-4,1,-6,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "ft4GCADbdgAiRA:cIkqAAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "21-23",
+          "11-12"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,-1,0,0,0,1,0,0,1,-2,-2,-4,1,-6,0/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YAIkR+3gYIAA:MAElAAAAAAAE",
+        "jogada": "4/2 14/13"
+      },
+      "rotulos": [
+        "vez_do_j2"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24",
+          "24-22"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,-1,0,0,1,0,0,1,-2,-2,-3,1,-7,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "/twGBADbdgAiRA:cAklAAAAAAAE",
+        "jogada": "bar/24 24/22"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "12-15",
+          "15-20"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,-1,0,0,1,0,0,1,-2,-2,-3,2,-7,0/0,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YAIgz+3AYEAA:MIEuAAAAAAAE",
+        "jogada": "13/10* 10/5"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,1,-2,-3,-3,2,-7,0/1,0/0,0/1"
+      },
+      "resposta": {
+        "gnubg_id": "/twNAADbdgAQRg:cIk2AAAAAAAE",
+        "jogada": ""
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "sem_jogada"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "23-f",
+          "21-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,1,-2,-3,-3,2,-7,0/1,0/0,0/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YAEEb+3A0AAA:MAEqAAAAAAAE",
+        "jogada": "2/off 4/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          1
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24",
+          "18-15"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,1,-2,-3,-2,2,-6,0/1,0/0,2/1"
+      },
+      "resposta": {
+        "gnubg_id": "fnYDAMC2HQCEEQ:cIklAAAAAAAE",
+        "jogada": "bar/24 18/15"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "23-f",
+          "20-23"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,1,0,0,0,-2,-3,-2,2,-6,1/0,0/0,2/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YAAiZ+dgMAAA:MIEpAAAAAAAE",
+        "jogada": "2/off 5/2"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-18",
+          "22-17"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,1,0,0,0,-2,-2,-2,2,-6,1/0,0/0,3/1"
+      },
+      "resposta": {
+        "gnubg_id": "frYBAGDbDkDABA:cAk3AAAAAAAE",
+        "jogada": "24/18 22/17"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "21-24",
+          "21-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,1,0,1,1,-2,-2,-2,1,-6,0/0,0/0,3/2"
+      },
+      "resposta": {
+        "gnubg_id": "23YAUgh+tgEAAA:MAEuAAAAAAAE",
+        "jogada": "4/1 4/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          5,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "17-12",
+          "18-15"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,0,0,0,1,0,1,1,-2,-2,0,1,-6,-1/0,0/0,4/1"
+      },
+      "resposta": {
+        "gnubg_id": "/dgAALBtByCFAA:cIkuAAAAAAAE",
+        "jogada": "17/12 18/15"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-f",
+          "19-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,1,0,0,2,0,0,0,-2,-2,0,1,-6,-1/0,0/0,4/2"
+      },
+      "resposta": {
+        "gnubg_id": "23ZADAj92AAAAA:MAEnAAAAAAAE",
+        "jogada": "1/off 6/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "15-9",
+          "9-5"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,3,0,0,0,0,0,0,1,0,0,2,0,0,0,-1,-2,0,1,-6,0/0,0/0,6/1"
+      },
+      "resposta": {
+        "gnubg_id": "fiwAAGzbATEgAA:cAkzAAAAAAAE",
+        "jogada": "15/9 9/5"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "19-22",
+          "20-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,4,0,0,0,0,0,0,1,0,0,1,0,0,0,-1,-2,0,1,-6,0/0,0/0,6/2"
+      },
+      "resposta": {
+        "gnubg_id": "2/aACAh+LAAAAA:MIEuAAAAAAAE",
+        "jogada": "6/3* 5/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "come",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          1,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "m-24",
+          "12-6"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,4,0,0,0,0,0,0,1,0,0,1,0,0,0,0,-1,0,-1,-6,0/1,0/0,7/1"
+      },
+      "resposta": {
+        "gnubg_id": "fgkAALbtARGAAA:cAknAAAAAAAE",
+        "jogada": "bar/24 12/6"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "entra_do_meio"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "20-f",
+          "22-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,4,1,0,0,0,0,0,0,0,0,1,0,0,0,0,-1,0,-1,-6,1/0,0/0,7/2"
+      },
+      "resposta": {
+        "gnubg_id": "2/YCCCB+CQAAAA:MAE3AAAAAAAE",
+        "jogada": "5/off 3/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          4
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "6-4",
+          "15-11"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,2,4,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,-6,1/0,0/0,9/1"
+      },
+      "resposta": {
+        "gnubg_id": "fgAAgG17AQQQAA:cAkqAAAAAAAE",
+        "jogada": "6/4 15/11"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          6
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "23-f",
+          "23-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,3,4,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,-6,1/0,0/0,9/2"
+      },
+      "resposta": {
+        "gnubg_id": "2+6BACB+AAAAAA:MAErAAAAAAAE",
+        "jogada": "2/off 2/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "11-9",
+          "9-7",
+          "7-5",
+          "5-3"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,2,3,4,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,-4,1/0,0/0,11/1"
+      },
+      "resposta": {
+        "gnubg_id": "HgAAYNs9EAAEAA:cAkpAAAAAAAE",
+        "jogada": "11/9 9/7 7/5 5/3"
+      },
+      "rotulos": [
+        "vez_do_j1",
+        "dupla_de_quatro"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          3,
+          5
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "23-f",
+          "23-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,3,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-4,1/0,0/0,11/2"
+      },
+      "resposta": {
+        "gnubg_id": "290DACAeAAAAAA:MIEuAAAAAAAE",
+        "jogada": "2/off 2/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          6,
+          3
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "24-18",
+          "18-15"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,3,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,1/0,0/0,13/1"
+      },
+      "resposta": {
+        "gnubg_id": "BgAA2O4eAAABAA:cAkvAAAAAAAE",
+        "jogada": "24/18 18/15"
+      },
+      "rotulos": [
+        "vez_do_j1"
+      ]
+    },
+    {
+      "pedido": {
+        "dados": [
+          2,
+          2
+        ],
+        "modalidade": "tradicional",
+        "movimentos": [
+          "23-f",
+          "23-f"
+        ],
+        "operacao": "padrao",
+        "posicao": "2,2,3,3,4,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,-2,0/0,0/0,13/2"
+      },
+      "resposta": {
+        "gnubg_id": "290DEAAGAAAAAA:MAEpAAAAAAAE",
+        "jogada": "2/off 2/off"
+      },
+      "rotulos": [
+        "vez_do_j2",
+        "tira"
+      ]
+    }
+  ],
+  "modalidade": "tradicional",
+  "versao_do_motor": "0.7.0"
+}

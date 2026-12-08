@@ -21,6 +21,39 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-08 — Gamão no servidor: o 2º motor Rust, os vetores pelo espelho (spec 014, T044 e T045)
+
+**Contexto.** O Desafio do Dia do gamão precisa que o servidor role os dados e
+jogue exatamente como o aparelho. Como no xadrez, não há regra de gamão em Python:
+o backend conversa com o executável `servidor_de_jogadas_gamao`, compilado do
+mesmo crate que o app embarca.
+
+**Decisão.**
+- O espelho (`scripts/espelhar_laboratorio.py`) passa a levar o crate do gamão, o
+  contrato e os **três arquivos de vetores** (dados, paridade e escrita padrão).
+  ⛔ Nada da `calibracao/` nem de `ia/ferramentas_externas/`: o GNU Backgammon é
+  GPL e fica só no PC do dono (cadeado `test_o_espelho_do_gamao_nao_traz_o_gnubg`).
+- `motores/gamao/`: `contrato_gamao.py` (o único arquivo Python com o nome da
+  modalidade), `jogador_gamao.py` (as três travas da abertura e as operações) e
+  `vetores_gamao.py` (a 3ª ponta de SC-002). `scripts/compilar_motor_gamao.py` e
+  `scripts/conferir_motor_gamao.py` (o portão da imagem, T909) no molde do xadrez.
+- O 4º degrau (`NivelDeMotor.SAGAZ`, o Magno) nunca está na escada do gamão, nem
+  se um contrato o escrevesse; o executável, pedido cru, responde `nivel_desconhecido`.
+
+**Alternativas consideradas.** Copiar os vetores à mão para `contratos/`, como os
+do xadrez. Rejeitada: o espelho já copia e confere por SHA-256, e um vetor regerado
+no laboratório chega no próximo espelhamento, sem ninguém lembrar.
+
+**Dois achados no caminho.**
+1. A prova da F-25 (o espelho de antes byte-idêntico) pegou a cópia de trabalho do
+   xadrez no laboratório em CRLF: o espelho trocaria os 19 fontes do xadrez por
+   cópias com outro carimbo. Corrigido na origem com `-text` nos crates Rust
+   (`.gitattributes` da raiz).
+2. A sonda do gamão (reta final de 5) tem os pesos da avaliação zerados, menos o
+   da corrida; Cacau contra Pita nela dura milhares de vezes (no tradicional, de 46
+   a 132). Não é defeito de produção: o teste da sonda faz um lado andar o 1º
+   destino legal, como o do laboratório.
+
 ## 2026-11-11 — ⛔ A auditoria do Desafio do Dia não conhecia o Quatro, e o job caía todo dia
 
 **Contexto.** O job do Desafio do Dia terminava em erro todo dia, em `des` e

@@ -98,3 +98,8 @@ contratos/figuras_quatro_no_ar.json -text
 # pelo executavel, que anuncia o SHA-256 dos bytes. Mesma disciplina das outras
 # copias comparadas: nunca converter o fim de linha.
 tests/dados/contrato_sonda_xadrez.json -text
+# O irmão do gamão (spec 014, T045): a cópia de `ia/jogos/jogo_gamao/motor_rust/
+# tests/dados/contrato_sonda_gamao.json`. O executável anuncia o SHA-256 dos BYTES
+# que leu, e o jogador o compara com o do arquivo: um CRLF numa máquina e não na
+# outra mudaria o número.
+tests/dados/contrato_sonda_gamao.json -text

@@ -1,0 +1,84 @@
+{
+  "_comentario": "Contrato de TESTE da modalidade-sonda (tests/sonda.rs). Copia do contrato_gamao.json com a modalidade trocada; nunca vai ao app.",
+  "versao": "1.0.0",
+  "jogo": "gamao",
+  "formula_da_semente": "semente_da_vez = (mestra + ordem * 2654435761) & 0x7FFFFFFF; ordem = 1 na 1a vez contada a partir da posicao em que a partida comecou (lib/core/jogos/semente_da_partida.dart)",
+  "dados": {
+    "dominio": 1234567891,
+    "formula": "rolada(s, n): SplitMix64(s * dominio + n), com wrapping; dado = 1 + (saida >> 32) % 6, duas saidas seguidas: a 1a e o 1o dado, a 2a o 2o",
+    "abertura": "roladas 0, 1, ... ate d1 != d2; d1 = J1, d2 = J2; quem tirou mais comeca e joga a vez 0 com essa rolada; a vez i usa a rolada (a - 1 + i), em que a e o total de roladas da abertura"
+  },
+  "por_modalidade": {
+    "sonda": {
+      "_comentario": "A MODALIDADE-SONDA (T018 da spec 014; research.md R-19): o tradicional com a reta final de 5 e sem o Tex. Ela nao existe no jogo: existe para provar que o motor le a modalidade do contrato. Se a sonda exigir mudanca em src/, o defeito e da producao.",
+      "posicao_inicial": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,0/1",
+      "tamanho_da_reta_final": 5,
+      "limiar_bem_atras_milesimos": 200,
+      "niveis": {
+        "cacau": {
+          "profundidade": 1,
+          "candidatas": 0,
+          "margem": 150,
+          "chance_do_erro_milesimos": 400,
+          "chance_da_cegueira_milesimos": 500,
+          "relogio_s": null
+        },
+        "pita": {
+          "profundidade": 1,
+          "candidatas": 0,
+          "margem": 60,
+          "chance_do_erro_milesimos": 200,
+          "chance_da_cegueira_milesimos": 0,
+          "relogio_s": 45
+        }
+      },
+      "pesos": {
+        "corrida": 1,
+        "sozinha_exposta": 0,
+        "bloqueio": 0,
+        "reta_final_trancada": 0,
+        "ancora": 0,
+        "meio": 0,
+        "tirada": 0
+      },
+      "erro_medio_medido": {
+        "cacau": null,
+        "pita": null
+      },
+      "guia": {
+        "chaves": [
+          "gamaoGuiaPasso1",
+          "gamaoGuiaPasso2",
+          "gamaoGuiaPasso3",
+          "gamaoGuiaPasso4",
+          "gamaoGuiaPasso5",
+          "gamaoGuiaPasso6",
+          "gamaoGuiaPasso7",
+          "gamaoGuiaPasso8",
+          "gamaoGuiaPasso9",
+          "gamaoGuiaPasso10"
+        ]
+      }
+    }
+  },
+  "desafio": {
+    "sequencias": 20,
+    "faixas_milesimos": {
+      "cacau": [
+        0,
+        350
+      ],
+      "pita": [
+        450,
+        750
+      ],
+      "tex": [
+        850,
+        1000
+      ]
+    },
+    "j_minimo": 2,
+    "j_maximo": 8,
+    "maximo_de_ajustes": 6
+  }
+}

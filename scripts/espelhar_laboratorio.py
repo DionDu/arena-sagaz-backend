@@ -341,6 +341,16 @@ ARQUIVOS_ESPELHADOS: tuple[str, ...] = (
     # posição relativa ao crate que no laboratório: o `ffi.rs` o lê, só no
     # teste, por `include_str!("../../contrato/contrato_gamao.json")`.
     "jogos/jogo_gamao/contrato/contrato_gamao.json",
+    # Os três arquivos de vetores (T045): os dados e a abertura, as jogadas da
+    # CPU e as dicas, e a escrita padrão. O portão da imagem
+    # (`scripts/conferir_motor_gamao.py`, T909) e o pytest os refazem pelo
+    # executável (a 3ª ponta de SC-002). ⚠️ Moram no espelho, e não numa cópia à
+    # mão em `contratos/` como os do xadrez: assim o mesmo mecanismo os copia e o
+    # mesmo manifesto os confere, e um vetor regerado no laboratório chega aqui no
+    # próximo espelhamento, sem ninguém lembrar.
+    "jogos/jogo_gamao/vetores/vetores_dados_gamao.json",
+    "jogos/jogo_gamao/vetores/vetores_paridade_gamao.json",
+    "jogos/jogo_gamao/vetores/vetores_padrao_gamao.json",
 )
 
 
