@@ -21,6 +21,30 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-08 — A calibração do desafio do gamão: a máquina feita, as faixas sem fechar (spec 014, T051)
+
+**Contexto.** O desafio do gamão é calibrado pela taxa de acerto dos três
+personagens (D-22 da spec 014): Cacau ≤ 35%, Pita de 45% a 75%, Tex ≥ 85%, nas
+mesmas 20 sequências de dados.
+
+**Decisão.** `motores/gamao/calibrar_desafio_gamao.py`: a peneira de posições por
+tipo (geometria do texto, que só escolhe candidatas; quem decide é a medição pelo
+motor), as 60 partidas (a pessoa dirigida à meta, o adversário jogando para vencer,
+as duas buscas com a semente da vez de `ordem = índice + 1`, a fórmula do contrato),
+a apuração pelas faixas do contrato, o ajuste que nunca volta a uma proposta já
+medida (sem isso P oscilaria entre duas até o máximo), e a sequência publicada
+sorteada entre as que o Tex cumpriu, com um sorteio separado do das sementes. Os
+testes conferem que o veredito de cada tentativa é o do juiz, na mesma vez.
+
+**O que a medição mostrou.** Com o motor 0.7.0, nenhuma de 180 calibrações fechou: os
+três personagens dirigidos acertam quase o mesmo (a tabela está na R-30 da spec 014).
+O desenho da busca dirigida (o avanço domina a nota) e o peso dos dados explicam. A
+decisão de mudar o motor ou o critério é do dono, e fica pendente antes da T052.
+
+**Alternativas.** (a) A semente da vez com `ordem = índice`: diferente do contrato e
+do app, e a resposta do adversário mudaria entre a calibração e a partida de verdade.
+(b) Ajustar alternando P e J sem lembrar as propostas medidas: oscila.
+
 ## 2026-12-08 — O juiz do gamão: a semente do dia entra no juiz, e a modalidade é a que o executável leu (spec 014, T049)
 
 **Contexto.** Nos outros jogos a fita basta para reproduzir a partida: o lance é
