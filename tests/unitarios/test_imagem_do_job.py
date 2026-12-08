@@ -787,11 +787,13 @@ def test_o_carimbo_do_xadrez_sai_da_formula_do_backend_num_estagio_python() -> N
 
 def test_o_xadrez_e_compilado_com_o_carimbo_e_o_lock() -> None:
     """🔒 O `cargo build` recebe o carimbo e não resolve dependência nova."""
+    # Desde a T909 da spec 014 são dois `cargo build` (o xadrez e o gamão): o
+    # do xadrez é o que compila o binário dele.
     compila = [
         i for i in instrucoes_inteiras(DOCKERFILE_JOB)
-        if i.startswith("RUN ") and "cargo build" in i
+        if i.startswith("RUN ") and "cargo build" in i and "servidor_de_lances_xadrez" in i
     ]
-    assert len(compila) == 1, f"esperava um `cargo build`, achei: {compila}"
+    assert len(compila) == 1, f"esperava um `cargo build` do xadrez, achei: {compila}"
     linha = compila[0]
     assert 'CARIMBO_MOTOR_XADREZ="$(cat /carimbo_xadrez.txt)"' in linha, (
         "o `cargo build` do xadrez saiu sem o carimbo: o executavel diria "
@@ -826,3 +828,69 @@ def test_a_compilacao_local_do_xadrez_nao_vai_para_a_imagem() -> None:
     assert "espelho_laboratorio/jogos/jogo_xadrez/motor_rust/target/" in padroes
     # E o crate em si continua entrando: sem ele o estágio do Rust não compila.
     assert not any(p.rstrip("/") in ("espelho_laboratorio", "espelho_laboratorio/jogos") for p in padroes)
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# O MOTOR DO GAMÃO DENTRO DA IMAGEM (spec 014, T909, F-18)
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# O 2º motor em Rust, compilado no MESMO estágio do xadrez, e as mesmas
+# perguntas: compila pelo caminho que carimba? atravessa com a variável? o
+# portão está no build, e depois do do xadrez?
+
+CRATE_DO_GAMAO = RAIZ / "espelho_laboratorio" / "jogos" / "jogo_gamao" / "motor_rust"
+
+
+def test_o_rust_do_gamao_e_o_mesmo_do_estagio() -> None:
+    """🔒 O gamão compila no estágio do xadrez: o `rust-toolchain.toml` dele tem de
+    pedir o mesmo canal, ou o binário sairia de outro compilador."""
+    texto = (CRATE_DO_GAMAO / "rust-toolchain.toml").read_text(encoding="utf-8")
+    achado = re.search(r'^channel\s*=\s*"([^"]+)"', texto, re.M)
+    assert achado and achado.group(1) == canal_do_rust()
+
+
+def test_o_gamao_e_carimbado_e_compilado_com_o_lock() -> None:
+    instrucoes = instrucoes_inteiras(DOCKERFILE_JOB)
+    assert any(
+        i.startswith("RUN ") and "compilar_motor_gamao.py --so-o-carimbo > /carimbo_gamao.txt" in i
+        for i in instrucoes
+    ), "o carimbo do gamão deixou de sair da fórmula do backend"
+    compila = [i for i in instrucoes if i.startswith("RUN ") and "servidor_de_jogadas_gamao" in i]
+    assert len(compila) == 1, f"esperava um `cargo build` do gamão, achei: {compila}"
+    assert 'CARIMBO_MOTOR_GAMAO="$(cat /carimbo_gamao.txt)"' in compila[0]
+    for trecho in ("cargo build", "--release", "--locked", "--bin servidor_de_jogadas_gamao"):
+        assert trecho in compila[0], f"falta `{trecho}` no `cargo build` do gamão"
+
+
+def test_as_duas_compilacoes_rust_estao_no_mesmo_estagio_e_nesta_ordem() -> None:
+    """🔒 O xadrez primeiro e o gamão depois, os dois no estágio `motor_xadrez`
+    (nenhum `FROM` entre eles)."""
+    instrucoes = instrucoes_inteiras(DOCKERFILE_JOB)
+    inicio = instrucoes.index("FROM rust:" + canal_do_rust() + "-slim-bookworm AS motor_xadrez")
+    xadrez = next(i for i, ln in enumerate(instrucoes) if "--bin servidor_de_lances_xadrez" in ln)
+    gamao = next(i for i, ln in enumerate(instrucoes) if "--bin servidor_de_jogadas_gamao" in ln)
+    assert inicio < xadrez < gamao
+    assert not any(ln.startswith("FROM ") for ln in instrucoes[inicio + 1 : gamao])
+
+
+def test_o_executavel_do_gamao_atravessa_e_a_variavel_o_aponta() -> None:
+    from motores.gamao.jogador_gamao import NOME_DO_BINARIO, VARIAVEL_DO_EXECUTAVEL
+
+    instrucoes = " ".join(linhas_de_instrucao(DOCKERFILE_JOB))
+    assert f"/motor/gamao/motor_rust/target/release/{NOME_DO_BINARIO} /usr/local/bin/{NOME_DO_BINARIO}" in instrucoes
+    assert f"{VARIAVEL_DO_EXECUTAVEL}=/usr/local/bin/{NOME_DO_BINARIO}" in instrucoes
+
+
+def test_os_dois_portoes_rust_estao_no_build_nesta_ordem_depois_do_codigo() -> None:
+    """🔒 A conferência do xadrez e, depois dela, a do gamão, as duas depois de o
+    código entrar na imagem."""
+    instrucoes = linhas_de_instrucao(DOCKERFILE_JOB)
+    copia = next(i for i, ln in enumerate(instrucoes) if ln.startswith("COPY . "))
+    xadrez = instrucoes.index("RUN python scripts/conferir_motor_xadrez.py")
+    gamao = instrucoes.index("RUN python scripts/conferir_motor_gamao.py")
+    assert copia < xadrez < gamao
+
+
+def test_a_compilacao_local_do_gamao_nao_vai_para_a_imagem() -> None:
+    padroes = padroes_do_dockerignore()
+    assert "espelho_laboratorio/jogos/jogo_gamao/motor_rust/target/" in padroes

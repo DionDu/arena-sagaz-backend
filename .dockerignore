@@ -87,6 +87,7 @@ espelho_laboratorio/jogos/jogo_quatro/motor_dart/pubspec.lock
 # estagio do Rust e poderia ser reaproveitado no lugar de compilar.
 build/
 espelho_laboratorio/jogos/jogo_xadrez/motor_rust/target/
+espelho_laboratorio/jogos/jogo_gamao/motor_rust/target/
 
 # Capturas antigas do site, arquivadas (regra "nada e apagado"): ficam no Git,
 # mas nao servem para nada na imagem, e a rota /img/ so le site/img/.

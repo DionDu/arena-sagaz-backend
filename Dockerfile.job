@@ -127,6 +127,13 @@ COPY motores/ motores/
 COPY scripts/compilar_motor_xadrez.py scripts/
 COPY espelho_laboratorio/jogos/jogo_xadrez/ espelho_laboratorio/jogos/jogo_xadrez/
 RUN python scripts/compilar_motor_xadrez.py --so-o-carimbo > /carimbo_xadrez.txt
+# ⚠️ E o carimbo do GAMÃO, no mesmo estágio (T909 da spec 014): a mesma função
+# (`resumo_dos_fontes` com `PADROES_RUST`), pelo `--so-o-carimbo` do script
+# dele. O estágio guarda o nome do xadrez, que foi quem o criou; os dois
+# carimbos saem em arquivos separados.
+COPY scripts/compilar_motor_gamao.py scripts/
+COPY espelho_laboratorio/jogos/jogo_gamao/ espelho_laboratorio/jogos/jogo_gamao/
+RUN python scripts/compilar_motor_gamao.py --so-o-carimbo > /carimbo_gamao.txt
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -155,6 +162,20 @@ ENV RUSTUP_TOOLCHAIN=1.98.0
 # `"sem_carimbo"` e o portão do estágio 2 o reprovaria.
 RUN CARIMBO_MOTOR_XADREZ="$(cat /carimbo_xadrez.txt)" \
     cargo build --release --locked --bin servidor_de_lances_xadrez
+
+# ⚠️ E o motor do GAMÃO, no MESMO estágio do Rust (T909 da spec 014, F-18): a
+# mesma imagem, a mesma versão do compilador (o `rust-toolchain.toml` do gamão
+# também pede 1.98.0, e o teste da imagem confere as duas) e a mesma glibc. O
+# crate vai para `motor_rust/` ao lado de `contrato/`, a disposição do espelho
+# (os testes do crate leem `../contrato/`; o binário recebe o contrato por
+# `--contrato` em tempo de execução). `--locked`: as dependências (o `serde`
+# e o `serde_json`) exatamente as do `Cargo.lock` espelhado, como no xadrez.
+WORKDIR /motor/gamao/motor_rust
+COPY espelho_laboratorio/jogos/jogo_gamao/motor_rust/ ./
+COPY espelho_laboratorio/jogos/jogo_gamao/contrato/ ../contrato/
+COPY --from=carimbo_xadrez /carimbo_gamao.txt /carimbo_gamao.txt
+RUN CARIMBO_MOTOR_GAMAO="$(cat /carimbo_gamao.txt)" \
+    cargo build --release --locked --bin servidor_de_jogadas_gamao
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -222,6 +243,11 @@ ENV MOTOR_DART_QUATRO=/usr/local/bin/servidor_de_lances_quatro
 # `motores/xadrez/jogador_xadrez.py` consulta primeiro (T061 da spec 012).
 COPY --from=motor_xadrez /motor/xadrez/target/release/servidor_de_lances_xadrez /usr/local/bin/servidor_de_lances_xadrez
 ENV MOTOR_XADREZ=/usr/local/bin/servidor_de_lances_xadrez
+
+# E o do gamão (Rust, compilado no mesmo estágio 1c), com a variável que
+# `motores/gamao/jogador_gamao.py` consulta primeiro (T909 da spec 014).
+COPY --from=motor_xadrez /motor/gamao/motor_rust/target/release/servidor_de_jogadas_gamao /usr/local/bin/servidor_de_jogadas_gamao
+ENV MOTOR_GAMAO=/usr/local/bin/servidor_de_jogadas_gamao
 
 # ── 3. O PORTÃO DE BUILD (T001) ──────────────────────────────────────────────
 # ⚠️ ESTA LINHA É A ÚNICA EXECUÇÃO EM `linux/amd64` QUE O PROJETO TEM.
@@ -295,6 +321,15 @@ RUN python scripts/conferir_motor_dart_quatro.py
 # ponta: `contratos/vetores-paridade-xadrez.json`, o mesmo lance, `acao` e nós
 # que o laboratório e o app). Aqui eles nunca pulam.
 RUN python scripts/conferir_motor_xadrez.py
+
+# ── 3f. O PORTÃO DO MOTOR DO GAMÃO (T909 da spec 014) ────────────────────────
+#
+# O 2º motor em Rust, DEPOIS do xadrez. As três travas da abertura (o carimbo, o
+# SHA-256 do contrato, a versão do `Cargo.toml`), o Magno recusado como
+# `nivel_desconhecido`, e os três arquivos de vetores do laboratório (os dados,
+# a paridade das jogadas e a escrita padrão internacional), pedido a pedido.
+# Aqui eles nunca pulam.
+RUN python scripts/conferir_motor_gamao.py
 
 # ── 4. Usuário sem privilégios ───────────────────────────────────────────────
 # Defesa em profundidade (MEL-01), a mesma do `Dockerfile` da API: se um dia
