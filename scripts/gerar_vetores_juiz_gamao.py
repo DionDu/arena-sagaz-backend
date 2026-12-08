@@ -1,4 +1,4 @@
-"""Gera `contratos/vetores-juiz-gamao.json`: as fitas, os fatos e o veredito do juiz
+"""Gera `contratos/vetores-juiz-gamao.json` (e a cópia do app): as fitas, os fatos e o veredito do juiz
 do gamão (spec 014, T049; `contracts/desafio-gamao.md` §4).
 
 ═══════════════════════════════════════════════════════════════════════════
@@ -56,6 +56,13 @@ from motores.nucleo.medidor_por_fita import julgar  # noqa: E402
 from motores.nucleo.papeis import NivelDeMotor  # noqa: E402
 
 DESTINO = RAIZ / "contratos" / "vetores-juiz-gamao.json"
+
+#: O repositório do app, quando está ao lado (no CI cada repositório roda
+#: sozinho, e a cópia de lá é conferida pelo SHA-256 no teste do app, T050).
+FRONTEND = RAIZ.parent / "arena-sagaz-frontend"
+
+#: A cópia do app, que o teste do medidor do app (T050) lê.
+COPIA_DO_APP = FRONTEND / "test" / "modulos" / "jogos" / "gamao" / "vetores_juiz_gamao.json"
 MODALIDADE = contrato_gamao.modalidades_declaradas()[0]
 
 #: O número de cada tipo na `desafio.tb901_tipo_desafio` (a 0043).
@@ -426,11 +433,18 @@ def texto_do_documento(doc: dict[str, Any]) -> str:
 
 def main() -> int:
     doc = documento()
-    DESTINO.write_text(texto_do_documento(doc), encoding="utf-8", newline="\n")
+    texto = texto_do_documento(doc)
+    # As DUAS cópias saem da mesma execução, com os mesmos bytes (LF: `newline`
+    # impede o Windows de converter, e o app compara por SHA-256).
+    for destino in (DESTINO, COPIA_DO_APP):
+        if destino == COPIA_DO_APP and not FRONTEND.is_dir():
+            print(f"pulado (sem o repositório do app ao lado): {destino}")
+            continue
+        destino.write_text(texto, encoding="utf-8", newline="\n")
+        print(f"escrito: {destino}")
     vereditos = [v["esperado"]["veredito"] for v in doc["vetores"]]
-    print(f"escrito: {DESTINO} ({len(vereditos)} vetores: "
-          f"{vereditos.count('cumpriu')} cumprem, {vereditos.count('nao_cumpriu')} nao, "
-          f"{vereditos.count('dado_invalido')} invalidos)")
+    print(f"{len(vereditos)} vetores: {vereditos.count('cumpriu')} cumprem, "
+          f"{vereditos.count('nao_cumpriu')} nao, {vereditos.count('dado_invalido')} invalidos")
     return 0
 
 
