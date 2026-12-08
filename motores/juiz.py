@@ -46,6 +46,7 @@ from .pontinhos import feitos_pontinhos
 from .pontinhos.motor_pontinhos import EstadoPontinhos
 from .quatro import feitos_quatro
 from .quatro.motor_quatro import MotorQuatro
+from .gamao import feitos_gamao
 from .xadrez import feitos_xadrez
 
 
@@ -227,6 +228,64 @@ def _medidor_do_xadrez(
     return medir_ate
 
 
+def _medidor_do_gamao(
+    posicao: Mapping[str, Any],
+    fita: Sequence[Mapping[str, Any]],
+    jogador: int,
+    nu_semente: int | None,
+    co_modalidade: str | None,
+):
+    """Devolve a função `medir_ate` do gamão (spec 014, T049).
+
+    A posição inicial é o texto canônico com a vez da pessoa, mais as marcadas do
+    `gamao_escapar` (`contracts/desafio-gamao.md` §1). ⚠️ **O gamão precisa da
+    semente dos dados do dia** (`nu_semente`, a coluna do desafio): a vez `i` usa a
+    rolada `i`, e é contra ela que se confere se a jogada da fita vale. Sem a
+    semente, o desafio não se julga, e isso é defeito de quem chama.
+
+    Como no xadrez: a fita é reproduzida UMA vez pelo executável, os prefixos são
+    medidos sobre os passos guardados, uma fita torta (a jogada que não vale com
+    os dados, a vez depois do fim) é dado inválido, e o `jogador` de cada vez tem
+    de alternar a partir de quem o desafio é.
+
+    Raises:
+        ValueError: sem `nu_semente` (antes de qualquer vez).
+    """
+    if nu_semente is None:
+        raise ValueError(
+            "o juiz do gamão precisa da semente dos dados do dia (`nu_semente`)"
+        )
+    reproducao: dict[str, Any] = {}
+
+    def passos() -> list[dict[str, Any]]:
+        if not reproducao:
+            try:
+                for indice, lance in enumerate(fita):
+                    esperado = jogador if indice % 2 == 0 else -jogador
+                    if lance["jogador"] != esperado:
+                        raise ValueError(
+                            f"a vez {indice + 1} da fita é do jogador "
+                            f"{lance['jogador']:+d}, e no gamão a vez alterna: "
+                            f"era a vez do {esperado:+d}"
+                        )
+                reproducao["passos"] = feitos_gamao.reproduzir(
+                    posicao,
+                    [lance["lance"] for lance in fita],
+                    nu_semente=nu_semente,
+                    co_modalidade=co_modalidade,
+                )
+            except (ValueError, KeyError) as erro:
+                reproducao["erro"] = erro
+        if "erro" in reproducao:
+            raise reproducao["erro"]
+        return reproducao["passos"]
+
+    def medir_ate(quantos: int) -> dict[str, float]:
+        return feitos_gamao.medir(posicao, passos()[:quantos])
+
+    return medir_ate
+
+
 def julgar_desafio(
     *,
     co_jogo: str,
@@ -236,11 +295,12 @@ def julgar_desafio(
     jogador: int = 1,
     co_modalidade: str = "brasileira",
     predicados: Mapping[str, Any] | None = None,
+    nu_semente: int | None = None,
 ) -> Julgamento:
     """Julga uma tentativa: reproduz a fita e responde se o objetivo caiu.
 
     Args:
-        co_jogo: `pontinhos`, `damas`, `quatro` ou `xadrez`.
+        co_jogo: `pontinhos`, `damas`, `quatro`, `xadrez` ou `gamao`.
         js_posicao_inicial: a posição de onde a fita parte.
         js_chegada: a linha de chegada, no formato de `desafio.tb001_desafio`.
         fita: os lances, no vocabulário do log.
@@ -252,6 +312,8 @@ def julgar_desafio(
             (o juiz não escreve o nome de modalidade nenhuma do Quatro). O
             xadrez não o lê: a modalidade vem da posição publicada.
         predicados: as respostas dos predicados, quando a chegada os consulta.
+        nu_semente: a semente dos dados do dia. ⚠️ Só o gamão a lê, e sem ela o
+            gamão recusa julgar (`ValueError`): a jogada só vale com os dados.
 
     Returns:
         O [Julgamento], com veredito, feitos e o lance em que o objetivo caiu.
@@ -287,6 +349,20 @@ def julgar_desafio(
         # lance dele (o mate na pessoa, o afogamento, a repetição) não muda
         # veredito nenhum, e a regra de sempre basta.
         medir_ate = _medidor_do_xadrez(js_posicao_inicial, fita, jogador)
+    elif co_jogo == "gamao":
+        # ⚠️ Sem `terminou_ate`, como no xadrez: os cinco tipos se cumprem numa
+        # vez da PESSOA (as medidas só andam nas vezes dela), então o fim que cai
+        # na vez do adversário (ele tirou as 15) não muda veredito nenhum: a fita
+        # acaba ali, e o que não caiu antes "não deu" (RF-GAM-240). ⚠️ O padrão
+        # `brasileira` de `co_modalidade` é das damas: o gamão usa a modalidade
+        # que a posição traz, ou a que quem chama passa.
+        medir_ate = _medidor_do_gamao(
+            js_posicao_inicial,
+            fita,
+            jogador,
+            nu_semente,
+            None if co_modalidade == "brasileira" else co_modalidade,
+        )
     else:
         raise JogoDesconhecido(
             f"nao ha medidor para o jogo {co_jogo!r}. ⚠️ Jogo novo entra com "

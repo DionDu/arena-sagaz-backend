@@ -21,6 +21,37 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-08 — O juiz do gamão: a semente do dia entra no juiz, e a modalidade é a que o executável leu (spec 014, T049)
+
+**Contexto.** Nos outros jogos a fita basta para reproduzir a partida: o lance é
+legal ou não pela posição. No gamão não: a mesma jogada vale com uns dados e não
+com outros, e os dados do desafio saem da semente do dia (`rolar(nu_semente, i)`
+para a vez `i`, `contracts/desafio-gamao.md` §2).
+
+**Decisão.**
+1. `julgar_desafio` ganhou o parâmetro `nu_semente` (opcional, com default
+   `None`). Só o gamão o lê, e sem ele o gamão recusa julgar com `ValueError`,
+   antes de qualquer vez. Os outros quatro jogos não mudam.
+2. `feitos_gamao.reproduzir` confere cada vez da fita contra as jogadas legais
+   **com os dados daquela rolada** (pela posição final, então a mesma jogada em
+   outra ordem vale). A fita com outros dados, a vez depois do fim e a vez com
+   movimentos quando não havia jogada são `dado_invalido`, e nunca "não cumpriu".
+3. A modalidade (`co_modalidade` do desafio, ou a da posição) é conferida contra
+   as modalidades que o **executável anunciou na abertura**, e não contra um
+   caminho de contrato no Python. É o que deixa a sonda entrar no juiz trocando só
+   o executável (o teste da reta final de 5: a mesma fita cumpre no tradicional e
+   não na sonda).
+4. Os vetores (`contratos/vetores-juiz-gamao.json`, 15) são partidas jogadas pelo
+   executável, com a pessoa pela busca dirigida à meta e o Tex do outro lado,
+   geradas por `scripts/gerar_vetores_juiz_gamao.py`. Um teste confere que o
+   arquivo é o que o gerador produz com o motor de hoje.
+
+**Alternativas.** (a) Gravar os dados na fita e conferir só a legalidade: o app
+poderia mandar dados quaisquer, e o desafio deixaria de ser o mesmo para todos.
+(b) Ler a modalidade de `contrato_gamao.modalidades_declaradas()`: o default de
+caminho fica preso na definição da função, e a sonda precisaria de um caminho
+especial no juiz, que é o defeito que ela existe para achar.
+
 ## 2026-12-08 — Gamão no servidor: o 2º motor Rust, os vetores pelo espelho (spec 014, T044 e T045)
 
 **Contexto.** O Desafio do Dia do gamão precisa que o servidor role os dados e

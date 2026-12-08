@@ -1,0 +1,3269 @@
+{
+ "de_documento": "Vetores do juiz do gamao (spec 014, T049; contracts/desafio-gamao.md §4): a fita com os fatos do motor, as medidas e o veredito. GERADO por scripts/gerar_vetores_juiz_gamao.py - nao edite a mao.",
+ "versao": 1,
+ "versao_do_motor": "0.7.0",
+ "casos_obrigatorios": [
+  "sem_jogada_conta",
+  "fim_pelo_adversario",
+  "marcada_no_meio",
+  "jogada_ilegal_com_os_dados",
+  "vez_depois_do_fim"
+ ],
+ "chaves_das_medidas": [
+  "vitoria",
+  "empate",
+  "lances_do_jogador",
+  "pedras_comidas",
+  "pedras_tiradas",
+  "pilhas_na_reta_final",
+  "maior_pilha",
+  "marcadas_a_salvo",
+  "pedras_do_adversario_em_jogo"
+ ],
+ "vetores": [
+  {
+   "id": "gamao_comer-cumpre",
+   "de_vetor": "A pessoa alcança pedras_comidas = 3 em até 4 jogadas: cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 80,
+   "co_tipo_desafio": "gamao_comer",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "-2,0,0,-1,0,5,0,3,-1,0,0,-4,5,0,0,0,-2,0,-5,0,0,0,0,2/0,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "24-21,6-4",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "4"
+       }
+      ],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "24-21",
+       "6-4"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "m-4,1-7",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 1,
+        "lugar": "4"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-4",
+       "1-7"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "m-20,6-4",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "4"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-20",
+       "6-4"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "m-3,1-4,17-20,17-20",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 1,
+        "lugar": "4"
+       },
+       {
+        "de": 1,
+        "lugar": "20"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-3",
+       "1-4",
+       "17-20",
+       "17-20"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "m-24,m-23",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 2,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-24",
+       "m-23"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "4-9,7-12,9-14,9-14",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "4-9",
+       "7-12",
+       "9-14",
+       "9-14"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "13-7,6-3",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "3"
+       }
+      ],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 4,
+      "movimentos": [
+       "13-7",
+       "6-3"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "m-1,1-7",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 1,
+        "lugar": "7"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-1",
+       "1-7"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pedras_comidas",
+      "comparador": "maior_ou_igual",
+      "valor": 3
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 4,
+     "pedras_comidas": 3,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 1,
+     "maior_pilha": 5,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 15
+    },
+    "nu_lance_cumpre_desafio": 7
+   }
+  },
+  {
+   "id": "gamao_comer-nao-cumpre",
+   "de_vetor": "A mesma fita pede pedras_comidas = 4: as 4 jogadas acabam antes, e não cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 80,
+   "co_tipo_desafio": "gamao_comer",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "-2,0,0,-1,0,5,0,3,-1,0,0,-4,5,0,0,0,-2,0,-5,0,0,0,0,2/0,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "24-21,6-4",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "4"
+       }
+      ],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "24-21",
+       "6-4"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "m-4,1-7",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 1,
+        "lugar": "4"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-4",
+       "1-7"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "m-20,6-4",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "4"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-20",
+       "6-4"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "m-3,1-4,17-20,17-20",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 1,
+        "lugar": "4"
+       },
+       {
+        "de": 1,
+        "lugar": "20"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-3",
+       "1-4",
+       "17-20",
+       "17-20"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "m-24,m-23",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 2,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-24",
+       "m-23"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "4-9,7-12,9-14,9-14",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "4-9",
+       "7-12",
+       "9-14",
+       "9-14"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "13-7,6-3",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "3"
+       }
+      ],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 4,
+      "movimentos": [
+       "13-7",
+       "6-3"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "m-1,1-7",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 1,
+        "lugar": "7"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-1",
+       "1-7"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pedras_comidas",
+      "comparador": "maior_ou_igual",
+      "valor": 4
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "nao_cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 4,
+     "pedras_comidas": 3,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 1,
+     "maior_pilha": 5,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 15
+    },
+    "nu_lance_cumpre_desafio": null
+   }
+  },
+  {
+   "id": "gamao_trancar-cumpre",
+   "de_vetor": "A pessoa alcança pilhas_na_reta_final = 5 em até 4 jogadas: cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 81,
+   "co_tipo_desafio": "gamao_trancar",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "1,0,2,0,2,3,3,2,2,0,0,0,0,0,0,0,0,0,0,-5,0,-5,0,-5/0,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "7-4,6-4",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 2,
+      "movimentos": [
+       "7-4",
+       "6-4"
+      ],
+      "pilhas_na_reta_final": 4,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "20-f,20-24",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 6,
+      "movimentos": [
+       "20-f",
+       "20-24"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 1
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "8-3,3-1",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 2,
+      "movimentos": [
+       "8-3",
+       "3-1"
+      ],
+      "pilhas_na_reta_final": 5,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "22-f,22-f,22-f,22-f",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 6,
+      "movimentos": [
+       "22-f",
+       "22-f",
+       "22-f",
+       "22-f"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 4
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "9-8,9-7",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "9-8",
+       "9-7"
+      ],
+      "pilhas_na_reta_final": 5,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "20-f,20-f,20-f,22-f",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 6,
+      "movimentos": [
+       "20-f",
+       "20-f",
+       "20-f",
+       "22-f"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 4
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "8-2,8-5",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "8-2",
+       "8-5"
+      ],
+      "pilhas_na_reta_final": 5,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "24-f,24-f",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "24-f",
+       "24-f"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pilhas_na_reta_final",
+      "comparador": "maior_ou_igual",
+      "valor": 5
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 2,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 5,
+     "maior_pilha": 2,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 14
+    },
+    "nu_lance_cumpre_desafio": 3
+   }
+  },
+  {
+   "id": "gamao_trancar-nao-cumpre",
+   "de_vetor": "A mesma fita pede pilhas_na_reta_final = 6: as 4 jogadas acabam antes, e não cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 81,
+   "co_tipo_desafio": "gamao_trancar",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "1,0,2,0,2,3,3,2,2,0,0,0,0,0,0,0,0,0,0,-5,0,-5,0,-5/0,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "7-4,6-4",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 2,
+      "movimentos": [
+       "7-4",
+       "6-4"
+      ],
+      "pilhas_na_reta_final": 4,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "20-f,20-24",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 6,
+      "movimentos": [
+       "20-f",
+       "20-24"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 1
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "8-3,3-1",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 2,
+      "movimentos": [
+       "8-3",
+       "3-1"
+      ],
+      "pilhas_na_reta_final": 5,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "22-f,22-f,22-f,22-f",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 6,
+      "movimentos": [
+       "22-f",
+       "22-f",
+       "22-f",
+       "22-f"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 4
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "9-8,9-7",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "9-8",
+       "9-7"
+      ],
+      "pilhas_na_reta_final": 5,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "20-f,20-f,20-f,22-f",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 6,
+      "movimentos": [
+       "20-f",
+       "20-f",
+       "20-f",
+       "22-f"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 4
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "8-2,8-5",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "8-2",
+       "8-5"
+      ],
+      "pilhas_na_reta_final": 5,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "24-f,24-f",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "24-f",
+       "24-f"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pilhas_na_reta_final",
+      "comparador": "maior_ou_igual",
+      "valor": 6
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "nao_cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 4,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 5,
+     "maior_pilha": 3,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 4
+    },
+    "nu_lance_cumpre_desafio": null
+   }
+  },
+  {
+   "id": "gamao_tirar-cumpre",
+   "de_vetor": "A pessoa alcança pedras_tiradas = 7 em até 4 jogadas: cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 82,
+   "co_tipo_desafio": "gamao_tirar",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "2,2,3,3,2,3,0,0,0,0,0,0,0,0,0,0,0,0,-3,-4,0,-4,0,-4/0,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "3-f,2-f",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "3-f",
+       "2-f"
+      ],
+      "pilhas_na_reta_final": 5,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "19-f,19-23",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "19-f",
+       "19-23"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 1
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "5-f,2-f",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "5-f",
+       "2-f"
+      ],
+      "pilhas_na_reta_final": 4,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "22-f,22-f,22-f,22-f",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "22-f",
+       "22-f",
+       "22-f",
+       "22-f"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 4
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "1-f,4-2",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "1-f",
+       "4-2"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 1
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "20-f,20-f,20-f,20-f",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "20-f",
+       "20-f",
+       "20-f",
+       "20-f"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 4
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "6-f,3-f",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 2,
+      "movimentos": [
+       "6-f",
+       "3-f"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "24-f,19-f",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "24-f",
+       "19-f"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pedras_tiradas",
+      "comparador": "maior_ou_igual",
+      "valor": 7
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 4,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 7,
+     "pilhas_na_reta_final": 5,
+     "maior_pilha": 3,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 6
+    },
+    "nu_lance_cumpre_desafio": 7
+   }
+  },
+  {
+   "id": "gamao_tirar-nao-cumpre",
+   "de_vetor": "A mesma fita pede pedras_tiradas = 8: as 4 jogadas acabam antes, e não cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 82,
+   "co_tipo_desafio": "gamao_tirar",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "2,2,3,3,2,3,0,0,0,0,0,0,0,0,0,0,0,0,-3,-4,0,-4,0,-4/0,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "3-f,2-f",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "3-f",
+       "2-f"
+      ],
+      "pilhas_na_reta_final": 5,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "19-f,19-23",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "19-f",
+       "19-23"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 1
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "5-f,2-f",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "5-f",
+       "2-f"
+      ],
+      "pilhas_na_reta_final": 4,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "22-f,22-f,22-f,22-f",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "22-f",
+       "22-f",
+       "22-f",
+       "22-f"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 4
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "1-f,4-2",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 3,
+      "movimentos": [
+       "1-f",
+       "4-2"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 1
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "20-f,20-f,20-f,20-f",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "20-f",
+       "20-f",
+       "20-f",
+       "20-f"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 4
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "6-f,3-f",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 2,
+      "movimentos": [
+       "6-f",
+       "3-f"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "24-f,19-f",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "24-f",
+       "19-f"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 2
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pedras_tiradas",
+      "comparador": "maior_ou_igual",
+      "valor": 8
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "nao_cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 4,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 7,
+     "pilhas_na_reta_final": 5,
+     "maior_pilha": 3,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 4
+    },
+    "nu_lance_cumpre_desafio": null
+   }
+  },
+  {
+   "id": "gamao_escapar-cumpre",
+   "de_vetor": "A pessoa alcança marcadas_a_salvo = 2 em até 4 jogadas: cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 83,
+   "co_tipo_desafio": "gamao_escapar",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,1,0,1/0,0/0,0/1",
+    "marcadas": [
+     "24",
+     "22"
+    ]
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "13-10,24-22",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "13-10",
+       "24-22"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "22"
+     ],
+     "marcadas_a_salvo": 2
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "1-7,12-16",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "1-7",
+       "12-16"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "22"
+     ],
+     "marcadas_a_salvo": 2
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "6-1,10-8",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "1"
+       }
+      ],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 4,
+      "movimentos": [
+       "6-1",
+       "10-8"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "22"
+     ],
+     "marcadas_a_salvo": 2
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "m-3,17-20,17-20,17-20",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-3",
+       "17-20",
+       "17-20",
+       "17-20"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "22"
+     ],
+     "marcadas_a_salvo": 2
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "8-7,13-11",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "7"
+       }
+      ],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 4,
+      "movimentos": [
+       "8-7",
+       "13-11"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "22"
+     ],
+     "marcadas_a_salvo": 2
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "m-5,12-17,19-24,19-24",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "m-5",
+       "12-17",
+       "19-24",
+       "19-24"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "22"
+     ],
+     "marcadas_a_salvo": 2
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "11-5,8-5",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "5"
+       }
+      ],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 4,
+      "movimentos": [
+       "11-5",
+       "8-5"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "22"
+     ],
+     "marcadas_a_salvo": 2
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "m-1,1-7",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 1,
+        "lugar": "1"
+       },
+       {
+        "de": 1,
+        "lugar": "7"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "m-1",
+       "1-7"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "22"
+     ],
+     "marcadas_a_salvo": 2
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "marcadas_a_salvo",
+      "comparador": "maior_ou_igual",
+      "valor": 2
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 1,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 1,
+     "maior_pilha": 5,
+     "marcadas_a_salvo": 2,
+     "pedras_do_adversario_em_jogo": 15
+    },
+    "nu_lance_cumpre_desafio": 1
+   }
+  },
+  {
+   "id": "gamao_escapar-nao-cumpre",
+   "de_vetor": "A pessoa joga sem pensar nas marcadas: em 4 jogadas não deixa as 2 a salvo, e não cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 83,
+   "co_tipo_desafio": "gamao_escapar",
+   "jogador": 1,
+   "nu_semente": 5,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,1,0,1/0,0/0,0/1",
+    "marcadas": [
+     "24",
+     "22"
+    ]
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "6-3,8-3",
+     "dados": [
+      3,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "6-3",
+       "8-3"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "24"
+     ],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "12-16,16-19",
+     "dados": [
+      4,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 6,
+      "movimentos": [
+       "12-16",
+       "16-19"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22",
+      "24"
+     ],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "22-16,24-23",
+     "dados": [
+      6,
+      1
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "22-16",
+       "24-23"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "16",
+      "23"
+     ],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "12-14,14-17",
+     "dados": [
+      2,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 6,
+      "movimentos": [
+       "12-14",
+       "14-17"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "16",
+      "23"
+     ],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "6-4,8-4",
+     "dados": [
+      2,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "6-4",
+       "8-4"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "16",
+      "23"
+     ],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "1-5,5-8",
+     "dados": [
+      4,
+      3
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 1,
+        "lugar": "8"
+       }
+      ],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 6,
+      "movimentos": [
+       "1-5",
+       "5-8"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "16",
+      "23"
+     ],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "m-22,13-8",
+     "dados": [
+      5,
+      3
+     ],
+     "fatos": {
+      "comidas": [
+       {
+        "de": 2,
+        "lugar": "8"
+       }
+      ],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 4,
+      "movimentos": [
+       "m-22",
+       "13-8"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "16",
+      "23"
+     ],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "m-2,19-21,19-21,19-21",
+     "dados": [
+      2,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "m-2",
+       "19-21",
+       "19-21",
+       "19-21"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "16",
+      "23"
+     ],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "marcadas_a_salvo",
+      "comparador": "maior_ou_igual",
+      "valor": 2
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "nao_cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 4,
+     "pedras_comidas": 1,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 3,
+     "maior_pilha": 5,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 15
+    },
+    "nu_lance_cumpre_desafio": null
+   }
+  },
+  {
+   "id": "gamao_pilha-cumpre",
+   "de_vetor": "A pessoa alcança maior_pilha = 7 em até 4 jogadas: cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 84,
+   "co_tipo_desafio": "gamao_pilha",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "-2,0,0,3,0,5,0,3,0,0,0,-5,4,0,0,0,-3,0,-5,0,0,0,0,0/0,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "13-10,8-6",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 6,
+      "movimentos": [
+       "13-10",
+       "8-6"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "12-18,12-16",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "12-18",
+       "12-16"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "13-8,8-6",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 7,
+      "movimentos": [
+       "13-8",
+       "8-6"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "17-20,17-20,19-22,19-22",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "17-20",
+       "17-20",
+       "19-22",
+       "19-22"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "10-9,6-4",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 6,
+      "movimentos": [
+       "10-9",
+       "6-4"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "12-17,12-17,12-17,17-22",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "12-17",
+       "12-17",
+       "12-17",
+       "17-22"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "9-3,6-3",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "9-3",
+       "6-3"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "22-23,17-23",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "22-23",
+       "17-23"
+      ],
+      "pilhas_na_reta_final": 4,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "maior_pilha",
+      "comparador": "maior_ou_igual",
+      "valor": 7
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 2,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 2,
+     "maior_pilha": 7,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 15
+    },
+    "nu_lance_cumpre_desafio": 3
+   }
+  },
+  {
+   "id": "gamao_pilha-nao-cumpre",
+   "de_vetor": "A mesma fita pede maior_pilha = 8: as 4 jogadas acabam antes, e não cumpre.",
+   "caso_obrigatorio": null,
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 84,
+   "co_tipo_desafio": "gamao_pilha",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "-2,0,0,3,0,5,0,3,0,0,0,-5,4,0,0,0,-3,0,-5,0,0,0,0,0/0,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "13-10,8-6",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 6,
+      "movimentos": [
+       "13-10",
+       "8-6"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "12-18,12-16",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "12-18",
+       "12-16"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "13-8,8-6",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 7,
+      "movimentos": [
+       "13-8",
+       "8-6"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "17-20,17-20,19-22,19-22",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "17-20",
+       "17-20",
+       "19-22",
+       "19-22"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "10-9,6-4",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 6,
+      "movimentos": [
+       "10-9",
+       "6-4"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "12-17,12-17,12-17,17-22",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "12-17",
+       "12-17",
+       "12-17",
+       "17-22"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "9-3,6-3",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "9-3",
+       "6-3"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "22-23,17-23",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 3,
+      "movimentos": [
+       "22-23",
+       "17-23"
+      ],
+      "pilhas_na_reta_final": 4,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "maior_pilha",
+      "comparador": "maior_ou_igual",
+      "valor": 8
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "nao_cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 4,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 3,
+     "maior_pilha": 7,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 15
+    },
+    "nu_lance_cumpre_desafio": null
+   }
+  },
+  {
+   "id": "sem-jogada-conta",
+   "de_vetor": "A pessoa está no meio, e a reta final do adversário está trancada: as duas vezes dela passam sem jogada, contam na janela, e o desafio de 2 jogadas não cumpre.",
+   "caso_obrigatorio": "sem_jogada_conta",
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 82,
+   "co_tipo_desafio": "gamao_tirar",
+   "jogador": 1,
+   "nu_semente": 7,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "-3,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,-2,-2,-2,-2,-2,-2/1,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "",
+     "dados": [
+      2,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 14,
+      "movimentos": [],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": true,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "1-2,1-5",
+     "dados": [
+      1,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 2,
+      "movimentos": [
+       "1-2",
+       "1-5"
+      ],
+      "pilhas_na_reta_final": 6,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "",
+     "dados": [
+      5,
+      6
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 14,
+      "movimentos": [],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": true,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 2
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pedras_tiradas",
+      "comparador": "maior_ou_igual",
+      "valor": 1
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "nao_cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 2,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 1,
+     "maior_pilha": 14,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 15
+    },
+    "nu_lance_cumpre_desafio": null
+   }
+  },
+  {
+   "id": "fim-pelo-adversario",
+   "de_vetor": "O adversário tira a última pedra na 1ª vez dele: a partida acaba, e a meta não deu.",
+   "caso_obrigatorio": "fim_pelo_adversario",
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 80,
+   "co_tipo_desafio": "gamao_comer",
+   "jogador": 1,
+   "nu_semente": 3,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "0,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,-1/0,0/0,14/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "13-10,13-9",
+     "dados": [
+      3,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 13,
+      "movimentos": [
+       "13-10",
+       "13-9"
+      ],
+      "pilhas_na_reta_final": 0,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "24-f",
+     "dados": [
+      5,
+      6
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": {
+       "vencedor": 2
+      },
+      "jogador": 2,
+      "maior_pilha": 0,
+      "movimentos": [
+       "24-f"
+      ],
+      "pilhas_na_reta_final": 0,
+      "sem_jogada": false,
+      "tiradas": 1
+     },
+     "marcadas": [],
+     "marcadas_a_salvo": 0
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pedras_comidas",
+      "comparador": "maior_ou_igual",
+      "valor": 1
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "nao_cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 1,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 0,
+     "maior_pilha": 13,
+     "marcadas_a_salvo": 0,
+     "pedras_do_adversario_em_jogo": 0
+    },
+    "nu_lance_cumpre_desafio": null
+   }
+  },
+  {
+   "id": "marcada-no-meio",
+   "de_vetor": "A pedra marcada começa no meio, entra e fica a salvo: cumpre.",
+   "caso_obrigatorio": "marcada_no_meio",
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 83,
+   "co_tipo_desafio": "gamao_escapar",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,1/1,0/0,0/1",
+    "marcadas": [
+     "m"
+    ]
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "m-22,24-22",
+     "dados": [
+      3,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 1,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "m-22",
+       "24-22"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22"
+     ],
+     "marcadas_a_salvo": 1
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "17-23,19-23",
+     "dados": [
+      6,
+      4
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "17-23",
+       "19-23"
+      ],
+      "pilhas_na_reta_final": 2,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22"
+     ],
+     "marcadas_a_salvo": 1
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": "13-8,13-11",
+     "dados": [
+      5,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "13-8",
+       "13-11"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22"
+     ],
+     "marcadas_a_salvo": 1
+    },
+    {
+     "n": 4,
+     "jogador": -1,
+     "lance": "1-4,1-4,17-20,17-20",
+     "dados": [
+      3,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "1-4",
+       "1-4",
+       "17-20",
+       "17-20"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22"
+     ],
+     "marcadas_a_salvo": 1
+    },
+    {
+     "n": 5,
+     "jogador": 1,
+     "lance": "11-10,10-8",
+     "dados": [
+      1,
+      2
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "11-10",
+       "10-8"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22"
+     ],
+     "marcadas_a_salvo": 1
+    },
+    {
+     "n": 6,
+     "jogador": -1,
+     "lance": "4-9,4-9,9-14,9-14",
+     "dados": [
+      5,
+      5
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 5,
+      "movimentos": [
+       "4-9",
+       "4-9",
+       "9-14",
+       "9-14"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22"
+     ],
+     "marcadas_a_salvo": 1
+    },
+    {
+     "n": 7,
+     "jogador": 1,
+     "lance": "13-7,8-5",
+     "dados": [
+      6,
+      3
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 1,
+      "maior_pilha": 5,
+      "movimentos": [
+       "13-7",
+       "8-5"
+      ],
+      "pilhas_na_reta_final": 1,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22"
+     ],
+     "marcadas_a_salvo": 1
+    },
+    {
+     "n": 8,
+     "jogador": -1,
+     "lance": "19-20,12-18",
+     "dados": [
+      1,
+      6
+     ],
+     "fatos": {
+      "comidas": [],
+      "entradas_do_meio": 0,
+      "fim": null,
+      "jogador": 2,
+      "maior_pilha": 4,
+      "movimentos": [
+       "19-20",
+       "12-18"
+      ],
+      "pilhas_na_reta_final": 3,
+      "sem_jogada": false,
+      "tiradas": 0
+     },
+     "marcadas": [
+      "22"
+     ],
+     "marcadas_a_salvo": 1
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "marcadas_a_salvo",
+      "comparador": "maior_ou_igual",
+      "valor": 1
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "cumpriu",
+    "feitos": {
+     "vitoria": 0,
+     "empate": 0,
+     "lances_do_jogador": 1,
+     "pedras_comidas": 0,
+     "pedras_tiradas": 0,
+     "pilhas_na_reta_final": 1,
+     "maior_pilha": 5,
+     "marcadas_a_salvo": 1,
+     "pedras_do_adversario_em_jogo": 15
+    },
+    "nu_lance_cumpre_desafio": 1
+   }
+  },
+  {
+   "id": "jogada-ilegal-com-os-dados",
+   "de_vetor": "A 1ª vez anda um triângulo só, e nenhum dado deu 1 sozinho: dado inválido.",
+   "caso_obrigatorio": "jogada_ilegal_com_os_dados",
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 80,
+   "co_tipo_desafio": "gamao_comer",
+   "jogador": 1,
+   "nu_semente": 1,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "-2,0,0,-1,0,5,0,3,-1,0,0,-4,5,0,0,0,-2,0,-5,0,0,0,0,2/0,0/0,0/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "13-12"
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pedras_comidas",
+      "comparador": "maior_ou_igual",
+      "valor": 1
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "dado_invalido",
+    "feitos": {},
+    "nu_lance_cumpre_desafio": null
+   }
+  },
+  {
+   "id": "vez-depois-do-fim",
+   "de_vetor": "A fita continua depois do fim da partida: dado inválido.",
+   "caso_obrigatorio": "vez_depois_do_fim",
+   "co_jogo": "gamao",
+   "co_modalidade": "tradicional",
+   "nu_tipo_desafio": 80,
+   "co_tipo_desafio": "gamao_comer",
+   "jogador": 1,
+   "nu_semente": 3,
+   "js_posicao_inicial": {
+    "jogo": "gamao",
+    "posicao": "0,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,-1/0,0/0,14/1"
+   },
+   "lances": [
+    {
+     "n": 1,
+     "jogador": 1,
+     "lance": "13-10,13-9"
+    },
+    {
+     "n": 2,
+     "jogador": -1,
+     "lance": "24-f"
+    },
+    {
+     "n": 3,
+     "jogador": 1,
+     "lance": ""
+    }
+   ],
+   "js_chegada": {
+    "versao": 1,
+    "janela": {
+     "tipo": "lances_do_jogador",
+     "n": 4
+    },
+    "clausulas": [
+     {
+      "tipo": "medida",
+      "chave": "pedras_comidas",
+      "comparador": "maior_ou_igual",
+      "valor": 1
+     }
+    ]
+   },
+   "esperado": {
+    "veredito": "dado_invalido",
+    "feitos": {},
+    "nu_lance_cumpre_desafio": null
+   }
+  }
+ ]
+}

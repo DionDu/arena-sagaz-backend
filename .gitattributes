@@ -89,6 +89,9 @@ contratos/vetores-paridade-xadrez.json -text
 # E os do JUIZ do xadrez (spec 012, T069): fita de fatos -> medidas ->
 # veredito, comparados por SHA-256 com a copia do app (T070).
 contratos/vetores-juiz-xadrez.json -text
+# E os do JUIZ do gamao (spec 014, T049), comparados por SHA-256 com a copia do
+# app na T050.
+contratos/vetores-juiz-gamao.json -text
 contratos/bancada-paridade-quatro.json -text
 # As figuras do Quatro no ar (T152): o app guarda uma copia, comparada por bytes.
 contratos/figuras_quatro_no_ar.json -text
