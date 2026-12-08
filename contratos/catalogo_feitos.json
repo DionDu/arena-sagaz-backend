@@ -391,6 +391,60 @@
       "co_jogo": "xadrez"
     },
     {
+      "nu_feito": 80,
+      "co_feito": "pedras_comidas",
+      "no_feito": "Pedras comidas",
+      "co_unidade": "contagem",
+      "co_direcao": "maior_melhor",
+      "co_procedencia": "tabuleiro",
+      "co_jogo": "gamao"
+    },
+    {
+      "nu_feito": 81,
+      "co_feito": "pedras_tiradas",
+      "no_feito": "Pedras tiradas",
+      "co_unidade": "contagem",
+      "co_direcao": "maior_melhor",
+      "co_procedencia": "tabuleiro",
+      "co_jogo": "gamao"
+    },
+    {
+      "nu_feito": 82,
+      "co_feito": "pilhas_na_reta_final",
+      "no_feito": "Pilhas na reta final",
+      "co_unidade": "contagem",
+      "co_direcao": "maior_melhor",
+      "co_procedencia": "tabuleiro",
+      "co_jogo": "gamao"
+    },
+    {
+      "nu_feito": 83,
+      "co_feito": "maior_pilha",
+      "no_feito": "Maior pilha",
+      "co_unidade": "contagem",
+      "co_direcao": "maior_melhor",
+      "co_procedencia": "tabuleiro",
+      "co_jogo": "gamao"
+    },
+    {
+      "nu_feito": 84,
+      "co_feito": "marcadas_a_salvo",
+      "no_feito": "Marcadas a salvo",
+      "co_unidade": "contagem",
+      "co_direcao": "maior_melhor",
+      "co_procedencia": "tabuleiro",
+      "co_jogo": "gamao"
+    },
+    {
+      "nu_feito": 85,
+      "co_feito": "pedras_do_adversario_em_jogo",
+      "no_feito": "Pedras do adversario em jogo",
+      "co_unidade": "contagem",
+      "co_direcao": "maior_melhor",
+      "co_procedencia": "tabuleiro",
+      "co_jogo": "gamao"
+    },
+    {
       "nu_feito": 9999,
       "co_feito": "desconhecido",
       "no_feito": "Desconhecido",
