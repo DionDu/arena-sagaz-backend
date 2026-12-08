@@ -119,6 +119,28 @@ _DIMENSOES: dict[str, tuple[str, str, str]] = {
         "nu_motivo_fim",
     ),
     "acao_xadrez": ("jogo_xadrez.vw906_jogada_acao", "co_acao", "nu_acao"),
+    # ---- Gamão (spec 014 do app, migração 0042) ----
+    #
+    # São SEIS, todas do schema `jogo_gamao`: as cinco do molde do xadrez (a
+    # regra da recusa, o motivo de parada, a ação da CPU, o início e o motivo do
+    # fim) e a situação da vez (`escolheu`, `sem_escolha`, `sem_jogada`), que só
+    # o gamão tem. ⚠️ Os nomes de código coincidem com os do xadrez em parte
+    # (`busca_melhor`, `profundidade`), mas os NÚMEROS são deste schema: procurar
+    # no do xadrez daria o número certo por acaso hoje e errado amanhã.
+    "regra_recusa_gamao": ("jogo_gamao.vw901_regra_recusa", "co_regra", "nu_regra"),
+    "motivo_parada_gamao": (
+        "jogo_gamao.vw902_motivo_parada_busca",
+        "co_motivo_parada_busca",
+        "nu_motivo_parada_busca",
+    ),
+    "inicio_gamao": ("jogo_gamao.vw904_inicio_partida", "co_inicio", "nu_inicio"),
+    "motivo_fim_gamao": ("jogo_gamao.vw905_motivo_fim", "co_motivo_fim", "nu_motivo_fim"),
+    "acao_gamao": ("jogo_gamao.vw906_jogada_acao", "co_acao", "nu_acao"),
+    "situacao_vez_gamao": (
+        "jogo_gamao.vw907_situacao_vez",
+        "co_situacao_vez",
+        "nu_situacao_vez",
+    ),
     # ---- Genéricas (da partida, valem para qualquer jogo) ----
     "origem_decisao": (
         "partida.vw901_jogada_origem_decisao",

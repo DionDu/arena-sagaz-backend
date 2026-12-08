@@ -47,13 +47,30 @@ logger = logging.getLogger(__name__)
 # aqui e das chaves genericas da jogada e uma extensao de um jogo que ainda nao
 # existe deste lado.
 _EXTENSOES_CONHECIDAS = frozenset(
-    {"pontinhos", "velha", "damas", "quatro", "xadrez"}
+    {"pontinhos", "velha", "damas", "quatro", "xadrez", "gamao"}
 )
 
 # A forma de uma casa do xadrez: a coluna de `a` a `h` e a fileira de 1 a 8. E
 # o mesmo `CHECK` da `jogo_xadrez.tb003_recusa` (0039); conferir aqui antes do
 # INSERT troca um 500 (que travaria a fila do aparelho) por uma recusa a menos.
 _CASA_DO_XADREZ = re.compile(r"^[a-h][1-8]$")
+
+# As formas que os `CHECK` da `0042_schema_jogo_gamao` cobram, conferidas AQUI
+# antes do INSERT (spec 014, T048). Um texto fora da forma faria o CHECK estourar
+# com 500, e o evento ficaria preso na fila do aparelho para sempre; conferido
+# antes, o pior caso e perder o detalhe do gamao daquela partida ou daquela vez,
+# com aviso (a mesma assimetria da V-5).
+#
+# · O lugar da recusa, no vocabulario padrao, na numeracao de quem tocou: o
+#   triangulo de 1 a 24, `bar` (o meio) na origem e `off` (fora) no destino.
+_ORIGEM_DO_GAMAO = re.compile(r"^([1-9]|1[0-9]|2[0-4]|bar)$")
+_DESTINO_DO_GAMAO = re.compile(r"^([1-9]|1[0-9]|2[0-4]|off)$")
+# · O GNU Backgammon ID: 14 caracteres do Position ID, dois-pontos, 12 do Match
+#   ID, do alfabeto do base64.
+_GNUBG_ID = re.compile(r"^[A-Za-z0-9+/]{14}:[A-Za-z0-9+/]{12}$")
+# · As roladas de abertura: dois digitos de 1 a 6 por rolada, separadas por
+#   virgula (`44,26`).
+_DADOS_ABERTURA = re.compile(r"^[1-6][1-6](,[1-6][1-6])*$")
 
 # Quantas recusas o servidor aceita por partida.
 #
@@ -216,6 +233,105 @@ def _dt(valor: Any) -> datetime | None:
         return datetime.fromisoformat(str(valor).replace("Z", "+00:00"))
     except ValueError:
         return None
+
+
+# ── O gamao: os `CHECK` da 0042 conferidos antes do INSERT (T048) ────────────
+
+
+def _inteiro(valor: Any) -> bool:
+    """`True` para um inteiro de verdade. ⚠️ `bool` e subclasse de `int` em
+    Python (`True == 1`), e um `true` vindo do JSON nao e um numero de jogador."""
+    return isinstance(valor, int) and not isinstance(valor, bool)
+
+
+def _texto(valor: Any, maximo: int, *, vazio: bool = False) -> bool:
+    """`True` para um texto que cabe no `VARCHAR(maximo)` (vazio so se [vazio])."""
+    return isinstance(valor, str) and len(valor) <= maximo and (vazio or valor != "")
+
+
+def _problemas_da_partida_gamao(gamao: dict[str, Any]) -> list[str]:
+    """O que, na extensao de partida do gamao, faria um `CHECK` ou um `NOT NULL`
+    da `jogo_gamao.tb001_partida` estourar. Lista vazia = pode gravar.
+
+    Cada item espelha uma restricao da 0042 (o nome dela entre parenteses), e o
+    cadeado `test_contrato_extensao_gamao.py` confere que cada uma e pega."""
+    problemas = []
+    if not _texto(gamao.get("co_versao_motor"), 60):
+        problemas.append("co_versao_motor ausente ou longo")
+    if not _texto(gamao.get("co_versao_contrato"), 20):
+        problemas.append("co_versao_contrato ausente ou longo")
+    if not _texto(gamao.get("co_posicao_inicial"), 160):
+        problemas.append("co_posicao_inicial ausente ou longa")
+    gnubg = gamao.get("co_gnubg_id_inicial")
+    if not isinstance(gnubg, str) or not _GNUBG_ID.match(gnubg):
+        problemas.append("co_gnubg_id_inicial fora da forma (ck_gamao_gnubg_id_inicial)")
+    quem = gamao.get("co_quem_comeca")
+    if quem not in ("j1", "j2", "sorte"):
+        problemas.append("co_quem_comeca fora de j1/j2/sorte (ck_gamao_quem_comeca)")
+    roladas = gamao.get("nu_roladas_abertura") or 0
+    if not _inteiro(roladas) or roladas < 0:
+        problemas.append("nu_roladas_abertura negativa (ck_gamao_roladas_abertura)")
+    elif roladas > 0 and quem != "sorte":
+        problemas.append("roladas de abertura sem Sorte (ck_gamao_roladas_so_com_sorte)")
+    dados = gamao.get("co_dados_abertura")
+    if dados is not None and (not isinstance(dados, str) or not _DADOS_ABERTURA.match(dados)):
+        problemas.append("co_dados_abertura fora da forma (ck_gamao_dados_abertura)")
+    elif (dados is not None) != (quem == "sorte"):
+        problemas.append("co_dados_abertura so com Sorte (ck_gamao_abertura_so_com_sorte)")
+    elif dados is not None and _inteiro(roladas) and len(dados) != 3 * roladas - 1:
+        problemas.append("co_dados_abertura nao bate com as roladas (ck_gamao_abertura_conta)")
+    if gamao.get("co_jogador_inicial") not in (1, -1) or not _inteiro(gamao.get("co_jogador_inicial")):
+        problemas.append("co_jogador_inicial fora de 1/-1 (ck_gamao_jogador_inicial)")
+    if not _inteiro(gamao.get("nu_semente_partida")):
+        problemas.append("nu_semente_partida ausente")
+    return problemas
+
+
+#: Os codigos da `tb907_situacao_vez` que a regra "sem jogada <=> nenhum
+#: movimento" cobra. Um codigo desconhecido vai ao 9999, que o CHECK isenta.
+_SITUACOES_CONHECIDAS_DO_GAMAO = frozenset({"escolheu", "sem_escolha", "sem_jogada"})
+
+
+def _problemas_da_jogada_gamao(gamao: dict[str, Any]) -> list[str]:
+    """O que, na extensao de jogada do gamao, faria um `CHECK` ou um `NOT NULL`
+    da `jogo_gamao.tb002_jogada` estourar. Lista vazia = pode gravar."""
+    problemas = []
+    if gamao.get("co_jogador") not in (1, -1) or not _inteiro(gamao.get("co_jogador")):
+        problemas.append("co_jogador fora de 1/-1 (ck_gamao_jogador)")
+    if not _texto(gamao.get("co_posicao_antes"), 160):
+        problemas.append("co_posicao_antes ausente ou longa")
+    gnubg = gamao.get("co_gnubg_id_antes")
+    if not isinstance(gnubg, str) or not _GNUBG_ID.match(gnubg):
+        problemas.append("co_gnubg_id_antes fora da forma (ck_gamao_gnubg_id_antes)")
+    rolada = gamao.get("nu_rolada")
+    if not _inteiro(rolada) or rolada < 0:
+        problemas.append("nu_rolada ausente ou negativa (ck_gamao_rolada)")
+    d1, d2 = gamao.get("nu_dado_1"), gamao.get("nu_dado_2")
+    dados_validos = _inteiro(d1) and _inteiro(d2) and 1 <= d1 <= 6 and 1 <= d2 <= 6
+    if not dados_validos:
+        problemas.append("dados fora de 1 a 6 (ck_gamao_dados)")
+    movimentos = gamao.get("co_movimentos") or ""
+    padrao = gamao.get("co_jogada_padrao") or ""
+    if not _texto(movimentos, 80, vazio=True):
+        problemas.append("co_movimentos longo")
+    if not _texto(padrao, 40, vazio=True):
+        problemas.append("co_jogada_padrao longa")
+    if (padrao == "") != (movimentos == ""):
+        problemas.append("so uma das escritas da jogada vazia (ck_gamao_jogada_padrao)")
+    quantos = gamao.get("qt_movimentos") or 0
+    if not _inteiro(quantos) or not 0 <= quantos <= 4:
+        problemas.append("qt_movimentos fora de 0 a 4 (ck_gamao_qt_movimentos)")
+    elif dados_validos and quantos > (4 if d1 == d2 else 2):
+        problemas.append("movimentos demais para a rolada (ck_gamao_movimentos_da_rolada)")
+    situacao = gamao.get("co_situacao_vez")
+    if situacao in _SITUACOES_CONHECIDAS_DO_GAMAO and _inteiro(quantos):
+        if (situacao == "sem_jogada") != (quantos == 0):
+            problemas.append("sem jogada <=> nenhum movimento (ck_gamao_sem_jogada)")
+    if gamao.get("co_motor_busca") not in (None, "dart", "rust"):
+        problemas.append("co_motor_busca fora de dart/rust (ck_gamao_motor_busca)")
+    if gamao.get("qt_posicoes_avaliadas") is not None and gamao.get("nu_semente") is None:
+        problemas.append("vez da CPU sem a semente (ck_gamao_semente_da_cpu)")
+    return problemas
 
 
 def _offset(valor: Any) -> int | None:
@@ -621,6 +737,11 @@ class RepositorioSincronizacao:
         if xadrez_da_partida:
             await self._gravar_partida_xadrez(id_partida, xadrez_da_partida)
 
+        # O Gamão (spec 014) e o quarto, e o terceiro com recusas.
+        gamao_da_partida = partida.get("gamao")
+        if gamao_da_partida:
+            await self._gravar_partida_gamao(id_partida, gamao_da_partida)
+
         # Uma extensão de partida que não é nenhuma das conhecidas: registra e
         # segue. Mesma regra da jogada (V-5) — ignorar perde o detalhe, rejeitar
         # perderia a partida.
@@ -760,6 +881,10 @@ class RepositorioSincronizacao:
         xadrez = jogada.get("xadrez")
         if xadrez:
             await self._gravar_jogada_xadrez(jogada.get("id_jogada"), xadrez)
+
+        gamao = jogada.get("gamao")
+        if gamao:
+            await self._gravar_jogada_gamao(jogada.get("id_jogada"), gamao)
 
         # Uma extensão que não é nenhuma das conhecidas: registra e segue.
         _avisar_extensao_desconhecida(jogada)
@@ -1445,6 +1570,262 @@ class RepositorioSincronizacao:
                 "nu_semente": xadrez.get("nu_semente"),
                 # Sem padrao, como nas damas: `None` e "este app nao disse".
                 "co_motor_busca": xadrez.get("co_motor_busca"),
+                "js_extra": json.dumps(js_extra) if js_extra is not None else None,
+            },
+        )
+
+    async def _gravar_partida_gamao(self, id_partida: Any, gamao: dict) -> None:
+        """Extensao de PARTIDA do Gamao (spec 014, RF-GAM-261, migracao 0042).
+
+        O molde e o do xadrez, com o que o gamao precisa para a partida se
+        REPRODUZIR vez a vez (`data-model.md` §2.0): a posicao inicial no nosso
+        texto e no GNU Backgammon ID, quem comecou e como (`co_quem_comeca`,
+        `nu_roladas_abertura`, `co_dados_abertura`, `co_jogador_inicial`) e a
+        semente dos dados, obrigatoria (sem ela nao ha dados, RF-GAM-041).
+
+        ⚠️ **Codigo fora da dimensao vai ao 9999 com o texto cru em `js_extra`**
+        (I-1): o inicio e o motivo do fim, como no xadrez.
+
+        ⚠️ **Forma fora dos `CHECK` da 0042: o detalhe da partida nao e gravado**,
+        com aviso, e o evento segue aceito. Gravar faria o CHECK estourar com 500
+        e travar a fila do aparelho; o que se perde e esta linha (as recusas, que
+        so precisam da partida generica, seguem gravadas).
+        """
+        problemas = _problemas_da_partida_gamao(gamao)
+        if problemas:
+            logger.warning(
+                "Partida %s: a extensao de gamao nao cabe na 0042 (%s); o detalhe "
+                "da partida NAO foi gravado (o evento segue aceito).",
+                id_partida,
+                "; ".join(problemas),
+            )
+        else:
+            nu_inicio, inicio_desconhecido = await dimensoes.resolver(
+                self.sessao, "inicio_gamao", gamao.get("co_inicio")
+            )
+            nu_fim, fim_desconhecido = await dimensoes.resolver(
+                self.sessao, "motivo_fim_gamao", gamao.get("co_motivo_fim")
+            )
+            js_extra = gamao.get("js_extra")
+            crus = {
+                "co_inicio_desconhecido": (inicio_desconhecido, "co_inicio"),
+                "co_motivo_fim_desconhecido": (fim_desconhecido, "co_motivo_fim"),
+            }
+            for chave, (desconhecido, campo) in crus.items():
+                if desconhecido:
+                    js_extra = dict(js_extra) if isinstance(js_extra, dict) else {}
+                    js_extra[chave] = gamao.get(campo)
+
+            await self.sessao.execute(
+                text(
+                    """
+                    INSERT INTO jogo_gamao.tb001_partida
+                      (id_partida, co_versao_motor, co_versao_contrato, nu_inicio,
+                       co_posicao_inicial, co_gnubg_id_inicial, co_quem_comeca,
+                       nu_roladas_abertura, co_dados_abertura, co_jogador_inicial,
+                       nu_motivo_fim, nu_semente_partida, js_extra)
+                    VALUES
+                      (:id_partida, :co_versao_motor, :co_versao_contrato,
+                       :nu_inicio, :co_posicao_inicial, :co_gnubg_id_inicial,
+                       :co_quem_comeca, :nu_roladas_abertura, :co_dados_abertura,
+                       :co_jogador_inicial, :nu_motivo_fim, :nu_semente_partida,
+                       :js_extra)
+                    """
+                ),
+                {
+                    "id_partida": id_partida,
+                    # Como veio (`rust_0.7.0`): o gamao nunca teve motor Dart.
+                    "co_versao_motor": gamao.get("co_versao_motor"),
+                    "co_versao_contrato": gamao.get("co_versao_contrato"),
+                    # O inicio e NOT NULL: ausente (defeito do app) vira 9999.
+                    "nu_inicio": nu_inicio or dimensoes.NU_DESCONHECIDO,
+                    "co_posicao_inicial": gamao.get("co_posicao_inicial"),
+                    "co_gnubg_id_inicial": gamao.get("co_gnubg_id_inicial"),
+                    "co_quem_comeca": gamao.get("co_quem_comeca"),
+                    # NOT NULL DEFAULT 0: um `None` explicito passaria por cima do
+                    # DEFAULT e estouraria o NOT NULL.
+                    "nu_roladas_abertura": int(gamao.get("nu_roladas_abertura") or 0),
+                    "co_dados_abertura": gamao.get("co_dados_abertura"),
+                    "co_jogador_inicial": gamao.get("co_jogador_inicial"),
+                    # `None` quando a partida nao acabou no tabuleiro.
+                    "nu_motivo_fim": nu_fim,
+                    "nu_semente_partida": gamao.get("nu_semente_partida"),
+                    # asyncpg quer uma STRING JSON para JSONB, e nao um dict.
+                    "js_extra": json.dumps(js_extra) if js_extra is not None else None,
+                },
+            )
+
+        await self._gravar_recusas_gamao(id_partida, gamao.get("recusas") or [])
+
+    async def _gravar_recusas_gamao(self, id_partida: Any, recusas: list) -> None:
+        """Os movimentos que a REGRA barrou no gamao (RF-GAM-261).
+
+        O molde e `_gravar_recusas_xadrez`. O lugar e o do vocabulario padrao, na
+        numeracao de quem tocou (`13`, `bar`, `off`), como o motor o devolve na
+        `recusa` (`de_padrao`, `para_padrao`). Uma ORIGEM fora da forma descarta a
+        recusa (com aviso); um DESTINO fora da forma vira `NULL` (a recusa continua
+        dizendo qual regra barrou qual pedra). Teto de 50 por partida (I-9).
+
+        ⚠️ A recusa pode ser ORFA (a pessoa desiste depois dela): a FK aponta para
+        a PARTIDA, e um `JOIN` com as jogadas precisa ser `LEFT`.
+        """
+        if len(recusas) > _TETO_DE_RECUSAS_POR_PARTIDA:
+            logger.warning(
+                "Partida %s enviou %d recusas de gamao; o teto e %d. As "
+                "excedentes foram DESCARTADAS (o evento segue aceito).",
+                id_partida,
+                len(recusas),
+                _TETO_DE_RECUSAS_POR_PARTIDA,
+            )
+            recusas = recusas[:_TETO_DE_RECUSAS_POR_PARTIDA]
+
+        for recusa in recusas:
+            origem = recusa.get("co_origem")
+            if not isinstance(origem, str) or not _ORIGEM_DO_GAMAO.match(origem):
+                logger.warning(
+                    "Partida %s: recusa de gamao com a origem %r fora da forma de "
+                    "um lugar; descartada (o evento segue aceito).",
+                    id_partida,
+                    origem,
+                )
+                continue
+            destino = recusa.get("co_destino")
+            if destino is not None and (
+                not isinstance(destino, str) or not _DESTINO_DO_GAMAO.match(destino)
+            ):
+                destino = None
+
+            nu_regra, _ = await dimensoes.resolver(
+                self.sessao, "regra_recusa_gamao", recusa.get("co_regra")
+            )
+            await self.sessao.execute(
+                text(
+                    """
+                    INSERT INTO jogo_gamao.tb003_recusa
+                      (id_recusa, id_partida, nu_ordem, nu_sequencia,
+                       co_origem, co_destino, nu_regra, dh_recusa)
+                    VALUES
+                      (:id_recusa, :id_partida, :nu_ordem, :nu_sequencia,
+                       :co_origem, :co_destino, :nu_regra, :dh_recusa)
+                    ON CONFLICT (id_partida, nu_ordem, nu_sequencia) DO NOTHING
+                    """
+                ),
+                {
+                    # Gerado aqui: a recusa nao tem identidade no aparelho.
+                    "id_recusa": str(uuid.uuid4()),
+                    "id_partida": id_partida,
+                    "nu_ordem": recusa.get("nu_ordem"),
+                    "nu_sequencia": recusa.get("nu_sequencia"),
+                    "co_origem": origem,
+                    "co_destino": destino,
+                    "nu_regra": nu_regra or dimensoes.NU_DESCONHECIDO,
+                    "dh_recusa": _dt(recusa.get("dh_recusa")),
+                },
+            )
+
+    async def _gravar_jogada_gamao(self, id_jogada: Any, gamao: dict) -> None:
+        """Extensao de JOGADA do Gamao: uma linha por VEZ (RF-GAM-261).
+
+        ⚠️ No gamao uma jogada do log e a vez inteira (a rolada e os 0 a 4
+        movimentos). Vao a posicao antes nas duas escritas (o nosso texto e o GNU
+        Backgammon ID, com os dados que cairam), o numero da rolada e os dados, os
+        movimentos nas duas escritas (`13-8,8-5` e `13/8 8/5`), a situacao da vez
+        e as contagens dos fatos do motor.
+
+        ⚠️ **A telemetria chega `None` na vez da pessoa** (I-6), e as colunas sao
+        anulaveis de proposito: um zero gravado falsearia qualquer media.
+
+        ⚠️ Como na partida: forma fora dos `CHECK` da 0042 nao grava o detalhe
+        DESTA vez, com aviso, e o evento segue aceito.
+        """
+        problemas = _problemas_da_jogada_gamao(gamao)
+        if problemas:
+            logger.warning(
+                "Jogada %s: a extensao de gamao nao cabe na 0042 (%s); o detalhe "
+                "da vez NAO foi gravado (o evento segue aceito).",
+                id_jogada,
+                "; ".join(problemas),
+            )
+            return
+
+        # As tres dimensoes sao DO GAMAO: usar a de outro jogo mandaria tudo ao
+        # sentinela (ou a um numero que diz outra coisa).
+        nu_situacao, situacao_desconhecida = await dimensoes.resolver(
+            self.sessao, "situacao_vez_gamao", gamao.get("co_situacao_vez")
+        )
+        nu_acao, acao_desconhecida = await dimensoes.resolver(
+            self.sessao, "acao_gamao", gamao.get("co_acao")
+        )
+        nu_motivo, motivo_desconhecido = await dimensoes.resolver(
+            self.sessao, "motivo_parada_gamao", gamao.get("co_motivo_parada_busca")
+        )
+
+        # Codigo fora da dimensao: a coluna guarda 9999, mas a string CRUA nao
+        # pode se perder - e a unica pista do que precisa ser cadastrado.
+        js_extra = gamao.get("js_extra")
+        crus = {
+            "co_situacao_vez_desconhecido": (situacao_desconhecida, "co_situacao_vez"),
+            "co_acao_desconhecido": (acao_desconhecida, "co_acao"),
+            "co_motivo_parada_busca_desconhecido": (
+                motivo_desconhecido,
+                "co_motivo_parada_busca",
+            ),
+        }
+        for chave, (desconhecido, campo) in crus.items():
+            if desconhecido:
+                js_extra = dict(js_extra) if isinstance(js_extra, dict) else {}
+                js_extra[chave] = gamao.get(campo)
+
+        await self.sessao.execute(
+            text(
+                """
+                INSERT INTO jogo_gamao.tb002_jogada
+                  (id_jogada, co_jogador, co_posicao_antes, co_gnubg_id_antes,
+                   nu_rolada, nu_dado_1, nu_dado_2, co_movimentos,
+                   co_jogada_padrao, qt_movimentos, nu_situacao_vez,
+                   qt_pedras_comidas, qt_entradas_do_meio, qt_pedras_tiradas,
+                   nu_acao, qt_posicoes_avaliadas, nu_profundidade_atingida,
+                   nu_motivo_parada_busca, nu_tempo_busca_ms, nu_avaliacao_j1,
+                   nu_semente, co_motor_busca, js_extra)
+                VALUES
+                  (:id_jogada, :co_jogador, :co_posicao_antes, :co_gnubg_id_antes,
+                   :nu_rolada, :nu_dado_1, :nu_dado_2, :co_movimentos,
+                   :co_jogada_padrao, :qt_movimentos, :nu_situacao_vez,
+                   :qt_pedras_comidas, :qt_entradas_do_meio, :qt_pedras_tiradas,
+                   :nu_acao, :qt_posicoes_avaliadas, :nu_profundidade_atingida,
+                   :nu_motivo_parada_busca, :nu_tempo_busca_ms, :nu_avaliacao_j1,
+                   :nu_semente, :co_motor_busca, :js_extra)
+                """
+            ),
+            {
+                "id_jogada": id_jogada,
+                # +1 / -1: o SINAL do app (J1 = +1), como nos outros jogos.
+                "co_jogador": gamao.get("co_jogador"),
+                "co_posicao_antes": gamao.get("co_posicao_antes"),
+                "co_gnubg_id_antes": gamao.get("co_gnubg_id_antes"),
+                "nu_rolada": gamao.get("nu_rolada"),
+                "nu_dado_1": gamao.get("nu_dado_1"),
+                "nu_dado_2": gamao.get("nu_dado_2"),
+                # NOT NULL: a vez sem jogada manda o texto VAZIO, e nao `None`.
+                "co_movimentos": gamao.get("co_movimentos") or "",
+                "co_jogada_padrao": gamao.get("co_jogada_padrao") or "",
+                "qt_movimentos": int(gamao.get("qt_movimentos") or 0),
+                # NOT NULL: a situacao ausente (defeito do app) vira 9999.
+                "nu_situacao_vez": nu_situacao or dimensoes.NU_DESCONHECIDO,
+                # NOT NULL DEFAULT 0: `None` explicito estouraria o NOT NULL.
+                "qt_pedras_comidas": int(gamao.get("qt_pedras_comidas") or 0),
+                "qt_entradas_do_meio": int(gamao.get("qt_entradas_do_meio") or 0),
+                "qt_pedras_tiradas": int(gamao.get("qt_pedras_tiradas") or 0),
+                "nu_acao": nu_acao,
+                "qt_posicoes_avaliadas": gamao.get("qt_posicoes_avaliadas"),
+                "nu_profundidade_atingida": gamao.get("nu_profundidade_atingida"),
+                "nu_motivo_parada_busca": nu_motivo,
+                "nu_tempo_busca_ms": gamao.get("nu_tempo_busca_ms"),
+                "nu_avaliacao_j1": gamao.get("nu_avaliacao_j1"),
+                # A semente DA VEZ (nao a da partida): sem ela a vez da CPU nao se
+                # reproduz (o CHECK `ck_gamao_semente_da_cpu` cobra).
+                "nu_semente": gamao.get("nu_semente"),
+                "co_motor_busca": gamao.get("co_motor_busca"),
                 "js_extra": json.dumps(js_extra) if js_extra is not None else None,
             },
         )

@@ -207,7 +207,8 @@ class TestC3AppNovoBackendAntigo:
 
     def test_as_extensoes_conhecidas_estao_declaradas(self):
         """As que este backend sabe gravar hoje (o Quatro em Linha entrou na
-        T077 da spec 010, e o Xadrez na T109 da spec 012).
+        T077 da spec 010, o Xadrez na T109 da spec 012, e o Gamao na T048 da
+        spec 014).
 
         ⚠️ Chamava-se `test_as_DUAS_extensoes...` ate 20/08/2026. O numero saiu
         do nome de proposito: um nome que conta itens envelhece a cada jogo novo,
@@ -219,6 +220,7 @@ class TestC3AppNovoBackendAntigo:
             "damas",
             "quatro",
             "xadrez",
+            "gamao",
         }
 
 
