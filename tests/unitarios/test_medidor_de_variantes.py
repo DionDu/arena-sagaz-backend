@@ -419,6 +419,10 @@ class _CandidatoFalso:
         self.co_personagem = "pita"
         self.nu_semente = 1
         self.nome = nome
+        # ⚠️ Desde a T052 da spec 014 a linha da regua pergunta se o candidato ja
+        # chega medido (o gamao, pela calibracao). Os outros jogos chegam com
+        # `None`, o padrao do `Candidato` de verdade.
+        self.regua_da_calibracao = None
 
 
 #: Uma escada que PASSA, como taxa por mascote.

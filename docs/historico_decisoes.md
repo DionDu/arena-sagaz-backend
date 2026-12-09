@@ -21,6 +21,50 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-09 — O portão do gamão: a condição (e) e o portão 3 (spec 014, T054)
+
+**Contexto.** O `scripts/conferir_portao_t050.py --jogo <jogo>` é o portão de cada
+jogo em adoção contra o `des` (as quatro condições da T050). O gamão chega com três
+coisas que o portão não sabia tratar:
+- a posição dele não tem `vez_de`;
+- a régua tem só três personagens e o Magno nunca aparece;
+- o desafio nasce `candidato` (§8zzzz101 item 2), e a API só serve `aprovado`.
+
+**Decisão.**
+- **(a)** A posição do gamão é cobrada pela chave `fen` e pelo GNU Backgammon ID,
+  e não pelo `vez_de`. A vez está no fim do texto, e o job já a confere.
+- **Uma condição a mais, só do gamão: (e).** Ela vale para todo desafio de gamão com
+  dia (menos os descartados):
+  - a régua com Cacau, Pita e Tex, com as 20 repetições do contrato, a Cacau e o Tex
+    nas faixas e a Pita só registrada (§8zzzz105);
+  - o gabarito **reproduzido pelo executável** com a semente, pelo mesmo
+    `painel/gabarito_gamao.reproduzir` da curadoria;
+  - o adversário nunca o Magno e diferente do da véspera, de qualquer jogo.
+- **(c) sem `--com-curadoria`** confere o dia de hoje, como sem `--jogo`, e o
+  relatório diz por quê. Com `--com-curadoria` (o portão 3), (c) lê e resolve um
+  gamão **aprovado**, e (e) cobra um aprovado de cada tipo no ar (o `gamao_tirar`
+  fica de fora). A opção só existe com `--jogo gamao`.
+- **No quadro do gamão**, os mascotes esperados são os dois que não são o
+  adversário, sem o Magno (R-18; a T931 os põe lá).
+- **Os cadeados do gamão** passam de 6 para 9: a adoção 0 com a fila de 365 dias,
+  a curadoria (T053) e a 1.6.1 (T911).
+- **Um cadeado que pulava deixou de pular.** O caso "jogo em adoção sem publicação"
+  de `test_adocao_nao_muda_a_fila.py` lia o editorial de verdade e pulava desde a
+  T052. Ao entrar nos cadeados do gamão, ele reprovaria o portão (pular conta como
+  vermelho, RF-DES-143a). Agora ele tira o editorial do gamão de mentira e vale
+  para sempre.
+
+**Medido contra o `des` em 09/12/2026, ainda na 0041, sem o schema `jogo_gamao`.**
+`--jogo quatro` e `--jogo xadrez` saem com 0 (a prova da F-27). `--jogo gamao` sai
+com 1, só em (a) e (e), por falta do gamão: é a prova de que ele reprova. Nas três
+rodadas, a escrita foi desfeita.
+
+**Alternativas.**
+- Cobrar o gamão em (c) também no portão 2. Reprovaria sempre até a T085: a
+  aprovação espera o tabuleiro desenhado, e a API não serve candidato.
+- Reproduzir só o desafio de hoje. Um gabarito torto num dia que ninguém olhou é o
+  que o portão existe para pegar, e reproduzir um leva segundos.
+
 ## 2026-12-09 — O gamão na curadoria: a lista de vezes reproduzida, e o desafio nascendo candidato (spec 014, T053)
 
 **Contexto.** A curadoria (`api/desafios/painel/`) desenharia a posição do gamão

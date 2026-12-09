@@ -41,6 +41,7 @@ import pytest
 from job import __main__ as principal_mod
 from job import gerador as gerador_mod
 from job.adocao import NAO_APARECE, Frequencia
+from job import editorial as editorial_mod
 from job.editorial import EDITORIAL
 from job.gerador import EPOCA_DO_RODIZIO, escolher_jogo, escolher_tipo, tipos_do_jogo
 from job.repositorio import SQL_AVISTAMENTOS_DA_ADOCAO, RepositorioDoJob
@@ -582,14 +583,29 @@ def test_o_gamao_no_ar_toma_a_parte_dele_e_o_resto_e_o_de_antes(n):
     assert abs(tomados - 365 / n) <= 4
 
 
-def test_jogo_em_adocao_sem_publicacao_nao_tem_versao_minima_e_nao_aparece():
+def test_jogo_em_adocao_sem_publicacao_nao_tem_versao_minima_e_nao_aparece(monkeypatch):
     """O gamão entre a T908 e a T052: sem tipo publicável. O job não pede a versão
-    mínima dele (que levantaria), e o deixa fora do ar."""
+    mínima dele (que levantaria), e o deixa fora do ar.
+
+    ⚠️ **O editorial do gamão é tirado de mentira**, e não lido como está: até a
+    T054 o caso consultava o editorial de verdade e PULAVA quando o gamão já tinha
+    publicação (desde a T052) - e um cadeado que pula reprova o portão
+    (RF-DES-143a). Assim ele vale para sempre, para qualquer jogo que entrar na
+    tupla antes do editorial dele.
+    """
     assert gerador_mod.tem_publicacao_no_ar("quatro") and gerador_mod.tem_publicacao_no_ar("xadrez")
-    if gerador_mod.tem_publicacao_no_ar("gamao"):
-        pytest.skip("o editorial do gamão já existe (T052): este caso é de antes dela")
+    # `setattr` no próprio módulo do editorial: é o dicionário que o gerador lê.
+    sem_o_gamao = {
+        co_tipo: publicacoes
+        for co_tipo, publicacoes in editorial_mod.EDITORIAL.items()
+        if co_tipo not in gerador_mod.tipos_do_jogo("gamao")
+    }
+    monkeypatch.setattr(editorial_mod, "EDITORIAL", sem_o_gamao)
+    assert not gerador_mod.tem_publicacao_no_ar("gamao")
     with pytest.raises(ValueError, match="publicacao"):
         gerador_mod.versao_minima_do_jogo("gamao")
+    # E os outros continuam com a versão mínima deles.
+    assert gerador_mod.versao_minima_do_jogo("quatro")
 
 
 def test_o_gamao_declara_o_formato_da_posicao():

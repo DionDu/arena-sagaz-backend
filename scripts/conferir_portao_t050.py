@@ -52,6 +52,19 @@ COMO SE USA
     .venv\\Scripts\\python scripts\\conferir_portao_t050.py --sem-escrita
     .venv\\Scripts\\python scripts\\conferir_portao_t050.py --jogo quatro
     .venv\\Scripts\\python scripts\\conferir_portao_t050.py --jogo xadrez
+    .venv\\Scripts\\python scripts\\conferir_portao_t050.py --jogo gamao
+    .venv\\Scripts\\python scripts\\conferir_portao_t050.py --jogo gamao --com-curadoria
+
+⚠️ **O gamao tem um portao a mais, a condicao (e)** (T054 da spec 014,
+`contracts/desafio-gamao.md` §6): as tres taxas da calibracao gravadas e nas
+faixas do contrato, o executavel REPRODUZINDO o gabarito com a semente, o
+adversario sem repetir o da vespera e nunca o Magno. E o desafio dele nasce
+`candidato` (`DECISOES-do-dono.md` §8zzzz101 item 2: a aprovacao espera o
+tabuleiro desenhado, fase 3), e a API so serve `aprovado`: por isso, sem
+`--com-curadoria` (o portao 2), a leitura e o envio da condicao (c) ficam no dia
+de hoje, como sem `--jogo`, e o relatorio diz por que. Com `--com-curadoria` (o
+portao 3), (c) le e resolve um desafio de gamao APROVADO, e (e) cobra ao menos um
+aprovado de cada tipo no ar.
 
 `--jogo` (T121 da spec 010, o portao 4a do Quatro em Linha, R-24) pede as
 quatro condicoes **tambem** para um jogo em adocao: (a) cobra o jogo publicado,
@@ -150,8 +163,30 @@ CADEADOS_POR_JOGO = {
         "tests/unitarios/test_ingestor_gamao.py",
         "tests/unitarios/test_calibrar_desafio_gamao.py",
         "tests/unitarios/test_receitas_do_gamao.py",
+        # A adocao 0 deixa a fila de 365 dias dos outros jogos identica (T908).
+        "tests/unitarios/test_adocao_nao_muda_a_fila.py",
+        # A curadoria (T053) e o desafio servido a 1.6.1 (T911).
+        "tests/unitarios/test_painel_gamao.py",
+        "tests/unitarios/test_gamao_versao_antiga_1_6_1.py",
     ],
 }
+
+#: Os jogos cuja leitura e envio pela API (condicao c) sao do portao 3.
+#:
+#: ⚠️ **So o gamao** (`DECISOES-do-dono.md` §8zzzz101 item 2): o desafio dele nasce
+#: `candidato` (`job/gravacao.JOGOS_QUE_NASCEM_CANDIDATOS`), a API so serve
+#: `aprovado`, e a aprovacao espera o tabuleiro desenhado (T085). Sem
+#: `--com-curadoria`, (c) confere o dia de hoje, e o relatorio diz por que.
+JOGOS_COM_CURADORIA_NO_PORTAO_3 = ("gamao",)
+
+#: Os quatro tipos do gamao no ar (o `gamao_tirar` esta fora, §8zzzz105): com
+#: `--com-curadoria`, ao menos um aprovado de cada.
+TIPOS_DO_GAMAO_NO_AR = ("gamao_comer", "gamao_trancar", "gamao_escapar", "gamao_pilha")
+
+#: Os personagens que a regua do gamao tem de trazer, e o adversario que ele
+#: nunca tem (R-18).
+PERSONAGENS_DA_REGUA_DO_GAMAO = ("cacau", "pita", "tex")
+
 
 # `parents[1]` e a raiz do backend; `parents[2]`, a raiz do ecossistema.
 RAIZ_BACKEND = Path(__file__).resolve().parents[1]
@@ -229,12 +264,15 @@ class Relatorio:
         return tudo
 
 
-async def conferir(*, com_escrita: bool, jogo: str | None = None) -> int:
+async def conferir(*, com_escrita: bool, jogo: str | None = None, com_curadoria: bool = False) -> int:
     """Roda as quatro condicoes e devolve o codigo de saida.
 
     Args:
         jogo: um jogo de `JOGOS_EM_ADOCAO` para conferir junto (`--jogo`).
             `None` = o portao de antes.
+        com_curadoria: o portao 3 do gamao (`--com-curadoria`): (c) le e
+            resolve um desafio de gamao APROVADO, e (e) cobra um aprovado de cada
+            tipo. Sem ele, (c) fica no dia de hoje (ver `JOGOS_COM_CURADORIA_NO_PORTAO_3`).
     """
     # ⚠️ A configuracao tem de ser trocada ANTES de `api.main` ser importado: o
     # motor do SQLAlchemy nasce no import de `api.nucleo.banco`, lendo a URL de
@@ -284,11 +322,23 @@ async def conferir(*, com_escrita: bool, jogo: str | None = None) -> int:
     ) as cliente:
         await _condicao_a_o_job_produz(relatorio, motor, jogo=jogo)
         await _condicao_b_calibracao(relatorio, motor)
-        await _condicao_c_leituras(cliente, relatorio, motor, jogo=jogo)
+        # ⚠️ O gamao sem `--com-curadoria`: (c) confere o dia de hoje (ver
+        # `JOGOS_COM_CURADORIA_NO_PORTAO_3`), e o relatorio diz por que.
+        jogo_da_c = jogo
+        if jogo in JOGOS_COM_CURADORIA_NO_PORTAO_3 and not com_curadoria:
+            jogo_da_c = None
+            relatorio.anotar(
+                "(c) as tres leituras servem dado real",
+                True,
+                f"⚠️ o {jogo} nasce `candidato` e a API so serve `aprovado` "
+                "(§8zzzz101 item 2): a leitura e o envio dele sao do portao 3 "
+                "(`--com-curadoria`); aqui (c) confere o dia de hoje",
+            )
+        await _condicao_c_leituras(cliente, relatorio, motor, jogo=jogo_da_c)
         if com_escrita:
             await _condicao_c_escrita(
                 cliente, relatorio, motor, app, usuario_atual, IdentidadeFirebase,
-                jogo=jogo,
+                jogo=jogo_da_c,
             )
         else:
             relatorio.anotar(
@@ -302,6 +352,9 @@ async def conferir(*, com_escrita: bool, jogo: str | None = None) -> int:
     # do `async with`: ela nao usa o banco, e misturar as duas coisas so faria
     # o motor ficar aberto por mais tempo do que precisa.
     _condicao_d_cadeados(relatorio, jogo=jogo)
+    # A condicao (e), so do gamao (T054 da spec 014).
+    if jogo == "gamao":
+        await _condicao_e_gamao(relatorio, motor, com_curadoria=com_curadoria)
 
     await motor.dispose()
     return 0 if relatorio.imprimir() else 1
@@ -366,10 +419,11 @@ async def _condicao_a_o_job_produz(
     relatorio.anotar(
         condicao,
         incompletas == 0,
-        "toda posicao inicial diz quem resolve (`vez_de`; no xadrez, `cor_da_pessoa`)"
+        "toda posicao inicial diz quem resolve (`vez_de`; no xadrez, `cor_da_pessoa`; "
+        "no gamao, `fen` e `gnubg_id`)"
         if incompletas == 0
         else f"⛔ {incompletas} posicao(oes) inicial(is) sem `vez_de` "
-        "(ou, no xadrez, sem `cor_da_pessoa`)",
+        "(ou, no xadrez, sem `cor_da_pessoa`; no gamao, sem `fen` ou `gnubg_id`)",
     )
 
     # ⚠️ As damas rodiziam as quatro modalidades. Com a fila curta nem todas
@@ -405,14 +459,21 @@ async def _condicao_a_o_job_produz(
 #: `+1` da fita (`posicao_inicial.vez_de_quem_resolve`). Cobrar `vez_de` de todo
 #: jogo deixaria o portao da 009 vermelho no 1o desafio de xadrez do `des`.
 #:
+#: ⚠️ **Nem o gamao** (T054 da spec 014): a vez esta no fim do texto da posicao
+#: (`/1`, a pessoa), conferida pelo job (`posicao_inicial._conferir_gamao`); o
+#: que se cobra dele e o texto na chave `fen` (a que a API serve no `tabuleiro`,
+#: T911) e o GNU Backgammon ID.
+#:
 #: ⚠️ `jsonb_exists(...)` e nao o operador `?`: o driver asyncpg usa `$1` para
 #: parametro e nao escapa `?`, entao o operador chega ao Postgres partido ao
 #: meio. A funcao faz exatamente a mesma pergunta.
 SQL_POSICOES_INCOMPLETAS = """
 SELECT count(*) FROM desafio.vw001_desafio
  WHERE js_posicao_inicial IS NULL
-    OR (co_jogo <> 'xadrez' AND NOT jsonb_exists(js_posicao_inicial, 'vez_de'))
+    OR (co_jogo NOT IN ('xadrez', 'gamao') AND NOT jsonb_exists(js_posicao_inicial, 'vez_de'))
     OR (co_jogo = 'xadrez' AND NOT jsonb_exists(js_posicao_inicial, 'cor_da_pessoa'))
+    OR (co_jogo = 'gamao' AND NOT (jsonb_exists(js_posicao_inicial, 'fen')
+                                   AND jsonb_exists(js_posicao_inicial, 'gnubg_id')))
 """
 
 
@@ -607,6 +668,10 @@ async def _dia_conferido(conexao, *, hoje, jogo: str | None):
     else:
         filtro = "d.dt_dia >= :hoje AND v.co_jogo = :co_jogo"
         parametros = {"hoje": hoje, "co_jogo": jogo}
+        if jogo in JOGOS_COM_CURADORIA_NO_PORTAO_3:
+            # ⚠️ A API so serve `aprovado`, e o gamao nasce candidato: (c) so o
+            # le com `--com-curadoria`, e ai so os que o dono aprovou.
+            filtro += " AND v.co_curadoria = 'aprovado'"
     return (
         await conexao.execute(text(SQL_DIA_CONFERIDO.format(filtro=filtro)), parametros)
     ).mappings().first()
@@ -642,6 +707,8 @@ def partida_do_portao(dia) -> dict[str, Any]:
     """
     if dia["co_jogo"] == "xadrez":
         return _partida_do_xadrez(dia)
+    if dia["co_jogo"] == "gamao":
+        return _partida_do_gamao(dia)
     if dia["co_jogo"] != "quatro":
         return {"co_variante": "pequeno"}
 
@@ -705,6 +772,217 @@ def _partida_do_xadrez(dia) -> dict[str, Any]:
             "js_extra": None,
         },
     }
+
+
+def _partida_do_gamao(dia) -> dict[str, Any]:
+    """O corpo da partida de um dia de gamao (T054 da spec 014).
+
+    ⚠️ **Leva a extensao do gamao** (`contracts/extensao-log-gamao.md` §1), pelo
+    mesmo motivo do Quatro e do xadrez: ela grava em `jogo_gamao.tb001_partida`,
+    e um corpo sem ela nao exerceria essa escrita. O que se manda e o que o app
+    grava numa partida de desafio (o caso I-8 do ingestor):
+      * `co_inicio` = `desafio`, a posicao publicada e o GNU Backgammon ID dela;
+      * a pessoa comeca (`j1`, jogador inicial `+1`), sem rolada de abertura e
+        sem `co_dados_abertura` (os dados vem da semente do dia);
+      * `co_motivo_fim` = `None`: a partida de mentira nao acabou no tabuleiro;
+      * a semente do desafio, o contrato vigente e a versao do motor no formato
+        que o app grava (`rust_<versao do crate>`).
+    """
+    from motores.gamao import contrato_gamao
+
+    posicao = dia["js_posicao_inicial"]
+    # O driver pode devolver o JSONB como texto; nos dois casos vira dicionario.
+    if isinstance(posicao, str):
+        posicao = json.loads(posicao)
+    return {
+        "co_variante": dia["co_modalidade"],
+        "gamao": {
+            "co_versao_motor": contrato_gamao.versao_do_motor(),
+            "co_versao_contrato": contrato_gamao.versao_do_contrato(),
+            "co_inicio": "desafio",
+            "co_posicao_inicial": posicao["fen"],
+            "co_gnubg_id_inicial": posicao.get("gnubg_id"),
+            "co_quem_comeca": "j1",
+            "nu_roladas_abertura": 0,
+            "co_dados_abertura": None,
+            "co_jogador_inicial": 1,
+            "co_motivo_fim": None,
+            "nu_semente_partida": dia["nu_semente"],
+            "recusas": [],
+            "js_extra": None,
+        },
+    }
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# A condicao (e), so do gamao (T054 da spec 014)
+# ═══════════════════════════════════════════════════════════════════════════
+
+
+def julgar_regua_do_gamao(
+    medicoes: list[dict[str, Any]], *, faixas: dict[str, list[int]], sequencias: int
+) -> tuple[bool, str]:
+    """As tres taxas de UM desafio de gamao: gravadas e nas faixas do contrato?
+
+    Args:
+        medicoes: as linhas da `tb002_medicao_regua` dele
+            (`co_personagem`, `nu_execucoes`, `nu_resolveu`).
+        faixas: `faixas_milesimos` do contrato.
+        sequencias: as repeticoes por personagem (`sequencias` do contrato).
+
+    ⚠️ **So a Cacau e o Tex sao exigidos** (§8zzzz105): a Cacau no teto dela, e o
+    Tex cumprindo; a Pita e registrada, e o portao so confere que ela esta la. A
+    taxa e em milesimos com divisao inteira, a mesma conta da calibracao
+    (`MedicaoDaSequencia.taxa_milesimos`). Funcao pura, testada sem banco.
+    """
+    por_personagem = {m["co_personagem"]: m for m in medicoes}
+    if set(por_personagem) != set(PERSONAGENS_DA_REGUA_DO_GAMAO):
+        return False, f"⛔ a regua tem {sorted(por_personagem)}, e o gamao pede {list(PERSONAGENS_DA_REGUA_DO_GAMAO)}"
+    partes = []
+    for personagem in PERSONAGENS_DA_REGUA_DO_GAMAO:
+        m = por_personagem[personagem]
+        if m["nu_execucoes"] != sequencias:
+            return False, f"⛔ {personagem}: {m['nu_execucoes']} execucoes, e o contrato pede {sequencias}"
+        milesimos = m["nu_resolveu"] * 1000 // m["nu_execucoes"]
+        if personagem in ("cacau", "tex"):
+            piso, teto = faixas[personagem]
+            if not piso <= milesimos <= teto:
+                return False, f"⛔ {personagem} {m['nu_resolveu']}/{m['nu_execucoes']}, fora de [{piso}, {teto}] milesimos"
+        partes.append(f"{personagem} {m['nu_resolveu']}/{m['nu_execucoes']}")
+    return True, " · ".join(partes)
+
+
+def julgar_rodizio_do_gamao(dias: list[dict[str, Any]]) -> tuple[bool, str]:
+    """O adversario de cada dia de gamao: nunca o Magno, e nao o da vespera.
+
+    Args:
+        dias: cada dia de gamao com `dt_dia`, `co_personagem` e
+            `co_personagem_vespera` (o adversario do dia anterior, de qualquer
+            jogo, ou `None`).
+
+    ⚠️ A vespera e de QUALQUER jogo, como a vizinhanca do job (`job/vizinhanca.py`):
+    dois dias seguidos com o mesmo adversario, mesmo em jogos diferentes, e o que
+    a regra evita. Funcao pura, testada sem banco.
+    """
+    for dia in dias:
+        if dia["co_personagem"] == "magno":
+            return False, f"⛔ {dia['dt_dia']}: o adversario e o Magno, que o gamao nao tem (R-18)"
+        if dia["co_personagem"] == dia.get("co_personagem_vespera"):
+            return False, f"⛔ {dia['dt_dia']}: o adversario ({dia['co_personagem']}) repete o da vespera"
+    return True, f"{len(dias)} dia(s): nenhum Magno, nenhum adversario repetindo a vespera"
+
+
+def julgar_curadoria_do_gamao(aprovados_por_tipo: dict[str, int]) -> tuple[bool, str]:
+    """`--com-curadoria` (o portao 3): ao menos um aprovado de cada tipo no ar."""
+    faltam = [t for t in TIPOS_DO_GAMAO_NO_AR if aprovados_por_tipo.get(t, 0) < 1]
+    if faltam:
+        return False, f"⛔ sem desafio aprovado na curadoria: {faltam}"
+    return True, "um aprovado (ou mais) de cada tipo no ar: " + ", ".join(
+        f"{t} {aprovados_por_tipo[t]}" for t in TIPOS_DO_GAMAO_NO_AR
+    )
+
+
+#: Os desafios de gamao que tem dia (menos os descartados), com o adversario da
+#: vespera (de qualquer jogo) ao lado.
+SQL_DESAFIOS_DO_GAMAO = """
+SELECT d.dt_dia, v.id_desafio, v.co_tipo_desafio, v.co_curadoria, v.co_personagem,
+       v.co_modalidade, v.js_posicao_inicial, v.js_solucao, v.js_chegada, v.nu_semente,
+       (SELECT v2.co_personagem
+          FROM desafio_dia.vw001_desafio_dia d2
+          JOIN desafio.vw001_desafio v2 ON v2.id_desafio = d2.id_desafio
+         WHERE d2.dt_dia = d.dt_dia - 1) AS co_personagem_vespera
+  FROM desafio_dia.vw001_desafio_dia d
+  JOIN desafio.vw001_desafio v ON v.id_desafio = d.id_desafio
+ WHERE v.co_jogo = 'gamao'
+   AND v.co_curadoria <> 'descartado'
+ ORDER BY d.dt_dia
+"""
+
+#: A regua de um desafio.
+SQL_REGUA_DO_DESAFIO = """
+SELECT co_personagem, nu_execucoes, nu_resolveu
+  FROM desafio.vw002_medicao_regua
+ WHERE id_desafio = :id_desafio
+"""
+
+
+async def _condicao_e_gamao(relatorio: Relatorio, motor, *, com_curadoria: bool) -> None:
+    """(e) O desafio do gamao: calibrado, reproduzido e no rodizio (T054).
+
+    ⚠️ **Todo desafio de gamao com dia (menos os descartados)**, e nao um so: a
+    reproducao e barata (segundos), e um gabarito torto num dia que ninguem olhou
+    e exatamente o que o portao existe para pegar.
+    """
+    from sqlalchemy import text
+
+    from api.desafios.painel import gabarito_gamao
+    from motores.gamao import contrato_gamao
+
+    condicao = "(e) o desafio do gamao: calibrado, reproduzido e no rodizio"
+    regras = contrato_gamao.regras_do_desafio()
+    async with motor.connect() as conexao:
+        dias = [dict(l) for l in (await conexao.execute(text(SQL_DESAFIOS_DO_GAMAO))).mappings().all()]
+        reguas = {
+            d["id_desafio"]: [
+                dict(l)
+                for l in (
+                    await conexao.execute(text(SQL_REGUA_DO_DESAFIO), {"id_desafio": d["id_desafio"]})
+                ).mappings().all()
+            ]
+            for d in dias
+        }
+    if not dias:
+        relatorio.anotar(
+            condicao,
+            False,
+            "⛔ o `des` nao tem desafio de gamao com dia (gere um pela sequencia de "
+            "tipos, `job/sequencia_de_tipos.py`)",
+        )
+        return
+    relatorio.anotar(
+        condicao, True, f"{len(dias)} desafio(s) de gamao com dia, de {dias[0]['dt_dia']} a {dias[-1]['dt_dia']}"
+    )
+
+    def _json(valor):
+        # O driver pode devolver o JSONB como texto; nos dois casos vira dicionario.
+        return json.loads(valor) if isinstance(valor, str) else valor
+
+    for dia in dias:
+        rotulo = f"{dia['dt_dia']} {dia['co_tipo_desafio']} ({dia['co_curadoria']}, contra {dia['co_personagem']})"
+        passou, texto = julgar_regua_do_gamao(
+            reguas[dia["id_desafio"]], faixas=regras["faixas_milesimos"], sequencias=regras["sequencias"]
+        )
+        relatorio.anotar(condicao, passou, f"{rotulo}: a regua {texto}")
+        # O gabarito, REPRODUZIDO pelo executavel com a semente (o mesmo codigo da
+        # curadoria, `painel/gabarito_gamao.py`).
+        reproducao = gabarito_gamao.reproduzir(
+            js_posicao_inicial=_json(dia["js_posicao_inicial"]),
+            js_solucao=_json(dia["js_solucao"]),
+            js_chegada=_json(dia["js_chegada"]),
+            nu_semente=dia["nu_semente"],
+            co_modalidade=dia["co_modalidade"],
+        )
+        relatorio.anotar(
+            condicao,
+            reproducao.estado == gabarito_gamao.REPRODUZIDO,
+            f"{rotulo}: o gabarito {reproducao.estado} ({reproducao.detalhe})",
+        )
+
+    relatorio.anotar(condicao, *julgar_rodizio_do_gamao(dias))
+
+    if com_curadoria:
+        aprovados: dict[str, int] = {}
+        for dia in dias:
+            if dia["co_curadoria"] == "aprovado":
+                aprovados[dia["co_tipo_desafio"]] = aprovados.get(dia["co_tipo_desafio"], 0) + 1
+        relatorio.anotar(condicao, *julgar_curadoria_do_gamao(aprovados))
+    else:
+        relatorio.anotar(
+            condicao,
+            True,
+            "a curadoria do gamao e do portao 3 (`--com-curadoria`, §8zzzz101 item 2): "
+            "aqui ela nao e cobrada",
+        )
 
 
 async def _condicao_c_leituras(
@@ -886,7 +1164,13 @@ async def _condicao_c_leituras(
         # (RF-DES-204): ele nao joga contra si mesmo. Quem falta na regua e
         # exatamente quem esta do outro lado do tabuleiro.
         adversario = corpo.get("personagem")
-        esperados = {"cacau", "pita", "tex", "magno"} - {adversario}
+        # ⚠️ No gamao sao os DOIS que nao sao o adversario, sem o Magno (R-18):
+        # e o que a T931 (fase 5) poe no quadro dele.
+        esperados = (
+            {"cacau", "pita", "tex"} - {adversario}
+            if corpo.get("jogo") == "gamao"
+            else {"cacau", "pita", "tex", "magno"} - {adversario}
+        )
         certo = mascotes == esperados
         relatorio.anotar(
             condicao,
@@ -1292,17 +1576,31 @@ def main() -> int:
         default=None,
         help=(
             "confere tambem um jogo em adocao (o portao 4a do Quatro: `--jogo quatro`; "
-            "o 2 do xadrez: `--jogo xadrez`)"
+            "o 2 do xadrez: `--jogo xadrez`; o 2 do gamao: `--jogo gamao`)"
+        ),
+    )
+    analisador.add_argument(
+        "--com-curadoria",
+        action="store_true",
+        help=(
+            "o portao 3 do gamao: (c) le e resolve um desafio APROVADO, e (e) cobra "
+            "um aprovado de cada tipo no ar"
         ),
     )
     argumentos = analisador.parse_args()
+    if argumentos.com_curadoria and argumentos.jogo not in JOGOS_COM_CURADORIA_NO_PORTAO_3:
+        analisador.error("--com-curadoria so existe com `--jogo gamao`")
 
     print("⚠️ PORTAO T050 — medido contra o ambiente `des`.")
     print("   (a) e (b) sao conferidas por consulta; (d), pelos cadeados do pytest.")
     if argumentos.jogo:
         print(f"   --jogo {argumentos.jogo}: as quatro condicoes cobram tambem este jogo.")
     return asyncio.run(
-        conferir(com_escrita=not argumentos.sem_escrita, jogo=argumentos.jogo)
+        conferir(
+            com_escrita=not argumentos.sem_escrita,
+            jogo=argumentos.jogo,
+            com_curadoria=argumentos.com_curadoria,
+        )
     )
 
 
