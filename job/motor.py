@@ -100,6 +100,8 @@ from motores.pontinhos import jogador_dart_pontinhos
 from motores.pontinhos import motor_pontinhos
 from motores.quatro import contrato_quatro
 from motores.quatro import jogador_dart_quatro
+from motores.gamao import contrato_gamao
+from motores.gamao import jogador_gamao
 from motores.xadrez import contrato_xadrez
 from motores.xadrez import jogador_xadrez
 
@@ -301,6 +303,33 @@ def _motores_do_xadrez() -> list[dict[str, str]]:
     ]
 
 
+def _motores_do_gamao() -> list[dict[str, str]]:
+    """Os registros do jogador do gamão - a forma do xadrez (T908 da spec 014).
+
+    O gamão também é só Rust, no aparelho e no servidor. O `co_versao` do
+    `rust` é o carimbo do desafio (`gamao-rust-<sha>`); o `resumo_do_carimbo`
+    é o dos fontes do crate, o que o executável anuncia e o jogador confere na
+    abertura; o `contrato`, a versão do contrato do gamão.
+    """
+    return [
+        {
+            "co_jogo": "gamao",
+            "co_motor": "rust",
+            "co_versao": contrato_gamao.versao_do_motor_no_espelho(),
+        },
+        {
+            "co_jogo": "gamao",
+            "co_motor": "resumo_do_carimbo",
+            "co_versao": jogador_gamao.resumo_dos_fontes()[:DIGITOS_DO_RESUMO_DART],
+        },
+        {
+            "co_jogo": "gamao",
+            "co_motor": "contrato",
+            "co_versao": contrato_gamao.versao_do_contrato(),
+        },
+    ]
+
+
 def linhas_da_dimensao() -> list[dict[str, Any]]:
     """As linhas de `desafio.tb904_motor` dos motores vigentes — uma por jogo.
 
@@ -345,6 +374,11 @@ def linhas_da_dimensao() -> list[dict[str, Any]]:
             contrato_xadrez.versao_do_motor_no_espelho(),
             contrato_xadrez.arquivos_do_motor(),
             _motores_do_xadrez(),
+        ),
+        "gamao": (
+            contrato_gamao.versao_do_motor_no_espelho(),
+            contrato_gamao.arquivos_do_motor(),
+            _motores_do_gamao(),
         ),
     }
 

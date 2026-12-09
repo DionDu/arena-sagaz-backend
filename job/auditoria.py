@@ -145,7 +145,10 @@ SELECT r.id_resolucao,
        d.co_jogo,
        d.co_modalidade,
        d.js_posicao_inicial,
-       d.js_chegada
+       d.js_chegada,
+       -- A semente dos dados do dia: so o juiz do gamao a le (T908 da spec
+       -- 014), e sem ela ele recusa julgar - a jogada so vale com os dados.
+       d.nu_semente
   FROM {VW_RESOLUCAO} r
   JOIN {VW_DESAFIO_DIA} dia
     ON dia.id_desafio_dia = r.id_desafio_dia
@@ -173,6 +176,9 @@ SELECT r.id_resolucao,
 #: ⚠️ **O xadrez entrou em 21/11/2026** (T082 da spec 012), ANTES do 1o desafio
 #: dele no `des`: o `co_lance` dele ja e o texto do motor (`e2e4`).
 #:
+#: ⚠️ **O gamao entrou em 09/12/2026** (T908 da spec 014), tambem antes do 1o
+#: desafio dele: o `co_movimentos` ja e o texto do motor (`13-8,13-10`).
+#:
 #: ⛔ **Ate 11/11/2026 o Quatro faltava aqui**, e cada lance dele chegava `NULL`.
 #: A primeira resolucao de Desafio do Dia do Quatro que entrou na fila derrubou
 #: o job inteiro, todo dia, em `des` e `prd` (`TypeError` no `_ler_lance`),
@@ -190,7 +196,8 @@ SELECT j.nu_ordem,
            p.co_aresta,
            dm.co_lance,
            ({LETRA_DO_LANCE_QUATRO_SQL}) || q.nu_coluna,
-           x.co_lance
+           x.co_lance,
+           g.co_movimentos
        ) AS co_lance
   FROM partida.tb002_jogada j
   LEFT JOIN jogo_pontinhos.tb002_jogada p ON p.id_jogada = j.id_jogada
@@ -201,6 +208,13 @@ SELECT j.nu_ordem,
   -- O xadrez (T082 da spec 012) guarda o lance escrito, na notacao do motor
   -- (`e2e4`, `e7e8q`), que e a que o juiz le.
   LEFT JOIN jogo_xadrez.vw002_jogada x    ON x.id_jogada = j.id_jogada
+  -- O gamao (T908 da spec 014): os movimentos da vez, escritos como o motor os
+  -- le (`13-8,13-10`). A vez sem jogada guarda texto vazio, e nao NULL: o vazio
+  -- vence o COALESCE e chega ao juiz como "passou a vez", que e o que foi.
+  -- ⚠️ O schema `jogo_gamao` nasce na migracao 0042: ela tem de estar aplicada
+  -- ANTES do deploy do job com esta consulta, ou a auditoria de todo jogo
+  -- quebraria (T055).
+  LEFT JOIN jogo_gamao.vw002_jogada g     ON g.id_jogada = j.id_jogada
  WHERE j.id_partida = :id_partida
  ORDER BY j.nu_ordem ASC
 """
@@ -339,6 +353,9 @@ def auditar(
             fita=fita,
             jogador=jogador,
             co_modalidade=linha["co_modalidade"] or "brasileira",
+            # Só o gamão a lê (os dados do dia saem dela); `.get` porque as
+            # linhas de teste antigas dos outros jogos não trazem a coluna.
+            nu_semente=linha.get("nu_semente"),
         )
     except ChegadaInvalida as erro:
         raise AuditoriaImpossivel(

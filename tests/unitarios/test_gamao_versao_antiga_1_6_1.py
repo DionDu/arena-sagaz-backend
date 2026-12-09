@@ -36,7 +36,7 @@ from api.desafios.publicacao import complemento_publicado, posicao_publicada
 from api.desafios.rotas import obter_repositorio
 from api.main import app
 from api.nucleo.dependencias import usuario_atual_opcional
-from motores.gamao.calibrar_desafio_gamao import PosicaoDoDesafio
+from job.calibracao_gamao import PosicaoDoDesafio
 from tests.unitarios.test_rotas_desafio_publicado import RepoFalso, _linha
 from tests.unitarios.test_xadrez_num_app_1_4 import _o_parser_da_1_4_aceita
 

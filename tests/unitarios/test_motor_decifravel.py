@@ -34,6 +34,8 @@ from motores.pontinhos import jogador_dart_pontinhos
 from motores.pontinhos import motor_pontinhos
 from motores.quatro import contrato_quatro
 from motores.quatro import jogador_dart_quatro
+from motores.gamao import contrato_gamao
+from motores.gamao import jogador_gamao
 from motores.xadrez import contrato_xadrez
 from motores.xadrez import jogador_xadrez
 from job.gerador import JOGOS_DO_RODIZIO, JOGOS_EM_ADOCAO
@@ -55,11 +57,13 @@ PREFIXO_ESPERADO = {
     "quatro": "quatro-dart-",
     # O xadrez e so Rust (T082 da spec 012): a conta e a mesma.
     "xadrez": "xadrez-rust-",
+    # O gamao tambem e so Rust (T908 da spec 014).
+    "gamao": "gamao-rust-",
 }
 
 #: Quem escolhe o lance em cada jogo: o motor Dart compilado nos tres primeiros,
 #: o executavel Rust no xadrez.
-MOTOR_QUE_ESCOLHE = {"damas": "dart", "pontinhos": "dart", "quatro": "dart", "xadrez": "rust"}
+MOTOR_QUE_ESCOLHE = {"damas": "dart", "pontinhos": "dart", "quatro": "dart", "xadrez": "rust", "gamao": "rust"}
 
 
 @pytest.fixture(scope="module")
@@ -294,6 +298,7 @@ def test_a_lista_do_servidor_declara_o_CONTRATO_que_o_aplicativo_carrega(
         "pontinhos": str(motor_pontinhos.contrato_de_codificacao()["versao"]),
         "quatro": contrato_quatro.versao_do_contrato(),
         "xadrez": contrato_xadrez.versao_do_contrato(),
+        "gamao": contrato_gamao.versao_do_contrato(),
     }
     for linha in linhas:
         versoes = {
@@ -377,6 +382,7 @@ def test_o_resumo_do_carimbo_e_o_MESMO_que_o_executavel_confere(linhas) -> None:
         "pontinhos": jogador_dart_pontinhos.resumo_dos_fontes(),
         "quatro": jogador_dart_quatro.resumo_dos_fontes(),
         "xadrez": jogador_xadrez.resumo_dos_fontes(),
+        "gamao": jogador_gamao.resumo_dos_fontes(),
     }
     for linha in linhas:
         registros = {
@@ -505,7 +511,7 @@ def test_a_0022_encadeia_na_0021() -> None:
 
 @pytest.mark.asyncio
 async def test_garantir_motor_grava_UMA_linha_por_jogo(linhas) -> None:
-    """Uma linha por jogo (quatro desde o xadrez, T082 da spec 012), e os JSON
+    """Uma linha por jogo (cinco desde o gamão, T908 da spec 014), e os JSON
     viajam como texto para o `CAST(... AS JSONB)`."""
     sessao = FakeSessaoSQL(
         respostas={"INSERT INTO desafio.tb904_motor": [{"id_motor": "m"}]}
@@ -514,7 +520,7 @@ async def test_garantir_motor_grava_UMA_linha_por_jogo(linhas) -> None:
 
     # O numero sai dos jogos do job, e nao e escrito a mao (era `3` ate o xadrez).
     jogos = len(set(JOGOS_DO_RODIZIO) | set(JOGOS_EM_ADOCAO))
-    assert await repositorio.garantir_motor(linhas) == len(linhas) == jogos == 4
+    assert await repositorio.garantir_motor(linhas) == len(linhas) == jogos == 5
 
     parametros = [p for texto, p in sessao.executadas if "tb904_motor" in texto]
     assert len(parametros) == jogos

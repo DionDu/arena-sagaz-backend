@@ -1083,7 +1083,7 @@ def _publicacao_do_gamao(criterio: str, p_de_referencia: int) -> Publicacao:
     """A publicacao de um tipo do gamao.
 
     ⚠️ **P e J NAO saem daqui**: quem os escolhe e a calibracao, posicao a
-    posicao (`motores/gamao/calibrar_desafio_gamao.py`, `DECISOES-do-dono.md`
+    posicao (`job/calibracao_gamao.py`, `DECISOES-do-dono.md`
     §8zzzz105). Os parametros abaixo sao a REFERENCIA (a proposta que mais
     calibrou na medicao de 09/12/2026, com J = 5, o meio da faixa do contrato):
     servem aos cadeados que montam a chegada com os numeros do editorial, e

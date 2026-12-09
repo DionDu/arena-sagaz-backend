@@ -615,8 +615,12 @@ def test_toda_consulta_de_lances_junta_todo_jogo_que_o_job_publica():
     for sql in (auditoria.SQL_FITA, SQL_LANCES):
         assert "LEFT JOIN jogo_xadrez.vw002_jogada x" in sql
         assert "x.co_lance" in sql
-    # E o replay leva a FEN de antes de cada lance do xadrez também.
-    assert "COALESCE(dm.co_fen_antes, x.co_fen_antes) AS co_fen_antes" in SQL_LANCES
+    # O gamão pela VIEW também (T052 da spec 014), com os movimentos da vez.
+    for sql in (auditoria.SQL_FITA, SQL_LANCES):
+        assert "LEFT JOIN jogo_gamao.vw002_jogada g" in sql
+        assert "g.co_movimentos" in sql
+    # E o replay leva a posição de antes de cada lance do xadrez e do gamão.
+    assert "COALESCE(dm.co_fen_antes, x.co_fen_antes, g.co_posicao_antes) AS co_fen_antes" in SQL_LANCES
 
 
 VETORES_DO_XADREZ = [v for v in VETORES if v["co_jogo"] == "xadrez"]

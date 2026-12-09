@@ -1,6 +1,11 @@
 """A CALIBRAÇÃO do desafio do gamão: da posição à sequência publicada (spec 014,
 T051; research.md R-30; RF-GAM-230 a 236).
 
+⚠️ **Mora no `job/`, e não em `motores/gamao/`** (09/12/2026, T052): nasceu lá
+como `calibrar_desafio_gamao.py`, e a camada de motores não pode conhecer desafio
+(RF-DES-165, cadeado `test_motores_nao_conhecem_desafio.py`). Quem a usa é o job
+(`job/gerador_gamao.py`) e o script de medição; ela só pede ao motor.
+
 ═══════════════════════════════════════════════════════════════════════════
 POR QUE O DESAFIO DO GAMÃO É CALIBRADO, E NÃO PROVADO
 ═══════════════════════════════════════════════════════════════════════════

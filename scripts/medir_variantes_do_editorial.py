@@ -1366,6 +1366,37 @@ def _regua_do_dia(candidatos: Sequence[Any], *, teto: int, dia) -> tuple[bool, s
     tentados: list[tuple[float, str]] = []
 
     for ordem, candidato in enumerate(candidatos, start=1):
+        # ⚠️ **O gamão já chega medido, como no job** (T052 da spec 014): a régua
+        # é a da calibração, na sequência de dados publicada, e a escada é a do
+        # contrato (só a Cacau e o Tex, §8zzzz105). Medir pela bancada comum
+        # mediria outras sequências de dados, e o número descreveria um desafio
+        # que o job não publica.
+        if candidato.regua_da_calibracao is not None:
+            from job import gerador_gamao
+
+            escada = gerador_gamao.escada_do_gamao()
+            medicoes = [
+                regua_mod.Medicao(p, n, r, "sonda", "sonda")
+                for p, n, r in candidato.regua_da_calibracao
+            ]
+            # ⚠️ "(contra X)": no gamão a régua mede os três, inclusive o
+            # adversário do dia, e é por esta marca que `adversario_da_linha` o
+            # acha (pelo mascote que falta, daria sempre o Magno).
+            detalhe = " · ".join(
+                f"{m.co_personagem} {m.nu_resolveu}/{m.nu_execucoes}" for m in medicoes
+            ) + f" (contra {candidato.co_personagem})"
+            if regua_mod.distancia_da_escada(medicoes, escada=escada) == 0.0:
+                return True, (
+                    f"      {dia}: ✅ candidato {ordem} de {len(candidatos)} "
+                    f"NA ESCADA — {detalhe} → P={candidato.parametros['p']} J={candidato.parametros['j']}"
+                )
+            tentados.append(
+                (
+                    regua_mod.distancia_da_escada(medicoes, escada=escada),
+                    regua_mod.descrever_escada(medicoes, escada=escada) + f" (contra {candidato.co_personagem})",
+                )
+            )
+            continue
         bancada = gerador_mod.bancada(candidato)
         medicoes = regua_mod.medir_candidato(
             co_personagem_do_dia=candidato.co_personagem,
@@ -1627,6 +1658,11 @@ def adversario_da_linha(regua: str | None) -> str | None:
     """
     if not regua:
         return None
+    # ⚠️ O gamão (T052 da spec 014) mede os três, inclusive o adversário, e a
+    # linha dele diz contra quem foi: "(contra pita)".
+    marcado = re.search(r"\(contra (\w+)\)", regua)
+    if marcado and marcado.group(1) in MASCOTES:
+        return marcado.group(1)
     # `\b` e a fronteira de palavra da regex: "pita" nao casa dentro de outra
     # palavra.
     citados = [m for m in MASCOTES if re.search(rf"\b{m}\b", regua)]

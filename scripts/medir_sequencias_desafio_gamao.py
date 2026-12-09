@@ -52,7 +52,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 
-from motores.gamao import calibrar_desafio_gamao as c  # noqa: E402
+from job import calibracao_gamao as c  # noqa: E402
 from motores.gamao import contrato_gamao as cg  # noqa: E402
 from motores.gamao import jogador_gamao as jg  # noqa: E402
 from motores.nucleo.papeis import NivelDeMotor  # noqa: E402

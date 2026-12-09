@@ -94,7 +94,7 @@ JOGOS_DO_RODIZIO = ("pontinhos", "damas")
 #: `DATABASE_URL` antes de importar a API, e importar o job no topo arriscaria
 #: carregar o banco com a URL errada. O teste `test_portao_t050_por_jogo.py`
 #: confere que as duas listas sao iguais.
-JOGOS_EM_ADOCAO = ("quatro", "xadrez")
+JOGOS_EM_ADOCAO = ("quatro", "xadrez", "gamao")
 
 #: O formato da posicao inicial de cada jogo. ⚠️ Um formato trocado abriria o
 #: tabuleiro vazio, e o aplicativo nao tem como denunciar isso.
@@ -105,6 +105,10 @@ FORMATO_POR_JOGO = {
     # ⚠️ O xadrez tambem e `fen`, mas o FEN dele e o do xadrez (contrato §1 da
     # spec 012), e quem o confere e `posicao_inicial._conferir_xadrez`.
     "xadrez": "fen",
+    # O gamao (T052 da spec 014) tambem: o texto da posicao vai na chave `fen`,
+    # a que a API serve no `tabuleiro` (T911), e quem o confere e
+    # `posicao_inicial._conferir_gamao`.
+    "gamao": "fen",
 }
 
 #: O `co_versao_motor` que o app grava numa partida do Quatro: `dart_` e a
@@ -134,6 +138,18 @@ CADEADOS_POR_JOGO = {
         "tests/unitarios/test_jogador_xadrez.py",
         "tests/unitarios/test_contrato_extensao_xadrez.py",
         "tests/unitarios/test_posicao_inicial_xadrez.py",
+    ],
+    # O gamao (T052 da spec 014; o resto do portao dele e a T054): o contrato
+    # espelhado, as medidas e o juiz (`feitos_gamao`), o executavel, o ingestor
+    # da extensao do log, e as receitas com a calibracao, a posicao publicada e
+    # a auditoria.
+    "gamao": [
+        "tests/unitarios/test_contrato_gamao.py",
+        "tests/unitarios/test_feitos_gamao.py",
+        "tests/unitarios/test_jogador_gamao.py",
+        "tests/unitarios/test_ingestor_gamao.py",
+        "tests/unitarios/test_calibrar_desafio_gamao.py",
+        "tests/unitarios/test_receitas_do_gamao.py",
     ],
 }
 

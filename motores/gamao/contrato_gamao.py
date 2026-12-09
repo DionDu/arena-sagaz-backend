@@ -52,6 +52,12 @@ CAMINHO_DO_CONTRATO = ESPELHO / "jogos" / "jogo_gamao" / "contrato" / "contrato_
 
 #: O `Cargo.toml` espelhado, de onde sai a versão do motor.
 CAMINHO_DO_CARGO = ESPELHO / "jogos" / "jogo_gamao" / "motor_rust" / "Cargo.toml"
+#: O manifesto do espelho, com o SHA-256 de cada arquivo (o mesmo dos outros jogos).
+CAMINHO_DO_MANIFESTO = ESPELHO / "MANIFESTO_HASHES.json"
+#: Os arquivos do espelho que, mudando, mudam o desafio que o job gera (o crate
+#: e o contrato): é deles que sai o carimbo do desafio
+#: ([versao_do_motor_no_espelho]), com o prefixo da pasta do jogo, como no xadrez.
+PREFIXO_DO_MOTOR = "jogos/jogo_gamao/"
 
 #: A modalidade de hoje. ⛔ O ÚNICO literal dela no Python do backend (ver o
 #: cabeçalho): quem precisa do nome importa esta constante, ou, melhor ainda,
@@ -223,3 +229,38 @@ def versao_do_crate(caminho: Path = CAMINHO_DO_CARGO) -> str:
 def versao_do_motor() -> str:
     """A versão do motor no formato do log e do desafio: `rust_0.7.0`."""
     return f"rust_{versao_do_crate()}"
+
+
+def arquivos_do_motor() -> tuple[dict[str, str], ...]:
+    """Os arquivos do espelho que DEFINEM este motor, com o SHA-256 de cada um.
+
+    Ordenada pelo caminho, como a do xadrez, para a dimensão
+    `desafio.tb904_motor` tornar o carimbo decifrável com a MESMA lista de que
+    ele saiu (`job/motor.py`, T908 da spec 014).
+    """
+    manifesto = json.loads(CAMINHO_DO_MANIFESTO.read_text(encoding="utf-8"))
+    return tuple(
+        {"caminho": item["caminho"], "sha256": item["sha256"]}
+        for item in sorted(
+            (item for item in manifesto["arquivos"] if item["caminho"].startswith(PREFIXO_DO_MOTOR)),
+            key=lambda item: item["caminho"],
+        )
+    )
+
+
+def versao_do_motor_no_espelho() -> str:
+    """O carimbo do DESAFIO do gamão: `gamao-rust-<8 hex>` (T908 da spec 014).
+
+    É o que o job grava em `desafio.tb001_desafio.co_versao_motor` e nas linhas
+    da régua, com a conta do xadrez: os hashes dos [arquivos_do_motor]
+    ordenados entre si, concatenados, e o SHA-256 disso.
+
+    ⚠️ **Não é o [versao_do_motor]** (`rust_0.7.0`), e de propósito, como no
+    xadrez: o `rust_X` é o que o APP grava no log (a versão do binário); o
+    carimbo do desafio é o que torna a linha da `tb904_motor` decifrável sem o
+    Git. Um crate mudado sem subir a versão continuaria `rust_0.7.0`; o resumo,
+    não.
+    """
+    hashes = sorted(arquivo["sha256"] for arquivo in arquivos_do_motor())
+    digesto = hashlib.sha256("".join(hashes).encode("ascii")).hexdigest()
+    return f"gamao-rust-{digesto[:8]}"

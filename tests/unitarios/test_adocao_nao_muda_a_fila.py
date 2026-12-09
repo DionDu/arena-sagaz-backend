@@ -87,7 +87,8 @@ def test_a_epoca_do_rodizio_e_a_da_copia():
 def test_o_rodizio_ainda_e_dos_dois_jogos():
     """⛔ O jogo novo nunca entra nesta tupla (a fase dos tipos dela depende)."""
     assert gerador_mod.JOGOS_DO_RODIZIO == ("pontinhos", "damas")
-    assert gerador_mod.JOGOS_EM_ADOCAO == ("quatro", "xadrez")
+    # ⚠️ O gamão é o último (T908 da spec 014): um dia disputado fica com quem vem antes.
+    assert gerador_mod.JOGOS_EM_ADOCAO == ("quatro", "xadrez", "gamao")
     assert not set(gerador_mod.JOGOS_EM_ADOCAO) & set(gerador_mod.JOGOS_DO_RODIZIO)
 
 
@@ -107,6 +108,9 @@ def test_o_rodizio_ainda_e_dos_dois_jogos():
         # 1.6.0 vai ao ar antes de o app chegar às lojas.
         {"quatro": NAO_APARECE, "xadrez": NAO_APARECE},
         {"xadrez": NAO_APARECE},
+        # ⚠️ T908 da spec 014 (F-17): os TRÊS em adoção, nenhum aparelho.
+        {"quatro": NAO_APARECE, "xadrez": NAO_APARECE, "gamao": NAO_APARECE},
+        {"gamao": NAO_APARECE},
     ],
 )
 @pytest.mark.parametrize("evitar", VIZINHOS_POSSIVEIS)
@@ -237,8 +241,9 @@ async def test_ler_frequencias_le_a_janela_e_escreve_no_log(capsys):
     )
 
     # ⚠️ O xadrez entra na mesma leitura (T079 da spec 012): nenhum aparelho
-    # na 1.6.0, e ele não aparece.
-    assert frequencias == {"quatro": Frequencia(um_dia_em=4), "xadrez": NAO_APARECE}
+    # na 1.6.0, e ele não aparece. E o gamão (T908 da spec 014), com publicação
+    # desde a T052: nenhum aparelho na 1.7.0, e ele também não aparece.
+    assert frequencias == {"quatro": Frequencia(um_dia_em=4), "xadrez": NAO_APARECE, "gamao": NAO_APARECE}
     leituras = [p for sql, p in sessao.executadas if "log.vw004_aparelho_dia" in sql]
     assert leituras == [{"dt_inicio": date(2026, 10, 14), "dt_fim": date(2026, 10, 20)}]
     # O número com o denominador e a consequência na fila.
@@ -246,6 +251,8 @@ async def test_ler_frequencias_le_a_janela_e_escreve_no_log(capsys):
         "quatro (>= 1.4.0): 2 de 5 aparelhos (40.0%) entre 2026-10-14 e "
         "2026-10-20 -> 1 dia em 4",
         "xadrez (>= 1.6.0): 0 de 5 aparelhos (0.0%) entre 2026-10-14 e "
+        "2026-10-20 -> não aparece",
+        "gamao (>= 1.7.0): 0 de 5 aparelhos (0.0%) entre 2026-10-14 e "
         "2026-10-20 -> não aparece",
     ]
     assert "[job] adocao de quatro (>= 1.4.0): 2 de 5" in capsys.readouterr().out
@@ -257,7 +264,7 @@ async def test_amostra_vazia_tira_o_jogo_novo_do_ar():
     frequencias = await principal_mod.ler_frequencias(
         RepositorioDoJob(FakeSessaoSQL()), dt_hoje=date(2026, 10, 21), relatorio=relatorio
     )
-    assert frequencias == {"quatro": NAO_APARECE, "xadrez": NAO_APARECE}
+    assert frequencias == {"quatro": NAO_APARECE, "xadrez": NAO_APARECE, "gamao": NAO_APARECE}
     assert relatorio.adocao[0].endswith("0 de 0 aparelhos (0.0%) entre 2026-10-14 e 2026-10-20 -> não aparece")
 
 
@@ -277,7 +284,11 @@ async def test_a_execucao_le_a_adocao_uma_vez_e_entrega_a_mesma_a_todo_dia(monke
     leituras = [sql for sql, _ in sessao.executadas if "log.vw004_aparelho_dia" in sql]
     assert len(leituras) == 1
     assert len(recebidas) >= 2  # o plano tem vários dias
-    esperado = {"quatro": Frequencia(um_dia_em=3, rodizio_pleno=True), "xadrez": NAO_APARECE}
+    esperado = {
+        "quatro": Frequencia(um_dia_em=3, rodizio_pleno=True),
+        "xadrez": NAO_APARECE,
+        "gamao": NAO_APARECE,
+    }
     assert all(f == esperado for f in recebidas)
     # O MESMO objeto, e não uma releitura por dia.
     assert all(f is recebidas[0] for f in recebidas)
@@ -375,6 +386,7 @@ def test_cada_jogo_em_adocao_tem_o_seu_deslocamento():
     # O Quatro continua em 0: o deslocamento que ele tinha sozinho (`0 / 1`).
     assert gerador_mod.DESLOCAMENTO_DA_ADOCAO["quatro"] == 0.0
     assert gerador_mod.DESLOCAMENTO_DA_ADOCAO["xadrez"] == 0.5
+    assert gerador_mod.DESLOCAMENTO_DA_ADOCAO["gamao"] == 2 / 3
 
 
 def test_jogo_novo_sem_deslocamento_e_recusado():
@@ -495,3 +507,92 @@ def test_o_principal_entrega_a_faixa_forcada(monkeypatch):
     principal_mod.principal(frequencias_forcadas=forcadas)
     principal_mod.principal()
     assert recebido == [forcadas, None]
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# O gamão (T908 da spec 014, F-17)
+# ═══════════════════════════════════════════════════════════════════════════
+
+#: As faixas em que um jogo pode estar: "não aparece" e 1 em 6, 4 e 3.
+FAIXAS_DO_GAMAO = [None, 6, 4, 3]
+
+
+@pytest.mark.parametrize("n_quatro", FAIXAS_DO_GAMAO)
+@pytest.mark.parametrize("n_xadrez", FAIXAS_DO_GAMAO)
+def test_com_o_gamao_fora_do_ar_a_fila_de_um_ano_e_a_de_antes(n_quatro, n_xadrez):
+    """⚠️ O cadeado da F-17: com a adoção do gamão em 0, a fila de 365 dias dos
+    outros jogos (o jogo e o tipo de cada dia) sai idêntica, com o Quatro e o
+    xadrez em qualquer faixa."""
+    antes = {"quatro": _faixa(n_quatro), "xadrez": _faixa(n_xadrez)}
+    agora = {**antes, "gamao": NAO_APARECE}
+    for dia in UM_ANO:
+        jogo = escolher_jogo(dia, frequencias=agora)
+        assert jogo == escolher_jogo(dia, frequencias=antes), dia
+        # O tipo de um jogo do rodízio é a conta de antes (o do Quatro e o do
+        # xadrez dependem da fila do destaque, e não da adoção).
+        if jogo in gerador_mod.JOGOS_DO_RODIZIO:
+            assert escolher_tipo(jogo, dia) == _escolher_tipo_de_antes(jogo, dia), dia
+
+
+@pytest.mark.parametrize("n_quatro", FAIXAS_DO_GAMAO)
+@pytest.mark.parametrize("n_xadrez", FAIXAS_DO_GAMAO)
+@pytest.mark.parametrize("n_gamao", [6, 4, 3])
+def test_o_gamao_em_adocao_nao_toma_dia_do_quatro_nem_do_xadrez(n_quatro, n_xadrez, n_gamao):
+    """Com o gamão em qualquer faixa, os dias do Quatro e do xadrez são os de
+    antes; e o dia que o gamão não toma tem a resposta inteira de antes."""
+    antes = {"quatro": _faixa(n_quatro), "xadrez": _faixa(n_xadrez)}
+    agora = {**antes, "gamao": Frequencia(um_dia_em=n_gamao)}
+    for dia in UM_ANO:
+        de_antes = escolher_jogo(dia, frequencias=antes)
+        jogo = escolher_jogo(dia, frequencias=agora)
+        if de_antes in ("quatro", "xadrez"):
+            assert jogo == de_antes, dia
+        elif jogo != "gamao":
+            assert jogo == de_antes, dia
+            assert escolher_tipo(jogo, dia) == _escolher_tipo_de_antes(jogo, dia), dia
+
+
+@pytest.mark.parametrize("n_quatro", [6, 4, 3])
+@pytest.mark.parametrize("n_xadrez", [6, 4, 3])
+def test_na_faixa_de_1_em_6_a_janela_do_gamao_nao_toca_nenhuma(n_quatro, n_xadrez):
+    """A janela do gamão em 1 em 6 é `[1/3; 1/2)` da volta: entre o maior pedaço do
+    Quatro e o começo do xadrez. Sozinhos, os dias dele não são de nenhum dos dois."""
+
+    def dias_de(co_jogo: str, n: int) -> set[date]:
+        frequencias = {co_jogo: Frequencia(um_dia_em=n)}
+        return {d for d in UM_ANO if escolher_jogo(d, frequencias=frequencias) == co_jogo}
+
+    do_gamao = dias_de("gamao", 6)
+    assert do_gamao
+    assert not do_gamao & dias_de("quatro", n_quatro)
+    assert not do_gamao & dias_de("xadrez", n_xadrez)
+
+
+@pytest.mark.parametrize("n", [6, 4, 3])
+def test_o_gamao_no_ar_toma_a_parte_dele_e_o_resto_e_o_de_antes(n):
+    frequencias = {"quatro": NAO_APARECE, "xadrez": NAO_APARECE, "gamao": Frequencia(um_dia_em=n)}
+    tomados = 0
+    for dia in UM_ANO:
+        jogo = escolher_jogo(dia, frequencias=frequencias)
+        if jogo == "gamao":
+            tomados += 1
+            continue
+        assert jogo == _escolher_jogo_de_antes(dia), dia
+        assert escolher_tipo(jogo, dia) == _escolher_tipo_de_antes(jogo, dia), dia
+    assert abs(tomados - 365 / n) <= 4
+
+
+def test_jogo_em_adocao_sem_publicacao_nao_tem_versao_minima_e_nao_aparece():
+    """O gamão entre a T908 e a T052: sem tipo publicável. O job não pede a versão
+    mínima dele (que levantaria), e o deixa fora do ar."""
+    assert gerador_mod.tem_publicacao_no_ar("quatro") and gerador_mod.tem_publicacao_no_ar("xadrez")
+    if gerador_mod.tem_publicacao_no_ar("gamao"):
+        pytest.skip("o editorial do gamão já existe (T052): este caso é de antes dela")
+    with pytest.raises(ValueError, match="publicacao"):
+        gerador_mod.versao_minima_do_jogo("gamao")
+
+
+def test_o_gamao_declara_o_formato_da_posicao():
+    from job.posicao_inicial import FORMATO_FEN, formato_do_jogo
+
+    assert formato_do_jogo("gamao") == FORMATO_FEN

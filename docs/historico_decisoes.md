@@ -21,6 +21,55 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-09 — O gamão no job: caminho próprio de geração, a régua vinda da calibração (spec 014, T052 e o resto da T908)
+
+**Contexto.** Nos outros jogos o job gera uma posição e uma solução, prova que a
+partida acaba e mede a régua depois (os mascotes jogando 20 vezes). No gamão a
+dificuldade não se mede depois: ela se **escolhe** antes, na sequência de dados
+publicada (§8zzzz105). Medir pela régua comum mediria outras sequências de dados,
+e não o desafio que vai ao ar.
+
+**Decisão.**
+- `job/gerador_gamao.py` (novo): `gerar_candidatos` desvia para ele quando o jogo
+  do dia é o gamão, depois de escolher o tipo e o adversário como sempre (sem
+  repetir o da véspera, nunca o Magno pelo editorial). Por tentativa: a posição, a
+  calibração, o gabarito refeito vez a vez (os dados, o `gnubg_id` antes, a jogada
+  no padrão e a posição depois, para o painel) e **o juiz julgando o gabarito com a
+  semente** antes de aceitar. O `Candidato` ganhou o campo opcional
+  `regua_da_calibracao`, que só o gamão preenche.
+- `job/__main__.py`: com `regua_da_calibracao`, as três linhas da régua saem dela
+  (a Cacau e a Pita, quantas das 20 repetições cumpriram; o Tex, 20 de 20, porque
+  não tem acaso e joga uma vez), e a escada é a do contrato (só a Cacau e o Tex). Não
+  há bancada, prova de término nem régua de novo.
+- O carimbo do motor do gamão no desafio é `gamao-rust-<8 hex>`, dos arquivos do
+  espelho, como o do xadrez (decifrável pela `tb904_motor`). O perfil, o motor e a
+  versão do motor (`job/perfil.py`, `job/motor.py`, `versao_do_motor_de`) conhecem
+  o gamão; a adoção o tem por último na tupla (deslocamento 2/3).
+- A auditoria lê `jogo_gamao.vw002_jogada` (`co_movimentos`) e passa o
+  `nu_semente` ao juiz; o replay do quadro (`api/desafios/quadro.py`) lê a mesma
+  view, com `co_posicao_antes`. ⚠️ **As duas consultas exigem a migração 0042
+  aplicada ANTES do deploy** (o `LEFT JOIN` num schema que não existe quebra a
+  consulta de todos os jogos): é a ordem da T055.
+- **A máquina da calibração saiu de `motores/gamao/calibrar_desafio_gamao.py` para
+  `job/calibracao_gamao.py`.** A camada de motores não conhece desafio (RF-DES-165,
+  `test_motores_nao_conhecem_desafio.py`), e o nome dela reprovava o cadeado desde
+  a T051, sem ninguém ver: o recorte de testes da T051 não o incluía.
+- `nu_lances_solucao` é o tamanho da fita **com os dois lados**, como nos outros
+  jogos (a gravação confere a coluna contra o JSON); as jogadas da pessoa saem
+  pela `lances_do_solucionador`.
+
+**Alternativas consideradas.** Medir o gamão pela régua comum, com a bancada de
+cada jogo (descartada: mediria sequências que não são a publicada). Gravar a régua
+do Tex com uma execução só (descartada: o `data-model` pede 20 nas três linhas, e
+as 20 do Tex seriam iguais). Carimbar com `rust_<versão>` (descartada: a
+`tb904_motor` não o decifraria).
+
+**Medido.** Os quatro tipos calibraram em dois dias seguidos, de 4 a 30 s por
+candidato; `scripts/medir_variantes_do_editorial.py no-ar:gamao_trancar --com-regua
+--dias=3` pôs 3 de 3 dias na escada em 30 s.
+
+---
+
 ## 2026-12-09 — O desafio do gamão calibrado pela sequência publicada (spec 014, §8zzzz105 do app)
 
 **Contexto.** A calibração da T051 media cada proposta em 20 sequências de dados
@@ -30,7 +79,7 @@ fixa, e a medição por sequência (`scripts/medir_sequencias_desafio_gamao.py`)
 mostrou que sequências em que o Tex cumpre e a Cacau quase não existem em quatro
 dos cinco tipos.
 
-**Decisão.** `motores/gamao/calibrar_desafio_gamao.py` passa a buscar a sequência
+**Decisão.** `job/calibracao_gamao.py` passa a buscar a sequência
 boa: `buscar_sequencia` testa 60 candidatas na ordem sorteada pela semente da
 receita; em cada uma, `medir_sequencia` joga o Tex uma vez (ele não tem acaso no
 contrato) e, se ele cumpre, a Cacau 20 vezes na mesma sequência, variando só
@@ -83,7 +132,7 @@ folha de aval pediu o gamão "como o xadrez". Cadeado: `test_gamao_versao_antiga
 personagens (D-22 da spec 014): Cacau ≤ 35%, Pita de 45% a 75%, Tex ≥ 85%, nas
 mesmas 20 sequências de dados.
 
-**Decisão.** `motores/gamao/calibrar_desafio_gamao.py`: a peneira de posições por
+**Decisão.** `job/calibracao_gamao.py`: a peneira de posições por
 tipo (geometria do texto, que só escolhe candidatas; quem decide é a medição pelo
 motor), as 60 partidas (a pessoa dirigida à meta, o adversário jogando para vencer,
 as duas buscas com a semente da vez de `ordem = índice + 1`, a fórmula do contrato),

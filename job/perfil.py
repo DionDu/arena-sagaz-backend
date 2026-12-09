@@ -50,6 +50,7 @@ from motores.damas import contrato_damas
 from motores.nucleo.papeis import NivelDeMotor
 from motores.pontinhos import politica
 from motores.quatro import contrato_quatro
+from motores.gamao import contrato_gamao
 from motores.xadrez import contrato_xadrez
 
 #: Os quatro mascotes e o degrau de cada um.
@@ -122,6 +123,9 @@ def _contratos() -> dict[str, Path]:
         # todos (o hash e de todos os contratos juntos), como na entrada do
         # Quatro: inofensivo, e os numeros dos outros jogos nao mudam.
         "xadrez": contrato_xadrez.CAMINHO_DO_CONTRATO,
+        # O gamão (T908 da spec 014): muda a versão do perfil de todos, como a
+        # entrada do xadrez, e de novo os números dos outros jogos não mudam.
+        "gamao": contrato_gamao.CAMINHO_DO_CONTRATO,
     }
 
 
@@ -192,6 +196,20 @@ def _numeros_do_xadrez(nivel: NivelDeMotor) -> dict[str, Any]:
     }
 
 
+def _numeros_do_gamao(nivel: NivelDeMotor) -> dict[str, Any]:
+    """Os parâmetros daquele degrau, POR MODALIDADE, lidos do contrato do gamão.
+
+    A forma do xadrez. ⚠️ O Magno não joga gamão (R-18 da spec 014): a linha
+    dele existe do mesmo jeito, porque a FK é por (jogo, mascote), com o bloco
+    vazio - e o job nunca grava medição do Magno no gamão.
+    """
+    return {
+        modalidade: dataclasses.asdict(contrato_gamao.parametros_do_nivel(modalidade, nivel))
+        for modalidade in contrato_gamao.modalidades_declaradas()
+        if nivel in contrato_gamao.niveis_disponiveis(modalidade)
+    }
+
+
 def linhas_da_dimensao() -> list[dict[str, Any]]:
     """As linhas de `desafio.tb903_perfil_dificuldade` do perfil vigente.
 
@@ -213,6 +231,7 @@ def linhas_da_dimensao() -> list[dict[str, Any]]:
         "pontinhos": _numeros_do_pontinhos,
         "quatro": _numeros_do_quatro,
         "xadrez": _numeros_do_xadrez,
+        "gamao": _numeros_do_gamao,
     }
 
     linhas: list[dict[str, Any]] = []

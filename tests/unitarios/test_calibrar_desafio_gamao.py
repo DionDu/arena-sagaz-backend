@@ -12,11 +12,12 @@ ajuste) nunca pulam.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 
 import pytest
 
-from motores.gamao import calibrar_desafio_gamao as c
+from job import calibracao_gamao as c
 from motores.gamao import contrato_gamao as cg
 from motores.gamao import jogador_gamao as jg
 from motores.juiz import julgar_desafio
@@ -233,7 +234,10 @@ def test_a_posicao_gerada_serve_e_e_reproduzivel(motor):
             p for s in range(1, 20) if (p := c.gerar_posicao(motor, tipo=tipo, modalidade=MODALIDADE, semente=s))
         )
         assert achada.tipo == tipo and achada.texto.endswith("/1")
-        assert c.peneirar(tipo, achada.texto, RETA) == achada
+        # A peneira dá a mesma posição; o GNU Backgammon ID vem do motor (T052),
+        # e a peneira, que só lê o texto, não o escreve.
+        assert dataclasses.replace(c.peneirar(tipo, achada.texto, RETA), gnubg_id=achada.gnubg_id) == achada
+        assert achada.gnubg_id == motor.padrao(modalidade=MODALIDADE, posicao=achada.texto)["gnubg_id"]
     # A mesma semente, a mesma posição.
     a = c.gerar_posicao(motor, tipo="gamao_comer", modalidade=MODALIDADE, semente=3)
     assert a == c.gerar_posicao(motor, tipo="gamao_comer", modalidade=MODALIDADE, semente=3)

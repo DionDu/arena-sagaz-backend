@@ -421,6 +421,10 @@ async def ler_frequencias(
     hoje), mede a adocao da versao minima de cada jogo novo e escreve uma linha
     por jogo no log e no [Relatorio].
 
+    ⚠️ Um jogo sem publicacao no ar (o gamao antes da T052) fica em "nao
+    aparece", com a linha dele no log: nao ha tipo a gerar, e isso nao e uma
+    leitura falhando (`gerador.tem_publicacao_no_ar`).
+
     ⚠️ **Uma falha aqui NAO e engolida.** Ela sobe como as outras leituras do
     comeco da execucao (perfil, motor, taxa): a tabela existe desde a `0036`, e
     uma leitura quebrada que virasse "adocao zero" calada tiraria o jogo novo do
@@ -434,6 +438,15 @@ async def ler_frequencias(
     )
     frequencias: dict[str, adocao_mod.Frequencia] = {}
     for co_jogo in gerador_mod.JOGOS_EM_ADOCAO:
+        if not gerador_mod.tem_publicacao_no_ar(co_jogo):
+            # ⚠️ Não é uma leitura falhando (essas sobem): é um jogo que entrou
+            # na adoção antes do editorial dele (T908 da spec 014). Sem tipo
+            # publicável não há o que gerar, e ele fica fora do ar, dito no log.
+            frequencias[co_jogo] = adocao_mod.NAO_APARECE
+            linha = f"{co_jogo}: sem publicacao no ar -> {adocao_mod.NAO_APARECE.descrever()}"
+            relatorio.adocao.append(linha)
+            print(f"[job] adocao de {linha}")
+            continue
         versao_minima = gerador_mod.versao_minima_do_jogo(co_jogo)
         adocao = adocao_mod.medir_adocao(avistamentos, versao_minima)
         frequencia = adocao_mod.frequencia_do_jogo_novo(adocao)
@@ -687,6 +700,17 @@ async def cobrir_um_dia(
     escolhido: Optional[tuple[Any, list[regua_mod.Medicao]]] = None
     reserva: Optional[tuple[float, Any, list[regua_mod.Medicao]]] = None
 
+    # ⚠️ **A escada do gamão é outra** (T052 da spec 014, §8zzzz105): só a
+    # Cacau (no teto dela) e o Tex (cumpre), lidas das faixas do contrato do
+    # gamão, as mesmas que a calibração usou. Os outros jogos seguem com a do
+    # alvo. Todos os candidatos de um dia são do mesmo jogo.
+    if candidatos[0].co_jogo == "gamao":
+        from job import gerador_gamao
+
+        escada_do_dia = gerador_gamao.escada_do_gamao()
+    else:
+        escada_do_dia = alvo.escada
+
     for candidato in candidatos:
         # ── ⛔ JA FOI PUBLICADO? (T049i) ────────────────────────────────────
         #
@@ -739,6 +763,33 @@ async def cobrir_um_dia(
             candidato.js_posicao_inicial,
             co_modalidade=candidato.co_modalidade or "brasileira",
         )
+
+        # ── ⚠️ O GAMÃO JÁ CHEGA MEDIDO (T052 da spec 014) ──────────────────
+        #
+        # A régua dele é a da CALIBRAÇÃO, na sequência de dados publicada
+        # (`Candidato.regua_da_calibracao`): a Cacau e a Pita repetindo-a, o Tex
+        # cumprindo. ⛔ Medir de novo aqui, pela régua comum, mediria outra
+        # coisa (sequências de dados que não são a do desafio). E a prova de
+        # término não se aplica: a partida do desafio do gamão acaba ao cumprir
+        # ou ao fim das J jogadas, e o gabarito já foi julgado pelo juiz.
+        if candidato.regua_da_calibracao is not None:
+            medicoes = [
+                regua_mod.Medicao(
+                    co_personagem=co_personagem,
+                    nu_execucoes=nu_execucoes,
+                    nu_resolveu=nu_resolveu,
+                    co_versao_perfil=co_versao_perfil,
+                    co_versao_motor=co_versao_motor,
+                )
+                for co_personagem, nu_execucoes, nu_resolveu in candidato.regua_da_calibracao
+            ]
+            distancia = regua_mod.distancia_da_escada(medicoes, escada=escada_do_dia)
+            if distancia == 0.0:
+                escolhido = (candidato, medicoes)
+                break
+            if reserva is None or distancia < reserva[0]:
+                reserva = (distancia, candidato, medicoes)
+            continue
 
         bancada = bancada_de(candidato)
 
@@ -810,7 +861,7 @@ async def cobrir_um_dia(
         # `damas_sobreviver` de 21/09 foi o **unico** dia que a banda aprovou
         # (media 0,80) — e foi o que o dono mais reprovou no painel. Pela escada
         # ele erra os tres degraus de uma vez.
-        distancia = regua_mod.distancia_da_escada(medicoes, escada=alvo.escada)
+        distancia = regua_mod.distancia_da_escada(medicoes, escada=escada_do_dia)
         if distancia == 0.0:
             escolhido = (candidato, medicoes)
             break
@@ -851,7 +902,7 @@ async def cobrir_um_dia(
         # 0,15 pode ser um mascote muito fora ou tres pouco fora, e as duas pedem
         # reacoes opostas (tipo mal escolhido × calibracao).
         taxa_media = regua_mod.taxa_media(medicoes)
-        escada = regua_mod.descrever_escada(medicoes, escada=alvo.escada)
+        escada = regua_mod.descrever_escada(medicoes, escada=escada_do_dia)
         relatorio.fora_da_banda.append(
             f"{dt_dia}: fora da escada por {distancia:.2f} "
             f"(taxa media {taxa_media:.2f}) — {escada}"

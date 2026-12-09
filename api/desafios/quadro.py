@@ -341,7 +341,10 @@ SELECT j.nu_ordem,
            dm.co_lance,
            ({LETRA_DO_LANCE_QUATRO_SQL}) || q.nu_coluna,
            -- O xadrez (T082 da spec 012): o lance escrito, `e2e4`.
-           x.co_lance
+           x.co_lance,
+           -- O gamao (T052 da spec 014): os movimentos da vez (`13-8,13-10`);
+           -- a vez sem jogada e texto vazio, e nao NULL.
+           g.co_movimentos
        ) AS co_lance,
        -- ⚠️ **A POSICAO ANTES DAQUELE LANCE** (T074a), e so as damas a gravam.
        -- Ela e o que torna o replay TRUNCADO possivel (RF-DES-039): com o
@@ -356,7 +359,10 @@ SELECT j.nu_ordem,
        -- ⚠️ O xadrez tambem grava a sua (a extensao, `co_fen_antes`), no FEN
        -- dele: cada jogada mora na extensao de UM jogo, entao o `COALESCE` nunca
        -- mistura as duas.
-       COALESCE(dm.co_fen_antes, x.co_fen_antes) AS co_fen_antes,
+       --
+       -- ⚠️ E o gamao a sua (T052 da spec 014): o texto da posicao antes da vez
+       -- (`co_posicao_antes`, o mesmo formato da chave `fen` do desafio).
+       COALESCE(dm.co_fen_antes, x.co_fen_antes, g.co_posicao_antes) AS co_fen_antes,
        j.nu_tempo_decisao_ms
   FROM partida.tb002_jogada j
   LEFT JOIN jogo_pontinhos.tb002_jogada p ON p.id_jogada = j.id_jogada
@@ -365,6 +371,10 @@ SELECT j.nu_ordem,
   -- dimensao `tb903_tipo_lance` ja esta la dentro).
   LEFT JOIN jogo_quatro.vw002_jogada q    ON q.id_jogada = j.id_jogada
   LEFT JOIN jogo_xadrez.vw002_jogada x    ON x.id_jogada = j.id_jogada
+  -- ⚠️ O gamao (T052 da spec 014). O schema `jogo_gamao` nasce na migracao
+  -- 0042: ela tem de estar aplicada ANTES do deploy desta consulta, ou o replay
+  -- de todo jogo quebraria (T055).
+  LEFT JOIN jogo_gamao.vw002_jogada g     ON g.id_jogada = j.id_jogada
  WHERE j.id_partida = :id_partida
  ORDER BY j.nu_ordem ASC
 """

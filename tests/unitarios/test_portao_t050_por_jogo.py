@@ -74,6 +74,7 @@ def test_o_formato_de_cada_jogo():
         "damas": "fen",
         "quatro": "sequencia_lances",
         "xadrez": "fen",
+        "gamao": "fen",
     }
 
 
@@ -276,7 +277,7 @@ def test_as_listas_do_portao_sao_as_do_job():
         assert portao.CADEADOS_POR_JOGO[co_jogo]
 
 
-@pytest.mark.parametrize("co_jogo", ["quatro", "xadrez"])
+@pytest.mark.parametrize("co_jogo", ["quatro", "xadrez", "gamao"])
 def test_os_cadeados_de_cada_jogo_existem(co_jogo):
     for caminho in portao.CADEADOS_POR_JOGO[co_jogo]:
         assert (RAIZ / caminho).is_file(), caminho

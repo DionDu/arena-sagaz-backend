@@ -509,7 +509,11 @@ def test_o_arbitro_de_TODO_jogo_do_job_responde_o_que_o_job_pergunta():
         "quatro": JogadorQuatro("tradicional").arbitro,
         "xadrez": pv.JogadorDoDesafioXadrez().arbitro,
     }
-    jogos = set(gerador_mod.JOGOS_DO_RODIZIO) | set(gerador_mod.JOGOS_EM_ADOCAO)
+    # ⚠️ Menos o gamão (T052 da spec 014): ele não passa pela prova de término
+    # nem pela régua comum. O desafio dele chega calibrado (a régua é a da
+    # sequência de dados publicada) e a partida acaba ao cumprir ou ao fim das J
+    # jogadas; o `__main__` desvia antes da bancada (`regua_da_calibracao`).
+    jogos = (set(gerador_mod.JOGOS_DO_RODIZIO) | set(gerador_mod.JOGOS_EM_ADOCAO)) - {"gamao"}
     assert jogos <= set(arbitros), sorted(jogos - set(arbitros))
     for co_jogo in jogos:
         assert callable(getattr(arbitros[co_jogo], "veredito", None)), co_jogo

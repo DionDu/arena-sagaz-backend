@@ -120,7 +120,14 @@ JOGOS_DO_RODIZIO = ("pontinhos", "damas")
 #: 1.6.0 (`editorial.VERSAO_MINIMA_DO_XADREZ`): até um aparelho ter essa versão,
 #: ele não toma dia nenhum, e a fila do Quatro, do Pontinhos e das damas é a de
 #: antes (`tests/unitarios/test_adocao_nao_muda_a_fila.py`).
-JOGOS_EM_ADOCAO = ("quatro", "xadrez")
+#:
+#: ⚠️ **O gamão entrou em 08/12/2026** (T908 da spec 014, F-17), por ÚLTIMO, e a
+#: ordem importa: o `escolher_jogo` pergunta aos jogos novos nesta ordem, e um dia
+#: que caísse na janela de dois deles fica com o primeiro. Assim o gamão nunca
+#: toma um dia do Quatro nem do xadrez (ver `DESLOCAMENTO_DA_ADOCAO`). Desde a
+#: T052 (09/12/2026) o editorial tem os quatro tipos dele; um jogo da tupla sem
+#: tipo publicável ficaria em "não aparece" (`tem_publicacao_no_ar`).
+JOGOS_EM_ADOCAO = ("quatro", "xadrez", "gamao")
 
 #: Onde começa, na volta da regra dos dias (`adocao.dia_do_jogo_novo`), a janela
 #: de cada jogo em adoção.
@@ -139,7 +146,15 @@ JOGOS_EM_ADOCAO = ("quatro", "xadrez")
 #: A faixa forçada do `des` (`--forcar-jogo`, "1 em 1") ocupa a volta inteira, e
 #: por isso ela é de um jogo só (`rodar_job_local.frequencias_forcadas`): com
 #: dois jogos em "1 em 1", o primeiro do dicionário levaria todo dia.
-DESLOCAMENTO_DA_ADOCAO = {"quatro": 0.0, "xadrez": 0.5}
+#:
+#: ⚠️ **O gamão em 2/3 (T908 da spec 014).** O deslocamento `d` põe a janela de
+#: um jogo em `[1 - d, 1 - d + 1/N)` da volta: a do gamão começa em 1/3, logo
+#: depois do maior pedaço do Quatro. Com três jogos de até 1/3 cada, as janelas
+#: não cabem sem se tocar: na faixa de 1 em 6 a do gamão (`[1/3; 1/2)`) não toca
+#: nenhuma outra, em nenhuma faixa delas; nas faixas maiores ela invade o começo da
+#: do xadrez, e esse dia fica com o xadrez, que vem antes na tupla. O gamão só
+#: perde dias; o Quatro e o xadrez nunca perdem um dia para ele.
+DESLOCAMENTO_DA_ADOCAO = {"quatro": 0.0, "xadrez": 0.5, "gamao": 2 / 3}
 
 #: Os quatro mascotes, na ordem da escada de dificuldade.
 PERSONAGENS = ("cacau", "pita", "tex", "magno")
@@ -343,10 +358,28 @@ class Candidato:
     #: de erro esconderia a mensagem.
     estado_inicial: Any = field(default=None, compare=False, repr=False)
 
+    #: ⚠️ **Só no gamão** (T052 da spec 014): a régua que a CALIBRAÇÃO já mediu
+    #: na sequência publicada, `(personagem, execuções, acertos)` para a Cacau, a
+    #: Pita e o Tex. No gamão a dificuldade se escolhe antes (a sequência de dados
+    #: publicada, §8zzzz105), e o `__main__` grava estas linhas em vez de medir de
+    #: novo. `None` nos outros jogos, que seguem pela `regua.medir_candidato`.
+    regua_da_calibracao: tuple[tuple[str, int, int], ...] | None = field(default=None, compare=False)
+
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 1. As tres escolhas do dia
 # ═══════════════════════════════════════════════════════════════════════════
+
+
+def tem_publicacao_no_ar(co_jogo: str) -> bool:
+    """[co_jogo] tem ao menos um tipo publicável no editorial?
+
+    É a pergunta que vem antes de medir a adoção de um jogo de `JOGOS_EM_ADOCAO`
+    (T908 da spec 014): um jogo que entrou na tupla antes do editorial dele (o
+    gamão entre a T908 e a T052) não tem versão mínima nem desafio a gerar, e fica
+    em "não aparece", com uma linha no log, em vez de derrubar a execução inteira.
+    """
+    return any(editorial_mod.EDITORIAL.get(co_tipo) for co_tipo in tipos_do_jogo(co_jogo))
 
 
 def versao_minima_do_jogo(co_jogo: str) -> str:
@@ -835,7 +868,7 @@ TENTATIVAS_POR_JOGO = {
     # candidato (60 por dia) e o numero do Pontinhos: no pior dia, ~4 min.
     "xadrez": 20,
     # ⚠️ O gamao (spec 014, T052): uma tentativa e uma POSICAO inteira
-    # calibrada (`calibrar_desafio_gamao.calibrar`, a busca da sequencia boa da
+    # calibrada (`calibracao_gamao.calibrar`, a busca da sequencia boa da
     # §8zzzz105), de 1 a 56 s, e 68 de 72 posicoes reais fecharam na conferencia
     # de 09/12/2026. Seis por candidato deixam a chance de um candidato faltar
     # abaixo de 1 em 100 mil, a ~1 min no pior caso.
@@ -1384,6 +1417,30 @@ def gerar_candidatos(
     co_personagem = escolher_personagem(
         dt_dia, possiveis=personagens_possiveis, evitar=vizinhos.personagens
     )
+
+    # ── ⚠️ O GAMÃO TEM CAMINHO PRÓPRIO (T052 da spec 014) ────────────────────
+    #
+    # Os dados decidem metade da partida, e o desafio publicado é uma SEQUÊNCIA
+    # de dados fixa: a dificuldade não se mede depois, ela se escolhe antes,
+    # buscando a sequência em que o Tex cumpre e a Cacau quase nunca (§8zzzz105).
+    # Nada do laço abaixo serve a ele (autoplay, solucionador, prova do erro do
+    # adversário), e o módulo próprio faz posição, calibração e gabarito. O tipo,
+    # o personagem (sem repetir o da véspera, nunca o Magno pelo editorial) e as
+    # tentativas continuam sendo escolhidos aqui, como nos outros jogos.
+    if co_jogo == "gamao":
+        from job import gerador_gamao
+
+        return gerador_gamao.candidatos_do_gamao(
+            dt_dia,
+            receita=receita,
+            co_personagem=co_personagem,
+            quantos=quantos,
+            tentativas_por_candidato=(
+                tentativas_por_candidato
+                if tentativas_por_candidato is not None
+                else TENTATIVAS_POR_JOGO["gamao"]
+            ),
+        )
 
     # ⚠️ **O acervo da variante, se ela tiver um; senao, o da receita.**
     # ⛔ `is None`, e nao `or`: com `or`, uma lista vazia passada por engano
@@ -2159,6 +2216,12 @@ def versao_do_motor_de(co_jogo: str) -> str:
         # o `rust_X` do app (T082 da spec 012): e ele que a `tb904_motor`
         # decifra pela lista de arquivos (`job/motor.py`).
         return contrato_xadrez.versao_do_motor_no_espelho()
+    if co_jogo == "gamao":
+        # O carimbo do espelho (`gamao-rust-<sha>`), como o do xadrez (T908 da
+        # spec 014), e não o `rust_X` do app.
+        from motores.gamao import contrato_gamao
+
+        return contrato_gamao.versao_do_motor_no_espelho()
     raise SemCandidato(
         f"o jogo {co_jogo!r} nao esta no rodizio e nao tem versao de motor a "
         f"carimbar. Os do rodizio sao {JOGOS_DO_RODIZIO}."
