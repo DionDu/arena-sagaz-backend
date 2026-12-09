@@ -1,0 +1,735 @@
+{
+ "de_documento": "O que o ingestor da origin/main faz com os corpos da 1.6.1 (spec 014, T911). GERADO por scripts/fotografar_ingestor_da_main.py - nao edite a mao.",
+ "commit_da_main": "b39fff996",
+ "corpos": {
+  "pontinhos": {
+   "gravou": true,
+   "comandos": [
+    {
+     "sql": "INSERT INTO partida.tb001_partida (id_partida, co_evento, co_jogo, co_variante, co_modo, id_usuario, id_usuario_j2, co_dificuldade, nu_placar_j1, nu_placar_j2, ic_pontua, co_status, co_lote_migracao, dh_inicio, dh_fim, nu_offset_minuto_j1, nu_offset_minuto_j2, qt_usos_poder, co_resultado) VALUES (:id_partida, :co_evento, :co_jogo, :co_variante, :co_modo, :id_usuario, :id_usuario_j2, :co_dificuldade, :nu_placar_j1, :nu_placar_j2, :ic_pontua, :co_status, :co_lote_migracao, :dh_inicio, :dh_fim, :nu_offset_minuto_j1, :nu_offset_minuto_j2, :qt_usos_poder, :co_resultado) ON CONFLICT (co_evento) DO UPDATE SET co_status = EXCLUDED.co_status, dh_fim = EXCLUDED.dh_fim, nu_placar_j1 = EXCLUDED.nu_placar_j1, nu_placar_j2 = EXCLUDED.nu_placar_j2, qt_usos_poder = EXCLUDED.qt_usos_poder, co_resultado = EXCLUDED.co_resultado WHERE partida.tb001_partida.co_status = 'em_andamento' RETURNING id_partida, (xmax = 0) AS ic_inserida",
+     "parametros": {
+      "co_dificuldade": "normal",
+      "co_evento": "ev-1-6-1-pontinhos",
+      "co_jogo": "pontinhos",
+      "co_lote_migracao": null,
+      "co_modo": "vs_cpu",
+      "co_resultado": "venceu_j1",
+      "co_status": "concluida",
+      "co_variante": "4x3",
+      "dh_fim": "2026-12-08 14:06:00+00:00",
+      "dh_inicio": "2026-12-08 14:00:00+00:00",
+      "ic_pontua": true,
+      "id_partida": "0000762d4579-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "id_usuario_j2": null,
+      "nu_offset_minuto_j1": -180,
+      "nu_offset_minuto_j2": null,
+      "nu_placar_j1": 1,
+      "nu_placar_j2": 0,
+      "qt_usos_poder": 1
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": null,
+      "dh_cancelamento": null,
+      "dh_jogada": "2026-12-08 14:00:05+00:00",
+      "ic_cancelada": false,
+      "id_jogada": "0000762d4579-0000-4000-8000-000000000002",
+      "id_partida": "0000762d4579-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": 1,
+      "nu_ordem": 1,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 4100,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_pontinhos.tb002_jogada (id_jogada, co_jogador, co_aresta, nu_caixas_fechadas, nu_acao, nu_situacao, ar_probabilidade_cnn, ar_score_busca, nu_profundidade, js_extra) VALUES (:id_jogada, :co_jogador, :co_aresta, :nu_caixas, :nu_acao, :nu_situacao, :ar_prob, :ar_score, :nu_prof, :js_extra)",
+     "parametros": {
+      "ar_prob": null,
+      "ar_score": null,
+      "co_aresta": "H_0_1",
+      "co_jogador": -1,
+      "id_jogada": "0000762d4579-0000-4000-8000-000000000002",
+      "js_extra": null,
+      "nu_acao": null,
+      "nu_caixas": 1,
+      "nu_prof": null,
+      "nu_situacao": null
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": "voltar_jogada",
+      "dh_cancelamento": "2026-12-08 14:00:12+00:00",
+      "dh_jogada": "2026-12-08 14:00:09+00:00",
+      "ic_cancelada": true,
+      "id_jogada": "0000762d4579-0000-4000-8000-000000000003",
+      "id_partida": "0000762d4579-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": null,
+      "nu_ordem": 2,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 2900,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_pontinhos.tb002_jogada (id_jogada, co_jogador, co_aresta, nu_caixas_fechadas, nu_acao, nu_situacao, ar_probabilidade_cnn, ar_score_busca, nu_profundidade, js_extra) VALUES (:id_jogada, :co_jogador, :co_aresta, :nu_caixas, :nu_acao, :nu_situacao, :ar_prob, :ar_score, :nu_prof, :js_extra)",
+     "parametros": {
+      "ar_prob": null,
+      "ar_score": null,
+      "co_aresta": "H_0_1",
+      "co_jogador": -1,
+      "id_jogada": "0000762d4579-0000-4000-8000-000000000003",
+      "js_extra": null,
+      "nu_acao": null,
+      "nu_caixas": 1,
+      "nu_prof": null,
+      "nu_situacao": null
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "0000762d4579-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 213,
+      "nu_xp": 30
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "0000762d4579-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 262,
+      "nu_xp": 10
+     }
+    },
+    {
+     "sql": "INSERT INTO progressao.tb001_progressao_usuario AS prog (id_progressao, id_usuario, nu_xp_total, nu_partidas, nu_vitorias, nu_derrotas, nu_empates, dt_ultimo_dia_jogado, dh_atualizacao) VALUES (gen_random_uuid(), :id_usuario, :xp, 1, :vit, :der, :emp, :dia, now()) ON CONFLICT (id_usuario) DO UPDATE SET nu_xp_total = prog.nu_xp_total + EXCLUDED.nu_xp_total, nu_partidas = prog.nu_partidas + 1, nu_vitorias = prog.nu_vitorias + EXCLUDED.nu_vitorias, nu_derrotas = prog.nu_derrotas + EXCLUDED.nu_derrotas, nu_empates = prog.nu_empates + EXCLUDED.nu_empates, -- GREATEST ignora NULL: nunca regride a última data jogada. dt_ultimo_dia_jogado = GREATEST( prog.dt_ultimo_dia_jogado, EXCLUDED.dt_ultimo_dia_jogado), dh_atualizacao = now()",
+     "parametros": {
+      "der": 0,
+      "dia": "2026-12-08",
+      "emp": 0,
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "vit": 1,
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "velha": {
+   "gravou": true,
+   "comandos": [
+    {
+     "sql": "INSERT INTO partida.tb001_partida (id_partida, co_evento, co_jogo, co_variante, co_modo, id_usuario, id_usuario_j2, co_dificuldade, nu_placar_j1, nu_placar_j2, ic_pontua, co_status, co_lote_migracao, dh_inicio, dh_fim, nu_offset_minuto_j1, nu_offset_minuto_j2, qt_usos_poder, co_resultado) VALUES (:id_partida, :co_evento, :co_jogo, :co_variante, :co_modo, :id_usuario, :id_usuario_j2, :co_dificuldade, :nu_placar_j1, :nu_placar_j2, :ic_pontua, :co_status, :co_lote_migracao, :dh_inicio, :dh_fim, :nu_offset_minuto_j1, :nu_offset_minuto_j2, :qt_usos_poder, :co_resultado) ON CONFLICT (co_evento) DO UPDATE SET co_status = EXCLUDED.co_status, dh_fim = EXCLUDED.dh_fim, nu_placar_j1 = EXCLUDED.nu_placar_j1, nu_placar_j2 = EXCLUDED.nu_placar_j2, qt_usos_poder = EXCLUDED.qt_usos_poder, co_resultado = EXCLUDED.co_resultado WHERE partida.tb001_partida.co_status = 'em_andamento' RETURNING id_partida, (xmax = 0) AS ic_inserida",
+     "parametros": {
+      "co_dificuldade": "normal",
+      "co_evento": "ev-1-6-1-velha",
+      "co_jogo": "velha",
+      "co_lote_migracao": null,
+      "co_modo": "vs_cpu",
+      "co_resultado": "venceu_j1",
+      "co_status": "concluida",
+      "co_variante": "3x3",
+      "dh_fim": "2026-12-08 14:06:00+00:00",
+      "dh_inicio": "2026-12-08 14:00:00+00:00",
+      "ic_pontua": true,
+      "id_partida": "00006a146766-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "id_usuario_j2": null,
+      "nu_offset_minuto_j1": -180,
+      "nu_offset_minuto_j2": null,
+      "nu_placar_j1": 1,
+      "nu_placar_j2": 0,
+      "qt_usos_poder": 1
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": null,
+      "dh_cancelamento": null,
+      "dh_jogada": "2026-12-08 14:00:05+00:00",
+      "ic_cancelada": false,
+      "id_jogada": "00006a146766-0000-4000-8000-000000000002",
+      "id_partida": "00006a146766-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": 1,
+      "nu_ordem": 1,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 4100,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_velha.tb002_jogada (id_jogada, co_jogador, co_celula, ic_otimo, nu_acao, js_extra) VALUES (:id_jogada, :co_jogador, :co_celula, :ic_otimo, :nu_acao, :js_extra)",
+     "parametros": {
+      "co_celula": "C_2_2",
+      "co_jogador": 1,
+      "ic_otimo": true,
+      "id_jogada": "00006a146766-0000-4000-8000-000000000002",
+      "js_extra": null,
+      "nu_acao": null
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": "voltar_jogada",
+      "dh_cancelamento": "2026-12-08 14:00:12+00:00",
+      "dh_jogada": "2026-12-08 14:00:09+00:00",
+      "ic_cancelada": true,
+      "id_jogada": "00006a146766-0000-4000-8000-000000000003",
+      "id_partida": "00006a146766-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": null,
+      "nu_ordem": 2,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 2900,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_velha.tb002_jogada (id_jogada, co_jogador, co_celula, ic_otimo, nu_acao, js_extra) VALUES (:id_jogada, :co_jogador, :co_celula, :ic_otimo, :nu_acao, :js_extra)",
+     "parametros": {
+      "co_celula": "C_2_2",
+      "co_jogador": 1,
+      "ic_otimo": true,
+      "id_jogada": "00006a146766-0000-4000-8000-000000000003",
+      "js_extra": null,
+      "nu_acao": null
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "00006a146766-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 213,
+      "nu_xp": 30
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "00006a146766-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 262,
+      "nu_xp": 10
+     }
+    },
+    {
+     "sql": "INSERT INTO progressao.tb001_progressao_usuario AS prog (id_progressao, id_usuario, nu_xp_total, nu_partidas, nu_vitorias, nu_derrotas, nu_empates, dt_ultimo_dia_jogado, dh_atualizacao) VALUES (gen_random_uuid(), :id_usuario, :xp, 1, :vit, :der, :emp, :dia, now()) ON CONFLICT (id_usuario) DO UPDATE SET nu_xp_total = prog.nu_xp_total + EXCLUDED.nu_xp_total, nu_partidas = prog.nu_partidas + 1, nu_vitorias = prog.nu_vitorias + EXCLUDED.nu_vitorias, nu_derrotas = prog.nu_derrotas + EXCLUDED.nu_derrotas, nu_empates = prog.nu_empates + EXCLUDED.nu_empates, -- GREATEST ignora NULL: nunca regride a última data jogada. dt_ultimo_dia_jogado = GREATEST( prog.dt_ultimo_dia_jogado, EXCLUDED.dt_ultimo_dia_jogado), dh_atualizacao = now()",
+     "parametros": {
+      "der": 0,
+      "dia": "2026-12-08",
+      "emp": 0,
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "vit": 1,
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "damas": {
+   "gravou": true,
+   "comandos": [
+    {
+     "sql": "INSERT INTO partida.tb001_partida (id_partida, co_evento, co_jogo, co_variante, co_modo, id_usuario, id_usuario_j2, co_dificuldade, nu_placar_j1, nu_placar_j2, ic_pontua, co_status, co_lote_migracao, dh_inicio, dh_fim, nu_offset_minuto_j1, nu_offset_minuto_j2, qt_usos_poder, co_resultado) VALUES (:id_partida, :co_evento, :co_jogo, :co_variante, :co_modo, :id_usuario, :id_usuario_j2, :co_dificuldade, :nu_placar_j1, :nu_placar_j2, :ic_pontua, :co_status, :co_lote_migracao, :dh_inicio, :dh_fim, :nu_offset_minuto_j1, :nu_offset_minuto_j2, :qt_usos_poder, :co_resultado) ON CONFLICT (co_evento) DO UPDATE SET co_status = EXCLUDED.co_status, dh_fim = EXCLUDED.dh_fim, nu_placar_j1 = EXCLUDED.nu_placar_j1, nu_placar_j2 = EXCLUDED.nu_placar_j2, qt_usos_poder = EXCLUDED.qt_usos_poder, co_resultado = EXCLUDED.co_resultado WHERE partida.tb001_partida.co_status = 'em_andamento' RETURNING id_partida, (xmax = 0) AS ic_inserida",
+     "parametros": {
+      "co_dificuldade": "normal",
+      "co_evento": "ev-1-6-1-damas",
+      "co_jogo": "damas",
+      "co_lote_migracao": null,
+      "co_modo": "vs_cpu",
+      "co_resultado": "venceu_j1",
+      "co_status": "concluida",
+      "co_variante": "brasileira",
+      "dh_fim": "2026-12-08 14:06:00+00:00",
+      "dh_inicio": "2026-12-08 14:00:00+00:00",
+      "ic_pontua": true,
+      "id_partida": "0000dcef94e5-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "id_usuario_j2": null,
+      "nu_offset_minuto_j1": -180,
+      "nu_offset_minuto_j2": null,
+      "nu_placar_j1": 1,
+      "nu_placar_j2": 0,
+      "qt_usos_poder": 1
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_damas.tb001_partida (id_partida, co_versao_motor, co_versao_contrato, co_fen_inicial, co_cor_j1, nu_semente_partida, js_extra) VALUES (:id_partida, :co_versao_motor, :co_versao_contrato, :co_fen_inicial, :co_cor_j1, :nu_semente_partida, :js_extra)",
+     "parametros": {
+      "co_cor_j1": "branca",
+      "co_fen_inicial": "W:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12",
+      "co_versao_contrato": "1.0.0",
+      "co_versao_motor": "dart_1.0.0",
+      "id_partida": "0000dcef94e5-0000-4000-8000-000000000001",
+      "js_extra": null,
+      "nu_semente_partida": null
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": null,
+      "dh_cancelamento": null,
+      "dh_jogada": "2026-12-08 14:00:05+00:00",
+      "ic_cancelada": false,
+      "id_jogada": "0000dcef94e5-0000-4000-8000-000000000002",
+      "id_partida": "0000dcef94e5-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": 1,
+      "nu_ordem": 1,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 4100,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_damas.tb002_jogada (id_jogada, co_jogador, co_lance, co_fen_antes, qt_captura_pedra, qt_captura_dama, ic_promoveu, co_tipo_peca_inicio, qt_nos_visitados, nu_profundidade_atingida, nu_motivo_parada_busca, nu_tempo_busca_ms, nu_avaliacao_brancas, nu_semente, co_motor_busca, qt_consultas_base, qt_acertos_base, js_extra) VALUES (:id_jogada, :co_jogador, :co_lance, :co_fen_antes, :qt_captura_pedra, :qt_captura_dama, :ic_promoveu, :co_tipo_peca_inicio, :qt_nos_visitados, :nu_profundidade_atingida, :nu_motivo_parada_busca, :nu_tempo_busca_ms, :nu_avaliacao_brancas, :nu_semente, :co_motor_busca, :qt_consultas_base, :qt_acertos_base, :js_extra)",
+     "parametros": {
+      "co_fen_antes": "W:W21,22,K27,30:B4,K9,15",
+      "co_jogador": -1,
+      "co_lance": "18x9x2",
+      "co_motor_busca": null,
+      "co_tipo_peca_inicio": "pedra",
+      "ic_promoveu": true,
+      "id_jogada": "0000dcef94e5-0000-4000-8000-000000000002",
+      "js_extra": null,
+      "nu_avaliacao_brancas": -40,
+      "nu_motivo_parada_busca": 731,
+      "nu_profundidade_atingida": 9,
+      "nu_semente": 873421905,
+      "nu_tempo_busca_ms": 612,
+      "qt_acertos_base": null,
+      "qt_captura_dama": 1,
+      "qt_captura_pedra": 2,
+      "qt_consultas_base": null,
+      "qt_nos_visitados": 94812
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": "voltar_jogada",
+      "dh_cancelamento": "2026-12-08 14:00:12+00:00",
+      "dh_jogada": "2026-12-08 14:00:09+00:00",
+      "ic_cancelada": true,
+      "id_jogada": "0000dcef94e5-0000-4000-8000-000000000003",
+      "id_partida": "0000dcef94e5-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": null,
+      "nu_ordem": 2,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 2900,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_damas.tb002_jogada (id_jogada, co_jogador, co_lance, co_fen_antes, qt_captura_pedra, qt_captura_dama, ic_promoveu, co_tipo_peca_inicio, qt_nos_visitados, nu_profundidade_atingida, nu_motivo_parada_busca, nu_tempo_busca_ms, nu_avaliacao_brancas, nu_semente, co_motor_busca, qt_consultas_base, qt_acertos_base, js_extra) VALUES (:id_jogada, :co_jogador, :co_lance, :co_fen_antes, :qt_captura_pedra, :qt_captura_dama, :ic_promoveu, :co_tipo_peca_inicio, :qt_nos_visitados, :nu_profundidade_atingida, :nu_motivo_parada_busca, :nu_tempo_busca_ms, :nu_avaliacao_brancas, :nu_semente, :co_motor_busca, :qt_consultas_base, :qt_acertos_base, :js_extra)",
+     "parametros": {
+      "co_fen_antes": "W:W21,22,K27,30:B4,K9,15",
+      "co_jogador": -1,
+      "co_lance": "18x9x2",
+      "co_motor_busca": null,
+      "co_tipo_peca_inicio": "pedra",
+      "ic_promoveu": true,
+      "id_jogada": "0000dcef94e5-0000-4000-8000-000000000003",
+      "js_extra": null,
+      "nu_avaliacao_brancas": -40,
+      "nu_motivo_parada_busca": 731,
+      "nu_profundidade_atingida": 9,
+      "nu_semente": 873421905,
+      "nu_tempo_busca_ms": 612,
+      "qt_acertos_base": null,
+      "qt_captura_dama": 1,
+      "qt_captura_pedra": 2,
+      "qt_consultas_base": null,
+      "qt_nos_visitados": 94812
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "0000dcef94e5-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 213,
+      "nu_xp": 30
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "0000dcef94e5-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 262,
+      "nu_xp": 10
+     }
+    },
+    {
+     "sql": "INSERT INTO progressao.tb001_progressao_usuario AS prog (id_progressao, id_usuario, nu_xp_total, nu_partidas, nu_vitorias, nu_derrotas, nu_empates, dt_ultimo_dia_jogado, dh_atualizacao) VALUES (gen_random_uuid(), :id_usuario, :xp, 1, :vit, :der, :emp, :dia, now()) ON CONFLICT (id_usuario) DO UPDATE SET nu_xp_total = prog.nu_xp_total + EXCLUDED.nu_xp_total, nu_partidas = prog.nu_partidas + 1, nu_vitorias = prog.nu_vitorias + EXCLUDED.nu_vitorias, nu_derrotas = prog.nu_derrotas + EXCLUDED.nu_derrotas, nu_empates = prog.nu_empates + EXCLUDED.nu_empates, -- GREATEST ignora NULL: nunca regride a última data jogada. dt_ultimo_dia_jogado = GREATEST( prog.dt_ultimo_dia_jogado, EXCLUDED.dt_ultimo_dia_jogado), dh_atualizacao = now()",
+     "parametros": {
+      "der": 0,
+      "dia": "2026-12-08",
+      "emp": 0,
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "vit": 1,
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "quatro": {
+   "gravou": true,
+   "comandos": [
+    {
+     "sql": "INSERT INTO partida.tb001_partida (id_partida, co_evento, co_jogo, co_variante, co_modo, id_usuario, id_usuario_j2, co_dificuldade, nu_placar_j1, nu_placar_j2, ic_pontua, co_status, co_lote_migracao, dh_inicio, dh_fim, nu_offset_minuto_j1, nu_offset_minuto_j2, qt_usos_poder, co_resultado) VALUES (:id_partida, :co_evento, :co_jogo, :co_variante, :co_modo, :id_usuario, :id_usuario_j2, :co_dificuldade, :nu_placar_j1, :nu_placar_j2, :ic_pontua, :co_status, :co_lote_migracao, :dh_inicio, :dh_fim, :nu_offset_minuto_j1, :nu_offset_minuto_j2, :qt_usos_poder, :co_resultado) ON CONFLICT (co_evento) DO UPDATE SET co_status = EXCLUDED.co_status, dh_fim = EXCLUDED.dh_fim, nu_placar_j1 = EXCLUDED.nu_placar_j1, nu_placar_j2 = EXCLUDED.nu_placar_j2, qt_usos_poder = EXCLUDED.qt_usos_poder, co_resultado = EXCLUDED.co_resultado WHERE partida.tb001_partida.co_status = 'em_andamento' RETURNING id_partida, (xmax = 0) AS ic_inserida",
+     "parametros": {
+      "co_dificuldade": "normal",
+      "co_evento": "ev-1-6-1-quatro",
+      "co_jogo": "quatro",
+      "co_lote_migracao": null,
+      "co_modo": "vs_cpu",
+      "co_resultado": "venceu_j1",
+      "co_status": "concluida",
+      "co_variante": "classico",
+      "dh_fim": "2026-12-08 14:06:00+00:00",
+      "dh_inicio": "2026-12-08 14:00:00+00:00",
+      "ic_pontua": true,
+      "id_partida": "000050e8272f-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "id_usuario_j2": null,
+      "nu_offset_minuto_j1": -180,
+      "nu_offset_minuto_j2": null,
+      "nu_placar_j1": 1,
+      "nu_placar_j2": 0,
+      "qt_usos_poder": 1
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_quatro.tb001_partida (id_partida, co_versao_motor, co_versao_contrato, co_lances_iniciais, nu_jogador_abertura, co_preferencia_abertura, nu_semente_partida, js_extra) VALUES (:id_partida, :co_versao_motor, :co_versao_contrato, :co_lances_iniciais, :nu_jogador_abertura, :co_preferencia_abertura, :nu_semente_partida, :js_extra)",
+     "parametros": {
+      "co_lances_iniciais": "",
+      "co_preferencia_abertura": "alternado",
+      "co_versao_contrato": "1.0.0",
+      "co_versao_motor": "dart_1.0.0",
+      "id_partida": "000050e8272f-0000-4000-8000-000000000001",
+      "js_extra": null,
+      "nu_jogador_abertura": -1,
+      "nu_semente_partida": 81234567
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": null,
+      "dh_cancelamento": null,
+      "dh_jogada": "2026-12-08 14:00:05+00:00",
+      "ic_cancelada": false,
+      "id_jogada": "000050e8272f-0000-4000-8000-000000000002",
+      "id_partida": "000050e8272f-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": 1,
+      "nu_ordem": 1,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 4100,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_quatro.tb002_jogada (id_jogada, co_jogador, nu_tipo_lance, nu_coluna, nu_acao, qt_nos_visitados, nu_profundidade_atingida, nu_motivo_parada_busca, nu_tempo_busca_ms, nu_avaliacao_j1, nu_semente, co_motor_busca, js_extra) VALUES (:id_jogada, :co_jogador, :nu_tipo_lance, :nu_coluna, :nu_acao, :qt_nos_visitados, :nu_profundidade_atingida, :nu_motivo_parada_busca, :nu_tempo_busca_ms, :nu_avaliacao_j1, :nu_semente, :co_motor_busca, :js_extra)",
+     "parametros": {
+      "co_jogador": -1,
+      "co_motor_busca": "dart",
+      "id_jogada": "000050e8272f-0000-4000-8000-000000000002",
+      "js_extra": null,
+      "nu_acao": 485,
+      "nu_avaliacao_j1": 0,
+      "nu_coluna": 4,
+      "nu_motivo_parada_busca": 835,
+      "nu_profundidade_atingida": 0,
+      "nu_semente": 4410293847,
+      "nu_tempo_busca_ms": 0,
+      "nu_tipo_lance": 390,
+      "qt_nos_visitados": 1
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": "voltar_jogada",
+      "dh_cancelamento": "2026-12-08 14:00:12+00:00",
+      "dh_jogada": "2026-12-08 14:00:09+00:00",
+      "ic_cancelada": true,
+      "id_jogada": "000050e8272f-0000-4000-8000-000000000003",
+      "id_partida": "000050e8272f-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": null,
+      "nu_ordem": 2,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 2900,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_quatro.tb002_jogada (id_jogada, co_jogador, nu_tipo_lance, nu_coluna, nu_acao, qt_nos_visitados, nu_profundidade_atingida, nu_motivo_parada_busca, nu_tempo_busca_ms, nu_avaliacao_j1, nu_semente, co_motor_busca, js_extra) VALUES (:id_jogada, :co_jogador, :nu_tipo_lance, :nu_coluna, :nu_acao, :qt_nos_visitados, :nu_profundidade_atingida, :nu_motivo_parada_busca, :nu_tempo_busca_ms, :nu_avaliacao_j1, :nu_semente, :co_motor_busca, :js_extra)",
+     "parametros": {
+      "co_jogador": -1,
+      "co_motor_busca": "dart",
+      "id_jogada": "000050e8272f-0000-4000-8000-000000000003",
+      "js_extra": null,
+      "nu_acao": 485,
+      "nu_avaliacao_j1": 0,
+      "nu_coluna": 4,
+      "nu_motivo_parada_busca": 835,
+      "nu_profundidade_atingida": 0,
+      "nu_semente": 4410293847,
+      "nu_tempo_busca_ms": 0,
+      "nu_tipo_lance": 390,
+      "qt_nos_visitados": 1
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "000050e8272f-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 213,
+      "nu_xp": 30
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "000050e8272f-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 262,
+      "nu_xp": 10
+     }
+    },
+    {
+     "sql": "INSERT INTO progressao.tb001_progressao_usuario AS prog (id_progressao, id_usuario, nu_xp_total, nu_partidas, nu_vitorias, nu_derrotas, nu_empates, dt_ultimo_dia_jogado, dh_atualizacao) VALUES (gen_random_uuid(), :id_usuario, :xp, 1, :vit, :der, :emp, :dia, now()) ON CONFLICT (id_usuario) DO UPDATE SET nu_xp_total = prog.nu_xp_total + EXCLUDED.nu_xp_total, nu_partidas = prog.nu_partidas + 1, nu_vitorias = prog.nu_vitorias + EXCLUDED.nu_vitorias, nu_derrotas = prog.nu_derrotas + EXCLUDED.nu_derrotas, nu_empates = prog.nu_empates + EXCLUDED.nu_empates, -- GREATEST ignora NULL: nunca regride a última data jogada. dt_ultimo_dia_jogado = GREATEST( prog.dt_ultimo_dia_jogado, EXCLUDED.dt_ultimo_dia_jogado), dh_atualizacao = now()",
+     "parametros": {
+      "der": 0,
+      "dia": "2026-12-08",
+      "emp": 0,
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "vit": 1,
+      "xp": 40
+     }
+    }
+   ]
+  },
+  "xadrez": {
+   "gravou": true,
+   "comandos": [
+    {
+     "sql": "INSERT INTO partida.tb001_partida (id_partida, co_evento, co_jogo, co_variante, co_modo, id_usuario, id_usuario_j2, co_dificuldade, nu_placar_j1, nu_placar_j2, ic_pontua, co_status, co_lote_migracao, dh_inicio, dh_fim, nu_offset_minuto_j1, nu_offset_minuto_j2, qt_usos_poder, co_resultado) VALUES (:id_partida, :co_evento, :co_jogo, :co_variante, :co_modo, :id_usuario, :id_usuario_j2, :co_dificuldade, :nu_placar_j1, :nu_placar_j2, :ic_pontua, :co_status, :co_lote_migracao, :dh_inicio, :dh_fim, :nu_offset_minuto_j1, :nu_offset_minuto_j2, :qt_usos_poder, :co_resultado) ON CONFLICT (co_evento) DO UPDATE SET co_status = EXCLUDED.co_status, dh_fim = EXCLUDED.dh_fim, nu_placar_j1 = EXCLUDED.nu_placar_j1, nu_placar_j2 = EXCLUDED.nu_placar_j2, qt_usos_poder = EXCLUDED.qt_usos_poder, co_resultado = EXCLUDED.co_resultado WHERE partida.tb001_partida.co_status = 'em_andamento' RETURNING id_partida, (xmax = 0) AS ic_inserida",
+     "parametros": {
+      "co_dificuldade": "normal",
+      "co_evento": "ev-1-6-1-xadrez",
+      "co_jogo": "xadrez",
+      "co_lote_migracao": null,
+      "co_modo": "vs_cpu",
+      "co_resultado": "venceu_j1",
+      "co_status": "concluida",
+      "co_variante": "tradicional",
+      "dh_fim": "2026-12-08 14:06:00+00:00",
+      "dh_inicio": "2026-12-08 14:00:00+00:00",
+      "ic_pontua": true,
+      "id_partida": "0000b98aab58-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "id_usuario_j2": null,
+      "nu_offset_minuto_j1": -180,
+      "nu_offset_minuto_j2": null,
+      "nu_placar_j1": 1,
+      "nu_placar_j2": 0,
+      "qt_usos_poder": 1
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_xadrez.tb001_partida (id_partida, co_versao_motor, co_versao_contrato, nu_inicio, co_fen_inicial, co_cor_j1, nu_motivo_fim, nu_semente_partida, js_extra) VALUES (:id_partida, :co_versao_motor, :co_versao_contrato, :nu_inicio, :co_fen_inicial, :co_cor_j1, :nu_motivo_fim, :nu_semente_partida, :js_extra)",
+     "parametros": {
+      "co_cor_j1": "preta",
+      "co_fen_inicial": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "co_versao_contrato": "1.5.0",
+      "co_versao_motor": "rust_0.10.0",
+      "id_partida": "0000b98aab58-0000-4000-8000-000000000001",
+      "js_extra": null,
+      "nu_inicio": 460,
+      "nu_motivo_fim": 445,
+      "nu_semente_partida": -123456789
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_xadrez.tb003_recusa (id_recusa, id_partida, nu_ordem, nu_sequencia, co_casa_origem, co_casa_destino, nu_regra, dh_recusa) VALUES (:id_recusa, :id_partida, :nu_ordem, :nu_sequencia, :co_casa_origem, :co_casa_destino, :nu_regra, :dh_recusa) ON CONFLICT (id_partida, nu_ordem, nu_sequencia) DO NOTHING",
+     "parametros": {
+      "co_casa_destino": "g1",
+      "co_casa_origem": "e1",
+      "dh_recusa": "2026-11-19 12:00:00+00:00",
+      "id_partida": "0000b98aab58-0000-4000-8000-000000000001",
+      "id_recusa": "<uuid4>",
+      "nu_ordem": 7,
+      "nu_regra": 271,
+      "nu_sequencia": 1
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_xadrez.tb003_recusa (id_recusa, id_partida, nu_ordem, nu_sequencia, co_casa_origem, co_casa_destino, nu_regra, dh_recusa) VALUES (:id_recusa, :id_partida, :nu_ordem, :nu_sequencia, :co_casa_origem, :co_casa_destino, :nu_regra, :dh_recusa) ON CONFLICT (id_partida, nu_ordem, nu_sequencia) DO NOTHING",
+     "parametros": {
+      "co_casa_destino": null,
+      "co_casa_origem": "c8",
+      "dh_recusa": "2026-11-19 12:01:00+00:00",
+      "id_partida": "0000b98aab58-0000-4000-8000-000000000001",
+      "id_recusa": "<uuid4>",
+      "nu_ordem": 9,
+      "nu_regra": 438,
+      "nu_sequencia": 1
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": null,
+      "dh_cancelamento": null,
+      "dh_jogada": "2026-12-08 14:00:05+00:00",
+      "ic_cancelada": false,
+      "id_jogada": "0000b98aab58-0000-4000-8000-000000000002",
+      "id_partida": "0000b98aab58-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": 1,
+      "nu_ordem": 1,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 4100,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_xadrez.tb002_jogada (id_jogada, co_jogador, co_lance, co_fen_antes, co_peca_movida, co_peca_comida, co_promocao, co_lance_especial, ic_xeque, nu_acao, qt_nos_visitados, nu_profundidade_atingida, nu_motivo_parada_busca, nu_tempo_busca_ms, nu_avaliacao_brancas, nu_semente, co_motor_busca, js_extra) VALUES (:id_jogada, :co_jogador, :co_lance, :co_fen_antes, :co_peca_movida, :co_peca_comida, :co_promocao, :co_lance_especial, :ic_xeque, :nu_acao, :qt_nos_visitados, :nu_profundidade_atingida, :nu_motivo_parada_busca, :nu_tempo_busca_ms, :nu_avaliacao_brancas, :nu_semente, :co_motor_busca, :js_extra)",
+     "parametros": {
+      "co_fen_antes": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "co_jogador": -1,
+      "co_lance": "e7e5",
+      "co_lance_especial": null,
+      "co_motor_busca": "rust",
+      "co_peca_comida": null,
+      "co_peca_movida": "peao",
+      "co_promocao": null,
+      "ic_xeque": false,
+      "id_jogada": "0000b98aab58-0000-4000-8000-000000000002",
+      "js_extra": null,
+      "nu_acao": 191,
+      "nu_avaliacao_brancas": 35,
+      "nu_motivo_parada_busca": 731,
+      "nu_profundidade_atingida": 2,
+      "nu_semente": 1834471023,
+      "nu_tempo_busca_ms": 41,
+      "qt_nos_visitados": 18734
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb002_jogada (id_jogada, id_partida, nu_ordem, nu_jogador, dh_jogada, nu_timer_ms, nu_tempo_decisao_ms, nu_origem_decisao, nu_lance, ic_cancelada, co_poder, dh_cancelamento) VALUES (:id_jogada, :id_partida, :nu_ordem, :nu_jogador, :dh_jogada, :nu_timer_ms, :nu_tempo_decisao_ms, :nu_origem_decisao, :nu_lance, :ic_cancelada, :co_poder, :dh_cancelamento) ON CONFLICT DO NOTHING RETURNING id_jogada",
+     "parametros": {
+      "co_poder": "voltar_jogada",
+      "dh_cancelamento": "2026-12-08 14:00:12+00:00",
+      "dh_jogada": "2026-12-08 14:00:09+00:00",
+      "ic_cancelada": true,
+      "id_jogada": "0000b98aab58-0000-4000-8000-000000000003",
+      "id_partida": "0000b98aab58-0000-4000-8000-000000000001",
+      "nu_jogador": 1,
+      "nu_lance": null,
+      "nu_ordem": 2,
+      "nu_origem_decisao": 539,
+      "nu_tempo_decisao_ms": 2900,
+      "nu_timer_ms": null
+     }
+    },
+    {
+     "sql": "INSERT INTO jogo_xadrez.tb002_jogada (id_jogada, co_jogador, co_lance, co_fen_antes, co_peca_movida, co_peca_comida, co_promocao, co_lance_especial, ic_xeque, nu_acao, qt_nos_visitados, nu_profundidade_atingida, nu_motivo_parada_busca, nu_tempo_busca_ms, nu_avaliacao_brancas, nu_semente, co_motor_busca, js_extra) VALUES (:id_jogada, :co_jogador, :co_lance, :co_fen_antes, :co_peca_movida, :co_peca_comida, :co_promocao, :co_lance_especial, :ic_xeque, :nu_acao, :qt_nos_visitados, :nu_profundidade_atingida, :nu_motivo_parada_busca, :nu_tempo_busca_ms, :nu_avaliacao_brancas, :nu_semente, :co_motor_busca, :js_extra)",
+     "parametros": {
+      "co_fen_antes": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "co_jogador": -1,
+      "co_lance": "e7e5",
+      "co_lance_especial": null,
+      "co_motor_busca": "rust",
+      "co_peca_comida": null,
+      "co_peca_movida": "peao",
+      "co_promocao": null,
+      "ic_xeque": false,
+      "id_jogada": "0000b98aab58-0000-4000-8000-000000000003",
+      "js_extra": null,
+      "nu_acao": 191,
+      "nu_avaliacao_brancas": 35,
+      "nu_motivo_parada_busca": 731,
+      "nu_profundidade_atingida": 2,
+      "nu_semente": 1834471023,
+      "nu_tempo_busca_ms": 41,
+      "qt_nos_visitados": 18734
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "0000b98aab58-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 213,
+      "nu_xp": 30
+     }
+    },
+    {
+     "sql": "INSERT INTO partida.tb003_xp_partida (id_xp_partida, id_partida, id_usuario, nu_tipo_xp, nu_xp, co_referencia, dh_registro) VALUES (gen_random_uuid(), :id_partida, :id_usuario, :nu_tipo_xp, :nu_xp, :co_referencia, now())",
+     "parametros": {
+      "co_referencia": null,
+      "id_partida": "0000b98aab58-0000-4000-8000-000000000001",
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "nu_tipo_xp": 262,
+      "nu_xp": 10
+     }
+    },
+    {
+     "sql": "INSERT INTO progressao.tb001_progressao_usuario AS prog (id_progressao, id_usuario, nu_xp_total, nu_partidas, nu_vitorias, nu_derrotas, nu_empates, dt_ultimo_dia_jogado, dh_atualizacao) VALUES (gen_random_uuid(), :id_usuario, :xp, 1, :vit, :der, :emp, :dia, now()) ON CONFLICT (id_usuario) DO UPDATE SET nu_xp_total = prog.nu_xp_total + EXCLUDED.nu_xp_total, nu_partidas = prog.nu_partidas + 1, nu_vitorias = prog.nu_vitorias + EXCLUDED.nu_vitorias, nu_derrotas = prog.nu_derrotas + EXCLUDED.nu_derrotas, nu_empates = prog.nu_empates + EXCLUDED.nu_empates, -- GREATEST ignora NULL: nunca regride a última data jogada. dt_ultimo_dia_jogado = GREATEST( prog.dt_ultimo_dia_jogado, EXCLUDED.dt_ultimo_dia_jogado), dh_atualizacao = now()",
+     "parametros": {
+      "der": 0,
+      "dia": "2026-12-08",
+      "emp": 0,
+      "id_usuario": "3fc7be86-c396-4167-ad30-8d7048521ad9",
+      "vit": 1,
+      "xp": 40
+     }
+    }
+   ]
+  }
+ },
+ "gamao_no_backend_da_main": {
+  "gravou": true,
+  "tabelas_tocadas": [
+   "partida.tb001_partida",
+   "partida.tb002_jogada",
+   "partida.tb003_xp_partida",
+   "progressao.tb001_progressao_usuario"
+  ],
+  "avisos_de_extensao": [
+   "Extensao de partida desconhecida: 'gamao'. O evento foi ACEITO e a extensao ignorada (decisao V-5). Provavel app mais novo que este backend; falta o ingestor deste jogo.",
+   "Extensao de jogada desconhecida: 'gamao'. O evento foi ACEITO e a extensao ignorada (decisao V-5). Provavel app mais novo que este backend; falta o ingestor deste jogo.",
+   "Extensao de jogada desconhecida: 'gamao'. O evento foi ACEITO e a extensao ignorada (decisao V-5). Provavel app mais novo que este backend; falta o ingestor deste jogo."
+  ]
+ }
+}

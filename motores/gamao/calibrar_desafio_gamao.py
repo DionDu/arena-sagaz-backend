@@ -143,7 +143,8 @@ class PosicaoDoDesafio:
 
     def js_posicao_inicial(self) -> dict[str, Any]:
         """A posição publicada (`contracts/desafio-gamao.md` §1)."""
-        posicao: dict[str, Any] = {"jogo": "gamao", "posicao": self.texto}
+        # O texto vai na chave `fen`, a que a API serve no `tabuleiro` (T911).
+        posicao: dict[str, Any] = {"jogo": "gamao", "fen": self.texto}
         if self.marcadas:
             posicao["marcadas"] = list(self.marcadas)
         return posicao

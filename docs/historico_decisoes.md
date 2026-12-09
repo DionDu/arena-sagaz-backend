@@ -21,6 +21,36 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-09 — A 1.6.1 e o gamão: o mesmo destino no ingestor, e a posição na chave `fen` (spec 014, T911)
+
+**Contexto.** A T048 pôs o ingestor do gamão em `api/sincronizacao/repositorio.py`,
+que é código publicado. A T911 tem de provar que a 1.6.1 (a versão em campo) não
+vê diferença nenhuma: nas partidas que ela sobe e no desafio que ela baixa.
+
+**Decisão 1: a prova do ingestor é diferencial.** `scripts/fotografar_ingestor_da_main.py`
+carrega o `repositorio.py` da `origin/main` pelo `git show`, passa por ele o corpo
+exato da 1.6.1 nos cinco jogos (`tests/unitarios/corpos_da_1_6_1.py`, montado como o
+`_montarPayload` da `main` do app) e grava cada comando SQL com os parâmetros em
+`tests/dados/ingestor_1_6_1_na_main.json`. `test_ingestor_1_6_1.py` exige que o
+ingestor desta branch execute os mesmos comandos, com os mesmos parâmetros e na mesma
+ordem. A fotografia guarda também a outra travessia: a partida de gamão de um app
+mais novo, no backend da `main`, é gravada sem o detalhe, com três avisos, e nunca é
+recusada. **Alternativa descartada:** conferir a forma do corpo, campo a campo. Isso
+provaria que o corpo é aceito, mas não que o destino dele é o mesmo.
+
+**Decisão 2 (um defeito achado): o texto da posição do gamão vai na chave `fen`.**
+A calibração gravava `{"jogo": "gamao", "posicao": texto}`, como dizia o contrato
+`desafio-gamao.md` §1. Mas a API, no formato `fen`, serve `js_posicao_inicial["fen"]`
+no `tabuleiro`. O desafio de gamão sairia com `tabuleiro` nulo, e a 1.6.1 recusa isso
+como `DesafioInvalido`. Aí o app não chega à tela de atualizar, o dia impedido não é
+gravado, e a chama cai num dia em que a pessoa não podia jogar. **O conserto ficou
+do lado não publicado:** a calibração, o juiz (`feitos_gamao.texto_da_posicao`), o
+gerador dos vetores do juiz (as duas cópias regeradas) e o medidor do app leem e
+escrevem `fen`. A API não mudou uma linha. **Alternativa descartada:** ensinar a
+`posicao_publicada` a ler `posicao` no gamão. Isso mexeria em código publicado para
+servir uma chave que só o gamão teria. A chave `fen` é a do xadrez, e o item 14 da
+folha de aval pediu o gamão "como o xadrez". Cadeado: `test_gamao_versao_antiga_1_6_1.py`.
+
 ## 2026-12-08 — A calibração do desafio do gamão: a máquina feita, as faixas sem fechar (spec 014, T051)
 
 **Contexto.** O desafio do gamão é calibrado pela taxa de acerto dos três

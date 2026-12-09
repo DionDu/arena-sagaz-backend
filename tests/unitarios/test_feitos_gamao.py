@@ -152,7 +152,7 @@ def test_a_forma_do_arquivo(documento):
         assert vetor["co_modalidade"] == MODALIDADE
         assert vetor["jogador"] == 1
         assert TIPOS_DO_GAMAO[vetor["co_tipo_desafio"]][0] == vetor["nu_tipo_desafio"]
-        assert vetor["js_posicao_inicial"]["posicao"].endswith("/1"), "o desafio começa na vez da pessoa"
+        assert vetor["js_posicao_inicial"]["fen"].endswith("/1"), "o desafio começa na vez da pessoa"
         janela = vetor["js_chegada"]["janela"]
         # A janela é sempre a das J jogadas da pessoa, J de 2 a 8 (RF-GAM-210).
         assert janela["tipo"] == "lances_do_jogador" and 2 <= janela["n"] <= 8
@@ -249,7 +249,7 @@ def test_as_fitas_tortas_sao_dado_invalido_e_nao_nao_cumpriu(documento):
 # ═══════════════════════════════════════════════════════════════════════════
 
 #: Uma posição de partida qualquer, com 2 pedras do adversário já fora.
-POSICAO = {"jogo": "gamao", "posicao": "0,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,2/1"}
+POSICAO = {"jogo": "gamao", "fen": "0,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2/0,0/0,2/1"}
 
 
 def _fatos(**valores) -> dict:
@@ -300,10 +300,13 @@ def test_a_vitoria_e_o_empate_vem_do_fim_do_motor():
 
 
 def test_posicao_sem_texto_ou_torta_e_recusada():
-    with pytest.raises(ValueError, match="posicao"):
+    with pytest.raises(ValueError, match="fen"):
         feitos_gamao.medir({"jogo": "gamao"}, [])
+    # A chave antiga, `posicao`, não vale mais (T911): a API só serve a `fen`.
+    with pytest.raises(ValueError, match="fen"):
+        feitos_gamao.medir({"jogo": "gamao", "posicao": "0,0/1"}, [])
     with pytest.raises(ValueError, match="4 blocos"):
-        feitos_gamao.medir({"posicao": "0,0/1"}, [])
+        feitos_gamao.medir({"fen": "0,0/1"}, [])
 
 
 def test_o_juiz_do_gamao_exige_a_semente(documento):
@@ -385,7 +388,7 @@ def test_o_gerador_reproduz_o_arquivo(documento, motor):
 #: sonda (de 5), 3: o triângulo 6 não é reta final lá.
 POSICAO_DA_RETA = {
     "jogo": "gamao",
-    "posicao": "1,0,2,0,2,3,3,2,2,0,0,0,0,0,0,0,0,0,0,-5,0,-5,0,-5/0,0/0,0/1",
+    "fen": "1,0,2,0,2,3,3,2,2,0,0,0,0,0,0,0,0,0,0,-5,0,-5,0,-5/0,0/0,0/1",
 }
 CHEGADA_TRANCAR_4 = {
     "versao": 1,

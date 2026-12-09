@@ -153,7 +153,7 @@ def jogar(
     """Os lances de uma partida a partir de [texto]: a pessoa dirigida à meta
     (enquanto ela não caiu) e o Tex do outro lado. Para no fim da partida ou
     depois de [vezes_da_pessoa] vezes da pessoa."""
-    posicao = {"posicao": texto, "marcadas": marcadas}
+    posicao = {"fen": texto, "marcadas": marcadas}
     lances: list[str] = []
     atual = texto
     marcadas_agora = list(marcadas or [])
@@ -206,7 +206,7 @@ def vetor(
     caso_obrigatorio: str | None = None,
 ) -> dict[str, Any]:
     """Um vetor: a fita com os fatos de cada vez e o veredito que o juiz dá."""
-    posicao: dict[str, Any] = {"jogo": "gamao", "posicao": texto}
+    posicao: dict[str, Any] = {"jogo": "gamao", "fen": texto}
     if marcadas:
         posicao["marcadas"] = marcadas
     chegada = _chegada(tipo, p, j)
@@ -258,7 +258,7 @@ def vetor(
 
 def _maximo_alcancado(motor, texto, marcadas, tipo, semente, lances) -> int:
     """O valor da medida do tipo ao fim de [lances]."""
-    posicao = {"posicao": texto, "marcadas": marcadas}
+    posicao = {"fen": texto, "marcadas": marcadas}
     passos = feitos_gamao.reproduzir(posicao, lances, nu_semente=semente, co_modalidade=MODALIDADE, motor=motor)
     return feitos_gamao.medir(posicao, passos)[MEDIDA_DO_TIPO[tipo]]
 
@@ -399,7 +399,7 @@ def vetores_dos_casos(motor: JogadorGamao) -> list[dict[str, Any]]:
     saida.append(
         vetor(
             motor, ident="vez-depois-do-fim", caso_obrigatorio="vez_depois_do_fim", tipo="gamao_comer", p=1,
-            j=4, texto=fim["js_posicao_inicial"]["posicao"], marcadas=None, semente=fim["nu_semente"],
+            j=4, texto=fim["js_posicao_inicial"]["fen"], marcadas=None, semente=fim["nu_semente"],
             lances=[e["lance"] for e in fim["lances"]] + [""],
             descricao="A fita continua depois do fim da partida: dado inválido.",
         )

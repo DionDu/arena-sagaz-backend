@@ -81,14 +81,19 @@ JOGADOR_DA_PESSOA = 1
 
 
 def texto_da_posicao(posicao: Mapping[str, Any]) -> str:
-    """O texto canônico da posição publicada, conferido (`posicao` existe).
+    """O texto canônico da posição publicada, conferido (a chave `fen` existe).
+
+    ⚠️ A chave é `fen`, como no xadrez, e não `posicao` (T911, 09/12/2026): o
+    formato do desafio é `fen`, e a API serve `js_posicao_inicial["fen"]` no
+    `tabuleiro`. A 1.6.1 em campo recusa `tabuleiro` nulo no formato `fen` como
+    `DesafioInvalido`, que não grava o dia impedido e derruba a chama.
 
     Raises:
-        ValueError: a posição publicada sem `posicao`. É defeito do DESAFIO.
+        ValueError: a posição publicada sem `fen`. É defeito do DESAFIO.
     """
-    texto = posicao.get("posicao")
+    texto = posicao.get("fen")
     if not isinstance(texto, str) or not texto:
-        raise ValueError("a posição publicada do gamão não tem `posicao`")
+        raise ValueError("a posição publicada do gamão não tem `fen` (o texto da posição)")
     return texto
 
 
