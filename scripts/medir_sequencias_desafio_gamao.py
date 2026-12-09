@@ -100,9 +100,9 @@ def _abrir_motor() -> None:
 
 
 def semente_das_escolhas(semente_dos_dados: int, repeticao: int) -> int:
-    """A semente das escolhas da [repeticao]-ésima tentativa: diferente da dos
-    dados e entre si, e dentro dos 31 bits que a fórmula da vez usa."""
-    return (semente_dos_dados * 7919 + (repeticao + 1) * 104729) & 0x7FFFFFFF
+    """A semente das escolhas da [repeticao]-ésima tentativa: a MESMA fórmula da
+    calibração (`semente_das_repeticoes`), para a medição e o job concordarem."""
+    return c.semente_das_repeticoes(semente_dos_dados, repeticao)
 
 
 def posicoes_do_tipo(motor: jg.JogadorGamao, tipo: str, quantas: int) -> list[c.PosicaoDoDesafio]:

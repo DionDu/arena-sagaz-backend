@@ -132,36 +132,55 @@ FAIXAS = {"cacau": [0, 350], "pita": [450, 750], "tex": [850, 1000]}
 REGRAS = {"j_minimo": 2, "j_maximo": 8}
 
 
-def _medicao(cacau: int, pita: int, tex: int, n: int = 20) -> c.Medicao:
-    """Uma medição sintética com os acertos dados (de [n])."""
-
-    def tentativas(acertos: int) -> tuple[c.Tentativa, ...]:
-        return tuple(c.Tentativa(i < acertos, (), 1) for i in range(n))
-
-    return c.Medicao(
-        c.Proposta(2, 4), tuple(range(1, n + 1)),
-        {"cacau": tentativas(cacau), "pita": tentativas(pita), "tex": tentativas(tex)},
-    )
+def _medicao(tex: bool, cacau: int | None = None, n: int = 20) -> c.MedicaoDaSequencia:
+    """Uma sequência medida sintética: o Tex cumpriu ou não, e a Cacau com
+    [cacau] acertos de [n] (sem repetições quando o Tex não cumpriu)."""
+    repeticoes = {} if cacau is None else {"cacau": tuple(c.Tentativa(i < cacau, (), 1) for i in range(n))}
+    return c.MedicaoDaSequencia(7, c.Tentativa(tex, (), 1), repeticoes)
 
 
 @pytest.mark.parametrize(
-    "acertos,veredito",
+    "tex,cacau,boa",
     [
-        ((7, 9, 17), c.CALIBRADO),
-        ((7, 15, 20), c.CALIBRADO),
-        ((8, 12, 18), c.FACIL_DEMAIS),
-        ((5, 16, 20), c.FACIL_DEMAIS),
-        ((3, 8, 18), c.DIFICIL_DEMAIS),
-        ((3, 12, 16), c.DIFICIL_DEMAIS),
-        ((14, 14, 13), c.AS_DUAS),
+        (True, 0, True),
+        (True, 7, True),     # 350: o teto da Cacau, incluído
+        (True, 8, False),    # 400: a Cacau acerta demais
+        (True, 20, False),
+        (False, None, False),  # o Tex não cumpre: nunca é boa
     ],
 )
-def test_a_apuracao_pelas_faixas(acertos, veredito):
-    assert c.apurar(_medicao(*acertos), FAIXAS) == veredito
+def test_a_sequencia_boa(tex, cacau, boa):
+    """§8zzzz105: o Tex cumpre e a Cacau acerta até 35% na mesma sequência."""
+    assert c.e_boa(_medicao(tex, cacau), FAIXAS) is boa
+
+
+def test_a_taxa_do_tex_e_tudo_ou_nada():
+    assert _medicao(True, 3).taxa_milesimos("tex") == 1000
+    assert _medicao(False).taxa_milesimos("tex") == 0
+    assert _medicao(True, 3).taxa_milesimos("cacau") == 150
+
+
+@pytest.mark.parametrize(
+    "tex_cumpriu,testadas,veredito",
+    [
+        (0, 60, c.DIFICIL_DEMAIS),
+        (14, 60, c.DIFICIL_DEMAIS),   # 233 milésimos: abaixo de 250
+        (15, 60, c.FACIL_DEMAIS),     # 250: o Tex cumpre bastante, a Cacau também
+        (60, 60, c.FACIL_DEMAIS),
+    ],
+)
+def test_sem_sequencia_boa_o_veredito_vem_do_tex(tex_cumpriu, testadas, veredito):
+    assert c.Busca(None, testadas, tex_cumpriu).veredito() == veredito
+
+
+def test_com_sequencia_boa_esta_calibrado():
+    assert c.Busca(_medicao(True, 2), 9, 3).veredito() == c.CALIBRADO
 
 
 def test_as_faixas_do_contrato_sao_as_da_spec():
-    """D-22: Cacau ≤ 35%, Pita de 45% a 75%, Tex ≥ 85%, em 20 sequências."""
+    """D-22: Cacau ≤ 35%, Pita de 45% a 75%, Tex ≥ 85%, e 20. Desde a §8zzzz105
+    os mesmos números têm o sentido novo: o teto da Cacau na sequência publicada,
+    o Tex cumprindo, a Pita só registrada, e 20 repetições na mesma sequência."""
     regras = cg.regras_do_desafio()
     assert regras["faixas_milesimos"] == FAIXAS and regras["sequencias"] == 20
     assert (regras["j_minimo"], regras["j_maximo"]) == (2, 8)
@@ -290,51 +309,83 @@ def test_a_semente_das_escolhas_muda_so_a_pessoa(motor):
     assert len(fitas) > 1, "a Cacau jogou igual em todas as repetições: a semente das escolhas não chegou"
 
 
-def test_a_calibracao_publica_uma_sequencia_do_tex_e_o_gabarito_cumpre(motor):
-    """Com faixas largas (tudo calibra na 1ª), a sequência publicada é uma das que
-    o Tex cumpriu, o gabarito é a partida dele, e o juiz o diz cumprido."""
+def test_a_calibracao_publica_uma_sequencia_boa_e_o_gabarito_cumpre(motor):
+    """Com o teto da Cacau largo (tudo o que o Tex cumpre é bom), a 1ª sequência
+    em que o Tex cumpre é a publicada, o gabarito é a partida dele, o juiz o diz
+    cumprido, e a régua tem as três taxas, com a Pita medida na publicada."""
     posicao = c.gerar_posicao(motor, tipo="gamao_comer", modalidade=MODALIDADE, semente=1)
     regras = {
-        "sequencias": 4, "maximo_de_ajustes": 3, "j_minimo": 2, "j_maximo": 8,
-        "faixas_milesimos": {"cacau": [0, 1000], "pita": [0, 1000], "tex": [1, 1000]},
+        "sequencias": 3, "maximo_de_ajustes": 3, "j_minimo": 2, "j_maximo": 8,
+        "faixas_milesimos": {"cacau": [0, 1000], "pita": [0, 1000], "tex": [850, 1000]},
     }
     r = c.calibrar(
-        motor, posicao, modalidade=MODALIDADE, adversario=NivelDeMotor.PITA, semente_da_receita=9, regras=regras
+        motor, posicao, modalidade=MODALIDADE, adversario=NivelDeMotor.PITA, semente_da_receita=9,
+        regras=regras, candidatas=6,
     )
     assert isinstance(r, c.Calibrado)
     assert r.proposta == c.Proposta(1, 5) and r.historico == ((c.Proposta(1, 5), c.CALIBRADO),)
-    cumpridas = [s for s, t in zip(r.medicao.sementes, r.medicao.tentativas["tex"]) if t.cumpriu]
-    assert r.nu_semente in cumpridas
+    # A publicada é a 1ª candidata em que o Tex cumpre.
+    candidatas = c.sementes_da_medicao(9, 6)
+    for s in candidatas:
+        tex = c.jogar_tentativa(
+            motor, posicao, r.proposta, modalidade=MODALIDADE, pessoa=NivelDeMotor.TEX,
+            adversario=NivelDeMotor.PITA, semente=s,
+        )
+        if tex.cumpriu:
+            assert r.nu_semente == s and r.gabarito == tex.lances
+            break
     julgamento = julgar_desafio(
         co_jogo="gamao", js_posicao_inicial=posicao.js_posicao_inicial(), js_chegada=r.js_chegada(),
         fita=[{"n": i + 1, "jogador": 1 if i % 2 == 0 else -1, "lance": l} for i, l in enumerate(r.gabarito)],
         co_modalidade=MODALIDADE, nu_semente=r.nu_semente,
     )
     assert julgamento.veredito == CUMPRIU and r.jogadas_do_gabarito == (len(r.gabarito) + 1) // 2
+    taxas = r.taxas_milesimos()
+    assert set(taxas) == {"cacau", "pita", "tex"} and taxas["tex"] == 1000 and r.execucoes == 3
+    assert len(r.medicao.repeticoes["pita"]) == len(r.medicao.repeticoes["cacau"]) == 3
     # A mesma receita, o mesmo desafio.
     de_novo = c.calibrar(
-        motor, posicao, modalidade=MODALIDADE, adversario=NivelDeMotor.PITA, semente_da_receita=9, regras=regras
+        motor, posicao, modalidade=MODALIDADE, adversario=NivelDeMotor.PITA, semente_da_receita=9,
+        regras=regras, candidatas=6,
     )
-    assert (de_novo.nu_semente, de_novo.gabarito) == (r.nu_semente, r.gabarito)
-    assert set(r.taxas_milesimos()) == {"cacau", "pita", "tex"}
+    assert (de_novo.nu_semente, de_novo.gabarito, de_novo.taxas_milesimos()) == (r.nu_semente, r.gabarito, taxas)
+
+
+def test_a_cacau_que_acerta_demais_reprova_a_sequencia(motor):
+    """Com o teto da Cacau em zero e uma meta fácil, a Cacau também cumpre: nenhuma
+    sequência é boa, o veredito é fácil demais, e o ajuste endurece a proposta
+    (sobe P) até descartar."""
+    posicao = c.gerar_posicao(motor, tipo="gamao_comer", modalidade=MODALIDADE, semente=1)
+    regras = {
+        "sequencias": 2, "maximo_de_ajustes": 1, "j_minimo": 2, "j_maximo": 8,
+        "faixas_milesimos": {"cacau": [0, 0], "pita": [0, 1000], "tex": [850, 1000]},
+    }
+    r = c.calibrar(
+        motor, posicao, modalidade=MODALIDADE, adversario=NivelDeMotor.CACAU, semente_da_receita=1,
+        regras=regras, candidatas=4,
+    )
+    assert isinstance(r, c.Descarte)
+    assert [p for p, _ in r.historico] == [c.Proposta(1, 5), c.Proposta(2, 5)]
+    assert r.historico[0][1] == c.FACIL_DEMAIS
+    assert "máximo de ajustes" in r.motivo
 
 
 def test_a_calibracao_ajusta_e_descarta(motor):
-    """Faixas impossíveis (o Tex acima de 100%): difícil demais em toda proposta,
-    o ajuste anda, e o máximo de ajustes descarta."""
+    """Uma faixa do Tex impossível (acima de 1000): nenhuma sequência é boa em
+    proposta nenhuma, cada busca dá um veredito de ajuste, e a calibração termina
+    em descarte (pelo máximo de ajustes ou por falta de ajuste possível)."""
     posicao = c.gerar_posicao(motor, tipo="gamao_comer", modalidade=MODALIDADE, semente=1)
     regras = {
         "sequencias": 2, "maximo_de_ajustes": 2, "j_minimo": 2, "j_maximo": 8,
         "faixas_milesimos": {"cacau": [0, 1000], "pita": [0, 1000], "tex": [1001, 1000]},
     }
     r = c.calibrar(
-        motor, posicao, modalidade=MODALIDADE, adversario=NivelDeMotor.CACAU, semente_da_receita=1, regras=regras
+        motor, posicao, modalidade=MODALIDADE, adversario=NivelDeMotor.CACAU, semente_da_receita=1,
+        regras=regras, candidatas=3,
     )
     assert isinstance(r, c.Descarte)
-    assert [v for _, v in r.historico] == [c.DIFICIL_DEMAIS] * 3
-    # P já está no piso (1): o ajuste sobe J.
-    assert [p for p, _ in r.historico] == [c.Proposta(1, 5), c.Proposta(1, 6), c.Proposta(1, 7)]
-    assert "máximo de ajustes" in r.motivo
+    assert "máximo de ajustes" in r.motivo or "sem ajuste" in r.motivo
+    assert all(v in (c.FACIL_DEMAIS, c.DIFICIL_DEMAIS) for _, v in r.historico)
 
 
 def test_o_magno_nunca_e_adversario(motor):

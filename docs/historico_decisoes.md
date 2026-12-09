@@ -21,6 +21,32 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-09 — O desafio do gamão calibrado pela sequência publicada (spec 014, §8zzzz105 do app)
+
+**Contexto.** A calibração da T051 media cada proposta em 20 sequências de dados
+diferentes, com faixas por personagem, e nada fechava (os três personagens acertam
+quase o mesmo na média). O dono observou que o desafio publicado tem uma sequência
+fixa, e a medição por sequência (`scripts/medir_sequencias_desafio_gamao.py`)
+mostrou que sequências em que o Tex cumpre e a Cacau quase não existem em quatro
+dos cinco tipos.
+
+**Decisão.** `motores/gamao/calibrar_desafio_gamao.py` passa a buscar a sequência
+boa: `buscar_sequencia` testa 60 candidatas na ordem sorteada pela semente da
+receita; em cada uma, `medir_sequencia` joga o Tex uma vez (ele não tem acaso no
+contrato) e, se ele cumpre, a Cacau 20 vezes na mesma sequência, variando só
+`semente_das_escolhas` (`semente_das_repeticoes`). `e_boa`: o Tex cumpre e a Cacau
+cabe na faixa dela. Publicada a 1ª boa, a Pita a repete para a régua. Sem boa,
+`Busca.veredito`: o Tex em menos de 25% das candidatas é difícil demais, senão
+fácil demais, e o `ajustar` de sempre. O `gamao_tirar` sai do rodízio (o código
+fica). **O contrato não mudou:** o motor Rust valida o bloco `desafio`, e mudar as
+chaves obrigaria a regerar os binários. Os campos ganham sentido novo (a faixa da
+Cacau é o teto dela; a do Tex, "cumpre"; a da Pita, referência; `sequencias`, as
+repetições). Nas posições reais, 68 de 72 calibrações fecharam, de 1 a 56 s cada.
+
+**Alternativas.** Mudar o motor (sem garantia de fechar), calibrar só pelo Tex
+(sem separar os personagens) e exigir a Pita no meio (quase nenhuma sequência
+sobraria). O registro completo está em `DECISOES-do-dono.md` §8zzzz105 do app.
+
 ## 2026-12-09 — A 1.6.1 e o gamão: o mesmo destino no ingestor, e a posição na chave `fen` (spec 014, T911)
 
 **Contexto.** A T048 pôs o ingestor do gamão em `api/sincronizacao/repositorio.py`,

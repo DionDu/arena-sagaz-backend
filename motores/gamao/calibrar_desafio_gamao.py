@@ -7,13 +7,21 @@ POR QUE O DESAFIO DO GAMÃO É CALIBRADO, E NÃO PROVADO
 
 Nos outros jogos o job PROVA que o desafio tem solução (um caminho que cumpre).
 No gamão os dados mudam tudo: uma meta impossível com uma sequência de roladas é
-trivial com outra. Então o desafio é **medido**: os três personagens jogam o lado
-da pessoa, dirigidos à meta, nas mesmas 20 sequências de dados, e a taxa de acerto
-de cada um diz se a proposta está na dificuldade certa (D-22):
+trivial com outra. Então o desafio é **medido**, e medido na sequência de dados
+que vai ao ar, porque ela é fixa para todos e em toda tentativa.
 
-    Cacau ≤ 35%   ·   Pita de 45% a 75%   ·   Tex ≥ 85%
+⚠️ **O critério é o da §8zzzz105 (09/12/2026), e não mais o da T051.** A T051
+media cada proposta em 20 sequências DIFERENTES, com as faixas por personagem, e
+nada calibrava: na média, o dado pesa mais que a habilidade, e os três acertam
+quase o mesmo. O dono decidiu escolher a SEQUÊNCIA em que jogar bem faz
+diferença:
 
-(as faixas e o número de sequências moram no bloco `desafio` do contrato).
+    o Tex cumpre   ·   a Cacau, repetindo a mesma sequência 20 vezes, acerta até 35%
+
+A Pita repete a sequência publicada para a régua, e a taxa dela é registrada sem
+ser exigida. O contrato não mudou (o motor valida o bloco `desafio`): a faixa da
+Cacau é o teto dela, a do Tex quer dizer "cumpre", e `sequencias` (20) é o número
+de repetições.
 
 ═══════════════════════════════════════════════════════════════════════════
 OS CINCO PASSOS
@@ -26,15 +34,16 @@ OS CINCO PASSOS
    posição serve é a medição, que joga pelo motor.
 2. A proposta inicial (tipo, P, J) sai da posição ([PosicaoDoDesafio]) e do
    contrato (J no meio da faixa).
-3. [medir_proposta]: as 60 partidas. A pessoa (o personagem que se mede) joga pela
-   busca dirigida à meta, e o adversário do dia joga para vencer, os dois com a
-   semente da vez derivada da semente de dados. Cada partida para ao cumprir, ao
-   fim da partida, ou depois das J vezes da pessoa.
-4. [apurar] e [ajustar]: fácil demais sobe P (ou desce J); difícil demais o
-   contrário; as duas coisas descartam. As 60 rodam de novo a cada ajuste, e
-   depois do máximo de ajustes do contrato a proposta é descartada.
-5. [calibrar] escolhe a sequência publicada entre as que o Tex cumpriu, sorteada
-   pela semente da receita, e a partida dele nela é o GABARITO (RF-GAM-222).
+3. [medir_sequencia]: numa sequência de dados, o Tex uma vez (ele não tem acaso no
+   contrato: cumpre sempre ou nunca) e, se ele cumpriu, a Cacau repetindo a mesma
+   sequência, variando só as escolhas dela. A pessoa simulada joga pela busca
+   dirigida à meta, e o adversário do dia joga para vencer.
+4. [buscar_sequencia] testa as sequências candidatas (sorteadas pela semente da
+   receita) até a 1ª boa ([e_boa]). Sem nenhuma, [ajustar]: o Tex quase nunca
+   cumpre é difícil demais (desce P ou sobe J); o Tex cumpre e a Cacau também é
+   fácil demais (sobe P ou desce J). Depois do máximo de ajustes, descarta.
+5. [calibrar] publica a sequência boa: a Pita a repete para a régua, e a partida
+   do Tex nela é o GABARITO (RF-GAM-222).
 
 ⚠️ Nada aqui grava no banco nem conhece o job: é a camada de motores. Quem chama
 (as receitas, T052) grava o [Calibrado] e trata o [Descarte].
@@ -74,7 +83,6 @@ ALCANCE = 12
 CALIBRADO = "calibrado"
 FACIL_DEMAIS = "facil_demais"
 DIFICIL_DEMAIS = "dificil_demais"
-AS_DUAS = "as_duas"
 
 
 def semente_da_vez(semente: int, indice: int) -> int:
@@ -364,26 +372,49 @@ def jogar_tentativa(
             return Tentativa(False, tuple(lances), (indice + 1) // 2)
 
 
+#: Quantas sequências candidatas a busca testa por proposta (as MESMAS em todos os
+#: ajustes). Na medição de 09/12/2026, de 4% a 21% das sequências eram boas nos
+#: objetivos bons; com 60, a chance de não haver nenhuma numa proposta dessas é
+#: pequena, e o custo é de segundos (o Tex uma vez em cada; a Cacau 20 vezes só
+#: onde o Tex cumpre).
+SEQUENCIAS_CANDIDATAS = 60
+
+#: Abaixo desta fração (em milésimos) de sequências em que o Tex cumpre, a
+#: proposta sem sequência boa é "difícil demais" (o ajuste a facilita); acima,
+#: "fácil demais" (o Tex cumpre, mas a Cacau também, e o ajuste a endurece).
+TEX_RARO_MILESIMOS = 250
+
+
 @dataclass(frozen=True)
-class Medicao:
-    """As 60 partidas de uma proposta: por personagem, uma tentativa por semente."""
+class MedicaoDaSequencia:
+    """Uma sequência de dados medida (§8zzzz105): o Tex uma vez e, se ele
+    cumpriu, a Cacau (e, na publicada, a Pita) repetindo a MESMA sequência.
 
-    proposta: Proposta
-    sementes: tuple[int, ...]
-    tentativas: dict[str, tuple[Tentativa, ...]]
+    ⚠️ Por que o Tex joga uma vez só: o contrato não lhe dá acaso nenhum (erro e
+    cegueira zero), e com os dados e o adversário fixos ele cumpre sempre ou
+    nunca. As repetições dos outros variam só a semente das escolhas deles
+    (`semente_das_escolhas` de [jogar_tentativa]), como uma pessoa que repete o
+    desafio e erra de jeitos diferentes.
+    """
 
-    def acertos(self, personagem: str) -> int:
-        return sum(1 for t in self.tentativas[personagem] if t.cumpriu)
+    semente: int
+    tex: Tentativa
+    #: Por personagem (a Cacau, e a Pita na publicada), as repetições. Vazio
+    #: quando o Tex não cumpriu: aí não há o que comparar.
+    repeticoes: dict[str, tuple[Tentativa, ...]]
 
     def taxa_milesimos(self, personagem: str) -> int:
-        """A taxa de acerto em milésimos (7 de 20 = 350)."""
-        return self.acertos(personagem) * 1000 // len(self.sementes)
+        """A taxa de acerto em milésimos (7 de 20 = 350). A do Tex é 1000 ou 0."""
+        if personagem not in self.repeticoes:
+            return 1000 if self.tex.cumpriu else 0
+        tentativas = self.repeticoes[personagem]
+        return sum(1 for t in tentativas if t.cumpriu) * 1000 // len(tentativas)
 
 
 def sementes_da_medicao(semente_da_receita: int, quantas: int) -> tuple[int, ...]:
-    """As [quantas] sementes de dados, sorteadas pela semente da receita (as
-    MESMAS para os três personagens e para todos os ajustes). Na faixa de 1 a
-    2³¹ - 1, que cabe no `CHECK` da semente do desafio e na fórmula da vez."""
+    """As [quantas] sementes de dados candidatas, sorteadas pela semente da
+    receita (as MESMAS em todos os ajustes). Na faixa de 1 a 2³¹ - 1, que cabe
+    no `CHECK` da semente do desafio e na fórmula da vez."""
     sorteio = random.Random(semente_da_receita)
     sementes: list[int] = []
     while len(sementes) < quantas:
@@ -393,7 +424,80 @@ def sementes_da_medicao(semente_da_receita: int, quantas: int) -> tuple[int, ...
     return tuple(sementes)
 
 
-def medir_proposta(
+def semente_das_repeticoes(semente_dos_dados: int, repeticao: int) -> int:
+    """A semente das escolhas da [repeticao]-ésima repetição numa sequência:
+    diferente da dos dados e entre si, dentro dos 31 bits da fórmula da vez, e
+    a mesma a cada chamada (a calibração é reproduzível)."""
+    return (semente_dos_dados * 7919 + (repeticao + 1) * 104729) & 0x7FFFFFFF
+
+
+def medir_sequencia(
+    motor: JogadorGamao,
+    posicao: PosicaoDoDesafio,
+    proposta: Proposta,
+    *,
+    modalidade: str,
+    adversario: NivelDeMotor,
+    semente: int,
+    repeticoes: int,
+    personagens: Sequence[NivelDeMotor] = (NivelDeMotor.CACAU,),
+) -> MedicaoDaSequencia:
+    """O Tex uma vez na sequência [semente]; se ele cumpriu, cada um dos
+    [personagens] [repeticoes] vezes na mesma sequência."""
+    tex = jogar_tentativa(
+        motor, posicao, proposta, modalidade=modalidade, pessoa=NivelDeMotor.TEX,
+        adversario=adversario, semente=semente,
+    )
+    if not tex.cumpriu:
+        return MedicaoDaSequencia(semente, tex, {})
+    medidas = {
+        contrato_gamao.parametros_do_nivel(modalidade, nivel).personagem: tuple(
+            jogar_tentativa(
+                motor, posicao, proposta, modalidade=modalidade, pessoa=nivel, adversario=adversario,
+                semente=semente, semente_das_escolhas=semente_das_repeticoes(semente, r),
+            )
+            for r in range(repeticoes)
+        )
+        for nivel in personagens
+    }
+    return MedicaoDaSequencia(semente, tex, medidas)
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# 4. A sequência boa, e o ajuste quando não há
+# ═══════════════════════════════════════════════════════════════════════════
+
+
+def e_boa(medicao: MedicaoDaSequencia, faixas: dict[str, Sequence[int]]) -> bool:
+    """A sequência serve ao desafio (§8zzzz105)? O Tex cumpre (a faixa dele no
+    contrato, 850 a 1000, só aceita o 1000) e a taxa da Cacau cabe na faixa dela
+    (0 a 350). A Pita não entra: a taxa dela é registrada, sem ser exigida."""
+    tex, cacau = faixas["tex"], faixas["cacau"]
+    if not tex[0] <= medicao.taxa_milesimos("tex") <= tex[1]:
+        return False
+    return cacau[0] <= medicao.taxa_milesimos("cacau") <= cacau[1]
+
+
+@dataclass(frozen=True)
+class Busca:
+    """O que a busca numa proposta achou: a sequência boa (ou `None`) e, para o
+    ajuste e o log, quantas foram testadas e em quantas o Tex cumpriu."""
+
+    boa: MedicaoDaSequencia | None
+    testadas: int
+    tex_cumpriu: int
+
+    def veredito(self) -> str:
+        """[CALIBRADO], ou para onde ajustar: o Tex quase nunca cumpre é
+        [DIFICIL_DEMAIS]; o Tex cumpre e a Cacau também é [FACIL_DEMAIS]."""
+        if self.boa is not None:
+            return CALIBRADO
+        if self.tex_cumpriu * 1000 < TEX_RARO_MILESIMOS * self.testadas:
+            return DIFICIL_DEMAIS
+        return FACIL_DEMAIS
+
+
+def buscar_sequencia(
     motor: JogadorGamao,
     posicao: PosicaoDoDesafio,
     proposta: Proposta,
@@ -401,39 +505,21 @@ def medir_proposta(
     modalidade: str,
     adversario: NivelDeMotor,
     sementes: Sequence[int],
-) -> Medicao:
-    """As partidas da medição: cada personagem do contrato no lado da pessoa,
-    em cada semente."""
-    tentativas = {
-        contrato_gamao.parametros_do_nivel(modalidade, nivel).personagem: tuple(
-            jogar_tentativa(
-                motor, posicao, proposta,
-                modalidade=modalidade, pessoa=nivel, adversario=adversario, semente=s,
-            )
-            for s in sementes
+    repeticoes: int,
+    faixas: dict[str, Sequence[int]],
+) -> Busca:
+    """As [sementes] na ordem, até a 1ª sequência boa. A ordem vem do sorteio
+    pela semente da receita, e por isso a publicada é reproduzível."""
+    tex_cumpriu = 0
+    for testadas, s in enumerate(sementes, start=1):
+        medicao = medir_sequencia(
+            motor, posicao, proposta, modalidade=modalidade, adversario=adversario,
+            semente=s, repeticoes=repeticoes,
         )
-        for nivel in contrato_gamao.niveis_disponiveis(modalidade)
-    }
-    return Medicao(proposta, tuple(sementes), tentativas)
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# 4. A apuração e o ajuste
-# ═══════════════════════════════════════════════════════════════════════════
-
-
-def apurar(medicao: Medicao, faixas: dict[str, Sequence[int]]) -> str:
-    """[CALIBRADO], [FACIL_DEMAIS], [DIFICIL_DEMAIS] ou [AS_DUAS], pelas faixas
-    do contrato (em milésimos, `[mínimo, máximo]` por personagem)."""
-    acima = any(medicao.taxa_milesimos(p) > faixas[p][1] for p in medicao.tentativas)
-    abaixo = any(medicao.taxa_milesimos(p) < faixas[p][0] for p in medicao.tentativas)
-    if acima and abaixo:
-        return AS_DUAS
-    if acima:
-        return FACIL_DEMAIS
-    if abaixo:
-        return DIFICIL_DEMAIS
-    return CALIBRADO
+        tex_cumpriu += medicao.tex.cumpriu
+        if e_boa(medicao, faixas):
+            return Busca(medicao, testadas, tex_cumpriu)
+    return Busca(None, len(sementes), tex_cumpriu)
 
 
 def ajustar(
@@ -472,24 +558,28 @@ def ajustar(
 
 @dataclass(frozen=True)
 class Calibrado:
-    """Um desafio pronto para gravar: a posição, a proposta, as taxas, a
-    sequência publicada e o gabarito."""
+    """Um desafio pronto para gravar: a posição, a proposta, a sequência
+    publicada com as taxas medidas nela, e o gabarito."""
 
     posicao: PosicaoDoDesafio
     proposta: Proposta
     adversario: NivelDeMotor
-    medicao: Medicao
+    #: A sequência publicada, com a Cacau e a Pita repetindo-a (a régua).
+    medicao: MedicaoDaSequencia
     #: A semente dos dados do dia (a coluna `nu_semente`).
     nu_semente: int
     #: A partida do Tex na sequência publicada: os lances dos dois lados.
     gabarito: tuple[str, ...]
     #: Quantas jogadas da pessoa o gabarito usou (`nu_lances_solucao`).
     jogadas_do_gabarito: int
+    #: Quantas repetições cada taxa tem (o `nu_execucoes` da régua).
+    execucoes: int
     #: As propostas medidas, na ordem, com o veredito de cada uma.
     historico: tuple[tuple[Proposta, str], ...] = field(default=())
 
     def taxas_milesimos(self) -> dict[str, int]:
-        return {p: self.medicao.taxa_milesimos(p) for p in self.medicao.tentativas}
+        """As três taxas da régua, na sequência publicada (a do Tex é 1000)."""
+        return {p: self.medicao.taxa_milesimos(p) for p in ("cacau", "pita", "tex")}
 
     def js_chegada(self) -> dict[str, Any]:
         """A linha de chegada (`contracts/desafio-gamao.md` §3)."""
@@ -509,7 +599,7 @@ class Calibrado:
 
 @dataclass(frozen=True)
 class Descarte:
-    """A proposta que não calibrou, e o porquê (vai ao log do job)."""
+    """A posição que não calibrou, e o porquê (vai ao log do job)."""
 
     posicao: PosicaoDoDesafio
     motivo: str
@@ -524,39 +614,43 @@ def calibrar(
     adversario: NivelDeMotor,
     semente_da_receita: int,
     regras: dict[str, Any] | None = None,
+    candidatas: int = SEQUENCIAS_CANDIDATAS,
 ) -> Calibrado | Descarte:
-    """Do [posicao] ao desafio calibrado, ou ao descarte.
+    """Do [posicao] ao desafio calibrado, ou ao descarte (§8zzzz105).
 
     Args:
         adversario: o personagem do dia, que joga para vencer. ⚠️ Nunca o Magno
             (o contrato não o tem, e o jogador recusa antes de pedir).
-        semente_da_receita: sorteia as sementes da medição e a sequência
-            publicada; a mesma semente dá o mesmo desafio.
-        regras: o bloco `desafio` do contrato; os testes passam um com menos
-            sequências.
+        semente_da_receita: sorteia as sequências candidatas e a ordem delas; a
+            mesma semente dá o mesmo desafio.
+        regras: o bloco `desafio` do contrato (as faixas, as 20 repetições, J e
+            o máximo de ajustes); os testes passam um com menos repetições.
+        candidatas: quantas sequências a busca testa por proposta.
     """
     regras = regras or contrato_gamao.regras_do_desafio()
     faixas = regras["faixas_milesimos"]
-    sementes = sementes_da_medicao(semente_da_receita, regras["sequencias"])
+    # O campo `sequencias` do contrato é, desde 09/12/2026, o número de
+    # repetições de cada personagem na mesma sequência (o `nu_execucoes`).
+    repeticoes = regras["sequencias"]
+    sementes = sementes_da_medicao(semente_da_receita, candidatas)
     meio_de_j = (regras["j_minimo"] + regras["j_maximo"]) // 2
     proposta = Proposta(posicao.p_inicial, meio_de_j)
     tentadas: set[Proposta] = set()
     historico: list[tuple[Proposta, str]] = []
 
-    # A 1ª medição e um ajuste por volta, até o máximo de ajustes do contrato.
+    # A 1ª busca e um ajuste por volta, até o máximo de ajustes do contrato.
     for _ in range(regras["maximo_de_ajustes"] + 1):
         tentadas.add(proposta)
-        medicao = medir_proposta(
-            motor, posicao, proposta, modalidade=modalidade, adversario=adversario, sementes=sementes
+        busca = buscar_sequencia(
+            motor, posicao, proposta, modalidade=modalidade, adversario=adversario,
+            sementes=sementes, repeticoes=repeticoes, faixas=faixas,
         )
-        veredito = apurar(medicao, faixas)
+        veredito = busca.veredito()
         historico.append((proposta, veredito))
-        if veredito == CALIBRADO:
+        if busca.boa is not None:
             return _publicar(
-                posicao, proposta, adversario, medicao, semente_da_receita, tuple(historico), modalidade
+                motor, posicao, proposta, adversario, busca.boa, repeticoes, tuple(historico), modalidade
             )
-        if veredito == AS_DUAS:
-            return Descarte(posicao, "fácil para um personagem e difícil para outro", tuple(historico))
         proxima = ajustar(proposta, veredito, posicao, regras, tentadas)
         if proxima is None:
             return Descarte(posicao, f"{veredito} sem ajuste possível", tuple(historico))
@@ -565,31 +659,30 @@ def calibrar(
 
 
 def _publicar(
+    motor: JogadorGamao,
     posicao: PosicaoDoDesafio,
     proposta: Proposta,
     adversario: NivelDeMotor,
-    medicao: Medicao,
-    semente_da_receita: int,
+    boa: MedicaoDaSequencia,
+    repeticoes: int,
     historico: tuple[tuple[Proposta, str], ...],
     modalidade: str,
 ) -> Calibrado:
-    """A sequência publicada: sorteada (pela semente da receita) entre as que o
-    Tex cumpriu; a partida dele nela é o gabarito."""
-    tex = contrato_gamao.parametros_do_nivel(modalidade, NivelDeMotor.TEX).personagem
-    cumpridas = [
-        (s, t) for s, t in zip(medicao.sementes, medicao.tentativas[tex]) if t.cumpriu
-    ]
-    # Um sorteio próprio, separado do das sementes (`+ 1`): somar um número
-    # muda a sequência do gerador, e o publicado não depende de quantas
-    # sementes a medição sorteou.
-    semente, tentativa = random.Random(semente_da_receita + 1).choice(cumpridas)
+    """A sequência boa vira o desafio: a Pita a repete para a régua (registrada,
+    sem ser exigida), e a partida do Tex nela é o gabarito."""
+    completa = medir_sequencia(
+        motor, posicao, proposta, modalidade=modalidade, adversario=adversario,
+        semente=boa.semente, repeticoes=repeticoes,
+        personagens=(NivelDeMotor.CACAU, NivelDeMotor.PITA),
+    )
     return Calibrado(
         posicao=posicao,
         proposta=proposta,
         adversario=adversario,
-        medicao=medicao,
-        nu_semente=semente,
-        gabarito=tentativa.lances,
-        jogadas_do_gabarito=tentativa.vezes_da_pessoa,
+        medicao=completa,
+        nu_semente=boa.semente,
+        gabarito=boa.tex.lances,
+        jogadas_do_gabarito=boa.tex.vezes_da_pessoa,
+        execucoes=repeticoes,
         historico=historico,
     )
