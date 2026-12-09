@@ -125,7 +125,13 @@ class ServicoCuradoria:
         return ResultadoDaAcao(
             mudou=mudou,
             mensagem=(
-                "Desafio aprovado." if mudou else "Este desafio ja estava aprovado."
+                "Desafio aprovado."
+                if mudou
+                # ⚠️ Dois motivos para nada mudar: ja estava aprovado, ou e do
+                # gamao, cuja aprovacao espera o tabuleiro desenhado (T085,
+                # `repositorio.JOGOS_COM_APROVACAO_ADIADA`).
+                else "Nada mudou: o desafio ja estava aprovado, ou e de um jogo cuja "
+                "aprovacao espera o tabuleiro desenhado (o gamao, ate a T085)."
             ),
         )
 

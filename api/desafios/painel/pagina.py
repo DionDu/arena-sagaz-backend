@@ -85,6 +85,7 @@ from api.desafios.painel.estatisticas import (
     RaioX,
     ResumoDoDia,
 )
+from api.desafios.painel.repositorio import JOGOS_COM_APROVACAO_ADIADA
 from api.desafios.painel.repositorio import (
     DesafioNoPainel,
     DesafioSemDia,
@@ -109,8 +110,18 @@ ROTULO_DO_JOGO = {
     "damas": "Damas",
     "quatro": "Quatro em Linha",
     "xadrez": "Xadrez",
+    "gamao": "Gamao",
 }
-SIGLA_DO_JOGO = {"pontinhos": "Pont", "damas": "Dama", "quatro": "Q4", "xadrez": "Xdz"}
+SIGLA_DO_JOGO = {"pontinhos": "Pont", "damas": "Dama", "quatro": "Q4", "xadrez": "Xdz", "gamao": "Gam"}
+
+#: Os jogos cuja APROVACAO na curadoria ainda espera o tabuleiro desenhado.
+#:
+#: ⚠️ **So o gamao, ate a T085 da spec 014** (`DECISOES-do-dono.md` §8zzzz101 item
+#: 2): o dono aprova o gabarito dele vendo a partida desenhada, e nao a lista de
+#: vezes em texto da fase 2. Ate la o botao de aprovar nao aparece para ele, e o
+#: "aprovar todos" o deixa de fora (`repositorio.JOGOS_COM_APROVACAO_ADIADA`, que
+#: e quem recusa de fato). A T085 tira o gamao das duas listas. A lista mora no
+#: repositorio e e importada no topo deste arquivo.
 
 #: A legenda do tabuleiro do xadrez: as cores sao as da tela do app (azul =
 #: quem resolve, embaixo), e nao o branco e preto das pecas, e o olho e a
@@ -540,7 +551,9 @@ def _secao_pendencias(
         f'<button class="principal" type="submit">Aprovar os {total_candidatos} '
         "candidato(s) que aguardam</button></form>"
         '<p class="nota">Desde 02/10/2026 tudo nasce aprovado; estes sao de antes. '
-        "Os que ja tem dia aparecem em ouro no calendario.</p>"
+        "Os que ja tem dia aparecem em ouro no calendario. Os do gamao ficam de "
+        "fora: nascem aguardando, e a aprovacao deles espera o tabuleiro desenhado "
+        "(T085).</p>"
         if total_candidatos
         else ""
     )
@@ -678,12 +691,58 @@ def _quadros_html(quadros: Sequence[dict[str, Any]]) -> str:
     return "".join(partes)
 
 
+def _gabarito_do_gamao(item: DesafioNoPainel) -> str:
+    """O gabarito do gamao como LISTA DE VEZES, reproduzida pelo executavel (T053).
+
+    ⚠️ Lista, e nao tabuleiro: o desenho chega na fase 3 (T085), e a aprovacao
+    espera por ele (§8zzzz101 item 2). A 1a linha diz se o executavel refez as
+    vezes (na maquina do dono) ou se a lista e so o que o job gravou (no Railway,
+    onde a imagem da API nao tem os motores).
+    """
+    from api.desafios.painel import gabarito_gamao
+
+    reproducao = gabarito_gamao.reproduzir(
+        js_posicao_inicial=item.js_posicao_inicial,
+        js_solucao=item.js_solucao,
+        js_chegada=item.js_chegada,
+        nu_semente=item.nu_semente,
+        co_modalidade=item.co_modalidade,
+    )
+    selo = {
+        gabarito_gamao.REPRODUZIDO: "&#9989; reproduzido pelo executavel",
+        gabarito_gamao.DIVERGIU: "&#9940; DIVERGIU",
+        gabarito_gamao.SEM_EXECUTAVEL: "&#9888;&#65039; nao reproduzido",
+    }[reproducao.estado]
+    linhas = [
+        f'<p class="nota"><strong>{selo}</strong>: {_txt(reproducao.detalhe)}</p>',
+        '<table class="tabela gabarito-gamao"><tr><th>vez</th><th>quem</th>'
+        "<th>dados</th><th>jogada</th><th>posicao depois</th></tr>",
+    ]
+    for vez in reproducao.vezes:
+        quem = "voce" if vez.jogador == 1 else _rotulo_personagem(item.co_personagem)
+        jogada = vez.jogada_padrao or vez.lance or "sem jogada: a vez passou"
+        marca = " &#10003; objetivo" if vez.chave else ""
+        classe = ' class="chave"' if vez.chave else ""
+        linhas.append(
+            f"<tr{classe}>"
+            f"<td>{vez.n}{marca}</td><td>{_txt(quem)}</td>"
+            f"<td>{_txt(' e '.join(str(d) for d in vez.dados))}</td>"
+            f"<td>{_txt(jogada)}</td><td><code>{_txt(vez.posicao_depois)}</code></td></tr>"
+        )
+    linhas.append("</table>")
+    return "".join(linhas)
+
+
 def _fita_da_solucao(item: DesafioNoPainel) -> str:
     """A solucao de referencia DESENHADA, um quadro por lance.
 
     ⛔ **Quando nao da para montar a sequencia, diz-se isso** — nada de mostrar
     meia solucao.
     """
+    # ⚠️ O gamao antes de tudo: o formato dele e `fen`, e a fita das damas o
+    # leria como um tabuleiro de damas.
+    if item.co_jogo == "gamao":
+        return _gabarito_do_gamao(item)
     quadros = desenho.fita_da_solucao(
         item.co_formato_posicao,
         item.js_posicao_inicial,
@@ -841,7 +900,7 @@ def _acoes_de_sempre(
         aprovar = (
             f'<form class="acoes" method="post" action="{BASE}/aprovar">{oculto}'
             '<button class="principal" type="submit">Aprovar</button></form>'
-            if item.co_curadoria == "candidato"
+            if item.co_curadoria == "candidato" and item.co_jogo not in JOGOS_COM_APROVACAO_ADIADA
             else ""
         )
         # No modo de teste (so no `des`) a janela nao trava o descarte: espelho de
@@ -858,7 +917,14 @@ def _acoes_de_sempre(
         return '<div class="caixa-acoes">' + aprovar + nota_baixado + descartar + "</div>"
 
     partes: list[str] = []
-    if item.co_curadoria != "aprovado":
+    if item.co_curadoria != "aprovado" and item.co_jogo in JOGOS_COM_APROVACAO_ADIADA:
+        # ⚠️ O gamao ate a T085 (§8zzzz101 item 2): a aprovacao espera o
+        # tabuleiro desenhado, e a lista de vezes em texto nao basta.
+        partes.append(
+            '<p class="nota">A aprovacao deste jogo espera o tabuleiro desenhado '
+            "no replay (fase 3 da spec 014, T085). Descartar continua possivel.</p>"
+        )
+    elif item.co_curadoria != "aprovado":
         rotulo = "Aprovar" if item.co_curadoria == "candidato" else "Reconsiderar e aprovar"
         partes.append(
             f'<form class="acoes" method="post" action="{BASE}/aprovar">{oculto}'
@@ -948,7 +1014,16 @@ def _cartao_do_desafio(
         f"<dt>chave</dt><dd>{_txt(item.co_chave_objetivo)} {_txt(item.js_objetivo)}</dd>"
         f"<dt>adversario</dt><dd>{_txt(_rotulo_personagem(item.co_personagem))} "
         f"&middot; semente {_txt(item.nu_semente)}</dd>"
-        f"<dt>solucao</dt><dd>{item.nu_lances_solucao} lance(s)</dd>"
+        + (
+            # O gamao (T053 da spec 014): a meta P e a janela J que a calibracao
+            # escolheu, e o que a solucao conta (as vezes dos dois lados).
+            f"<dt>P e J</dt><dd>meta {_txt(item.js_objetivo.get('p'))} em ate "
+            f"{_txt(item.js_objetivo.get('j'))} jogada(s) da pessoa</dd>"
+            f"<dt>solucao</dt><dd>{item.nu_lances_solucao} vez(es), contando as do adversario</dd>"
+            if item.co_jogo == "gamao"
+            else f"<dt>solucao</dt><dd>{item.nu_lances_solucao} lance(s)</dd>"
+        )
+        + ""
         f"<dt>gerado em</dt><dd>{_txt(momento_br(item.dh_geracao))} (Brasilia)</dd>"
         # ⚠️ O id inteiro, e nao encurtado (pedido do dono, 11/09/2026): e com ele
         # que se discute um desafio sem precisar de captura de tela.
@@ -960,6 +1035,16 @@ def _cartao_do_desafio(
         )
         + "</dl>"
         + "<h3>A regua (os mascotes, antes de ir ao ar)</h3>"
+        + (
+            # ⚠️ No gamao a regua e a da CALIBRACAO (§8zzzz105): as 20 execucoes
+            # repetem a MESMA sequencia de dados publicada; o Tex nao tem acaso.
+            '<p class="nota">Gamao: as 20 execucoes repetem a sequencia de dados '
+            "publicada (as escolhas variam). O Tex nao tem acaso: cumpre nela, e "
+            "a linha dele diz 20 de 20. A Cacau tem de ficar ate 35%; a Pita e so "
+            "registrada.</p>"
+            if item.co_jogo == "gamao"
+            else ""
+        )
         + _regua(item)
         + _acoes(
             item,

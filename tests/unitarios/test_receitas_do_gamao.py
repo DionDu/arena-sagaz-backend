@@ -327,6 +327,16 @@ async def test_o_dia_do_gamao_grava_a_regua_da_calibracao(candidato):
     desafio = next(p for sql, p in sessao.executadas if "INSERT INTO desafio.tb001_desafio" in sql)
     assert desafio["nu_semente"] == candidato.nu_semente
     assert desafio["co_jogo"] == "gamao"
+    # Nasce CANDIDATO (§8zzzz101 item 2): a aprovação espera o tabuleiro
+    # desenhado (fase 3), e é condição do portão 3.
+    assert desafio["co_curadoria"] == "candidato"
+
+
+def test_so_o_gamao_nasce_candidato():
+    """Os outros jogos continuam nascendo aprovados (desde 02/10/2026)."""
+    from job import gravacao
+
+    assert gravacao.JOGOS_QUE_NASCEM_CANDIDATOS == frozenset({"gamao"})
 
 
 # ═══════════════════════════════════════════════════════════════════════════

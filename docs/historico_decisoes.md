@@ -21,6 +21,43 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-09 — O gamão na curadoria: a lista de vezes reproduzida, e o desafio nascendo candidato (spec 014, T053)
+
+**Contexto.** A curadoria (`api/desafios/painel/`) desenharia a posição do gamão
+como um tabuleiro de damas, porque os dois gravam o formato `fen`. E o dono decidiu
+(`DECISOES-do-dono.md` §8zzzz101 item 2) que aprova o gabarito do gamão só com o
+tabuleiro desenhado no replay (fase 3, T085), e não pela lista em texto; um 2º
+desenho, só para o painel, foi descartado lá.
+
+**Decisão.**
+- A posição do gamão sai **em lista** (`desenho.gamao_em_texto`): as pilhas de
+  cada lado por triângulo, o meio, as tiradas, as marcadas e o GNU Backgammon ID.
+- O gabarito sai como **lista de vezes** (`painel/gabarito_gamao.py`): quem jogou,
+  os dados, a jogada no padrão e a posição depois. Ele é **reproduzido pelo
+  executável** quando o executável está na máquina (a semente refaz os dados, o
+  motor refaz as posições, o juiz confirma a meta na vez marcada), e a página diz
+  "reproduzido", "DIVERGIU" ou "não reproduzido" (o Railway, cuja imagem da API
+  não tem os motores Rust). Nunca levanta: a curadoria é a página que se abre
+  quando algo está errado.
+- **O desafio do gamão nasce `candidato`** (`job/gravacao.JOGOS_QUE_NASCEM_CANDIDATOS`),
+  e não `aprovado` como os outros desde 02/10/2026: nascendo aprovado, a condição
+  do portão 3 (`--com-curadoria`) seria vazia. As duas aprovações da curadoria (o
+  botão e o "aprovar todos") deixam o gamão de fora no `WHERE`
+  (`JOGOS_COM_APROVACAO_ADIADA`); a página esconde o botão e diz por quê. A T085
+  tira o gamão das duas listas.
+- ⚠️ **Consequência:** a API só serve `aprovado`, e o dia de um candidato conta
+  como coberto para o job. Um dia de gamão fica sem desafio no app até o dono o
+  aprovar. No `des` o gamão só entra pela sequência de tipos (a adoção dele é zero
+  até existir aparelho na 1.7.0).
+
+**Alternativas consideradas.** Deixar nascer aprovado e confiar no dono para não
+aprovar (descartada: a condição do portão 3 ficaria vazia). Bloquear só na página
+(descartada: o `POST` à mão, ou o "aprovar todos", passariam; quem recusa é o
+banco). Reproduzir o gabarito no job e só mostrar aqui (descartada: o job já o
+fez; a curadoria refazer é a prova independente que a RF-GAM-236 pede).
+
+---
+
 ## 2026-12-09 — O gamão no job: caminho próprio de geração, a régua vinda da calibração (spec 014, T052 e o resto da T908)
 
 **Contexto.** Nos outros jogos o job gera uma posição e uma solução, prova que a

@@ -1627,6 +1627,55 @@ def _svg_vazio(motivo: str) -> str:
     )
 
 
+def eh_do_gamao(posicao: Mapping[str, Any] | None) -> bool:
+    """A posição publicada é de gamão? (`"jogo": "gamao"`, contrato §1 da spec 014)."""
+    return bool(posicao) and posicao.get("jogo") == "gamao"
+
+
+def gamao_em_texto(js_posicao_inicial: Mapping[str, Any]) -> str:
+    """A posição do gamão em PALAVRAS, e não desenhada (T053 da spec 014).
+
+    ⚠️ **O tabuleiro desenhado chega na fase 3** (T085), quando o widget existir, e
+    a aprovação do gamão espera por ele (`DECISOES-do-dono.md` §8zzzz101 item 2;
+    um 2º desenho do tabuleiro só para o painel foi descartado lá). Até lá a
+    curadoria lê a posição como lista: as pilhas de cada lado por triângulo, o
+    meio, as tiradas, as pedras marcadas e o GNU Backgammon ID, que um programa
+    de gamão abre.
+    """
+    from api.desafios.painel.gabarito_gamao import lugares_do_texto
+
+    texto = str(js_posicao_inicial.get("fen") or "")
+    lido = lugares_do_texto(texto)
+    if not lido:
+        return _svg_vazio("posição de gamão ilegível")
+
+    def pilhas(lista: Sequence[tuple[int, int]]) -> str:
+        # "6: 5 · 8: 3" = 5 pedras no triângulo 6 e 3 no 8.
+        return " &middot; ".join(f"{t}: {n}" for t, n in lista) or "nenhuma"
+
+    marcadas = js_posicao_inicial.get("marcadas") or []
+    linhas = [
+        f"<tr><th>suas (azul)</th><td>{pilhas(lido['suas'])}</td></tr>",
+        f"<tr><th>do adversario (vermelho)</th><td>{pilhas(lido['dele'])}</td></tr>",
+        f"<tr><th>no meio</th><td>suas {lido['meio'][0]} &middot; dele {lido['meio'][1]}</td></tr>",
+        f"<tr><th>fora (tiradas)</th><td>suas {lido['fora'][0]} &middot; dele {lido['fora'][1]}</td></tr>",
+    ]
+    if marcadas:
+        linhas.append(
+            "<tr><th>marcadas</th><td>"
+            + " &middot; ".join("o meio" if m == "m" else f"triangulo {escape(str(m))}" for m in marcadas)
+            + "</td></tr>"
+        )
+    gnubg_id = js_posicao_inicial.get("gnubg_id")
+    if gnubg_id:
+        linhas.append(f"<tr><th>GNU Backgammon ID</th><td><code>{escape(str(gnubg_id))}</code></td></tr>")
+    return (
+        '<div class="gamao-texto"><p class="nota">Gamao: a posicao em lista (o tabuleiro '
+        "desenhado chega na fase 3). Triangulos na numeracao de quem resolve, 1 a 24.</p>"
+        '<table class="tabela">' + "".join(linhas) + "</table></div>"
+    )
+
+
 def posicao(
     co_formato: str,
     js_posicao_inicial: Mapping[str, Any] | None,
@@ -1667,6 +1716,10 @@ def posicao(
     # ⚠️ ANTES das damas: o xadrez grava o mesmo formato (ver o bloco dele).
     if co_formato == "fen" and eh_do_xadrez(js_posicao_inicial):
         return xadrez(js_posicao_inicial, lado_px=34 if maior else 26)
+    # ⚠️ E o gamão também (T053 da spec 014): sem ele, o texto do gamão sairia
+    # como um tabuleiro de damas sem sentido, o defeito que o xadrez já teve.
+    if co_formato == "fen" and eh_do_gamao(js_posicao_inicial):
+        return gamao_em_texto(js_posicao_inicial)
     if co_formato == "fen":
         return damas(
             js_posicao_inicial,

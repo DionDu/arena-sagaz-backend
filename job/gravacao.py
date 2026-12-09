@@ -221,6 +221,21 @@ class LinhaDeDesafio:
     co_curadoria: str = "aprovado"
 
 
+#: Os jogos cujo desafio NASCE `candidato`, e não `aprovado`.
+#:
+#: ⚠️ **Só o gamão** (`DECISOES-do-dono.md` §8zzzz101 item 2, 04/12/2026): o dono
+#: aprova o gabarito dele só com o tabuleiro desenhado no replay do painel (fase 3,
+#: T085), e não pela lista de vezes em texto da fase 2; a aprovação é condição do
+#: portão 3 (`conferir_portao_t050.py --jogo gamao --com-curadoria`). Nascendo
+#: `aprovado`, como os outros desde 02/10/2026, essa condição seria vazia.
+#:
+#: ⚠️ **Consequência, e ela é desejada:** a API só serve `aprovado`, e o dia de um
+#: candidato conta como coberto para o job. Um dia de gamão fica sem desafio no
+#: app até o dono o aprovar. No `des` o gamão só entra pela sequência de tipos
+#: (a adoção dele é zero até existir aparelho na 1.7.0).
+JOGOS_QUE_NASCEM_CANDIDATOS = frozenset({"gamao"})
+
+
 def montar_linha(
     candidato,
     *,
@@ -285,6 +300,7 @@ def montar_linha(
         co_versao_perfil=co_versao_perfil,
         co_versao_motor=co_versao_motor,
         nu_teto_log=nu_teto_log,
+        co_curadoria="candidato" if candidato.co_jogo in JOGOS_QUE_NASCEM_CANDIDATOS else "aprovado",
     )
 
 
