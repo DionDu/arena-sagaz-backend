@@ -52,7 +52,7 @@ OS CINCO PASSOS
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Sequence
 
 from motores.gamao import contrato_gamao, feitos_gamao
@@ -148,11 +148,18 @@ class PosicaoDoDesafio:
     p_inicial: int
     p_minimo: int
     p_maximo: int
+    #: A mesma posição no padrão internacional, o GNU Backgammon ID, com a vez da
+    #: pessoa e os dados ainda por rolar (`data-model.md` §3.4, retificação da
+    #: T003). Quem o escreve é o motor (`padrao`), em [gerar_posicao]; `None` só
+    #: nas posições montadas à mão pelos testes.
+    gnubg_id: str | None = None
 
     def js_posicao_inicial(self) -> dict[str, Any]:
         """A posição publicada (`contracts/desafio-gamao.md` §1)."""
         # O texto vai na chave `fen`, a que a API serve no `tabuleiro` (T911).
         posicao: dict[str, Any] = {"jogo": "gamao", "fen": self.texto}
+        if self.gnubg_id is not None:
+            posicao["gnubg_id"] = self.gnubg_id
         if self.marcadas:
             posicao["marcadas"] = list(self.marcadas)
         return posicao
@@ -253,7 +260,11 @@ def gerar_posicao(
         if vez >= vezes_minimas:
             achada = peneirar(tipo, posicao, reta)
             if achada is not None:
-                return achada
+                # O GNU Backgammon ID da posição, pelo motor (sem dados: a
+                # pessoa ainda vai rolar). `replace` copia o objeto congelado
+                # com o campo novo.
+                gnubg_id = motor.padrao(modalidade=modalidade, posicao=achada.texto)["gnubg_id"]
+                return replace(achada, gnubg_id=gnubg_id)
         busca = motor.buscar(
             modalidade=modalidade,
             posicao=posicao,

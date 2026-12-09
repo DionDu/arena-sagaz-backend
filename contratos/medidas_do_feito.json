@@ -64,6 +64,46 @@
       "pecas_do_objetivo": []
     },
     {
+      "co_chave_objetivo": "desafioObjetivoGamaoComer",
+      "co_jogo": "gamao",
+      "medidas": [
+        "pedras_comidas"
+      ],
+      "janela_gasta": true,
+      "valores_do_objetivo": [],
+      "pecas_do_objetivo": []
+    },
+    {
+      "co_chave_objetivo": "desafioObjetivoGamaoEscapar",
+      "co_jogo": "gamao",
+      "medidas": [
+        "marcadas_a_salvo"
+      ],
+      "janela_gasta": true,
+      "valores_do_objetivo": [],
+      "pecas_do_objetivo": []
+    },
+    {
+      "co_chave_objetivo": "desafioObjetivoGamaoPilha",
+      "co_jogo": "gamao",
+      "medidas": [
+        "maior_pilha"
+      ],
+      "janela_gasta": true,
+      "valores_do_objetivo": [],
+      "pecas_do_objetivo": []
+    },
+    {
+      "co_chave_objetivo": "desafioObjetivoGamaoTrancar",
+      "co_jogo": "gamao",
+      "medidas": [
+        "pilhas_na_reta_final"
+      ],
+      "janela_gasta": true,
+      "valores_do_objetivo": [],
+      "pecas_do_objetivo": []
+    },
+    {
       "co_chave_objetivo": "desafioObjetivoNaoEntregar",
       "co_jogo": "pontinhos",
       "medidas": [

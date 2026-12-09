@@ -86,6 +86,24 @@ VERSAO_MINIMA_DO_QUATRO = "1.4.0"
 #: (T080 confere o corpo da 1.4.0, `tests/unitarios/test_xadrez_num_app_1_4.py`).
 VERSAO_MINIMA_DO_XADREZ = "1.6.0"
 
+#: A versao do aplicativo que traz o Gamao (spec 014, RF-GAM-239).
+#:
+#: ⚠️ Os quatro tipos no ar saem com ela, pelo mesmo motivo do xadrez: o jogo,
+#: as medidas e os textos do objetivo so existem a partir dela. A 1.6.1 (a
+#: versao em campo) que receba um desafio do gamao cai na tela de atualizar, e o
+#: dia nao conta contra a chama (T911, `tests/unitarios/test_gamao_versao_antiga_1_6_1.py`).
+#: ⚠️ O app so chega a ela na T111a (`DECISOES-do-dono.md` §8zzzz101 item 4).
+VERSAO_MINIMA_DO_GAMAO = "1.7.0"
+
+#: Os adversarios do gamao: os tres personagens, nunca o Magno (o gamao nao o
+#: tem, R-18 da spec 014). O rodizio e a vizinhanca do job fazem o resto: o
+#: adversario muda de um dia para o outro (RF-GAM-202).
+PERSONAGENS_DO_GAMAO = ("cacau", "pita", "tex")
+
+#: O teto de jogadas do gamao (o J maximo do contrato, `regras_do_desafio`): a
+#: partida do desafio tem no maximo 2J vezes, as da pessoa e as do adversario.
+JOGADAS_MAXIMAS_DO_GAMAO = 8
+
 #: Os adversarios das variantes do "Forme a figura" que so ficam na escada sem
 #: a Cacau (DECISOES §8zzzt, 23/10/2026). ⚠️ E restricao POR VARIANTE, e nao do
 #: tipo: nas figuras aprovadas com os quatro, a Cacau continua no rodizio.
@@ -1038,6 +1056,47 @@ def _medidas_do_xadrez(
         ]
 
     return medidas
+
+
+def _medidas_do_gamao(criterio: str) -> Callable[[Mapping[str, Any]], list[dict[str, Any]]]:
+    """As medidas de saida de um tipo do gamao (spec 014, T052).
+
+    ⚠️ **O molde e o dos tipos de MARCO do xadrez** (`_medidas_do_xadrez` com
+    `chave_do_alvo=None`): a partida do desafio acaba ao cumprir
+    (`ic_chegada_encerra_partida`), e por isso a medida do tipo vale P para todo
+    mundo que cumpriu e nao separa ninguem. O que separa e o merito do contrato
+    (`contracts/desafio-gamao.md` §5): as jogadas usadas, menos e melhor - a
+    economia de lances, de L (as do gabarito) a 3L, com peso 1. A medida do tipo
+    aparece com peso zero, no Raio-X.
+    """
+
+    def medidas(p: Mapping[str, Any]) -> list[dict[str, Any]]:
+        return [
+            linha_da_economia_de_lances(p, nu_ordem=1, vr_peso="1.000"),
+            linha_so_medida(criterio, nu_ordem=2),
+        ]
+
+    return medidas
+
+
+def _publicacao_do_gamao(criterio: str, p_de_referencia: int) -> Publicacao:
+    """A publicacao de um tipo do gamao.
+
+    ⚠️ **P e J NAO saem daqui**: quem os escolhe e a calibracao, posicao a
+    posicao (`motores/gamao/calibrar_desafio_gamao.py`, `DECISOES-do-dono.md`
+    §8zzzz105). Os parametros abaixo sao a REFERENCIA (a proposta que mais
+    calibrou na medicao de 09/12/2026, com J = 5, o meio da faixa do contrato):
+    servem aos cadeados que montam a chegada com os numeros do editorial, e
+    nunca vao ao ar como tal.
+    """
+    return Publicacao(
+        parametros={"p": p_de_referencia, "j": 5},
+        nu_maximo_de_meios_lances=2 * JOGADAS_MAXIMAS_DO_GAMAO,
+        ic_chegada_encerra_partida=True,
+        medidas=_medidas_do_gamao(criterio),
+        co_versao_minima=VERSAO_MINIMA_DO_GAMAO,
+        co_personagens=PERSONAGENS_DO_GAMAO,
+    )
 
 
 def _medidas_do_xadrez_binario(
@@ -2753,6 +2812,14 @@ EDITORIAL: dict[str, tuple[Publicacao, ...]] = {
             co_versao_minima=VERSAO_MINIMA_DO_XADREZ,
         ),
     ),
+    # ═════════════════════════════════════════════════════════════════════════
+    # O GAMAO (spec 014, T052): uma publicacao por tipo, com P e J da calibracao
+    # (ver `_publicacao_do_gamao`). O `gamao_tirar` esta fora do ar (§8zzzz105).
+    # ═════════════════════════════════════════════════════════════════════════
+    "gamao_comer": (_publicacao_do_gamao("pedras_comidas", 2),),
+    "gamao_trancar": (_publicacao_do_gamao("pilhas_na_reta_final", 4),),
+    "gamao_escapar": (_publicacao_do_gamao("marcadas_a_salvo", 1),),
+    "gamao_pilha": (_publicacao_do_gamao("maior_pilha", 6),),
 }
 
 
@@ -2862,6 +2929,9 @@ EDITORIAL_FORA_DO_AR: dict[str, tuple[Publicacao, ...]] = {
             co_versao_minima=VERSAO_MINIMA_DO_XADREZ,
         ),
     ),
+    # ⛔ Fora do rodizio desde 09/12/2026 (`DECISOES-do-dono.md` §8zzzz105):
+    # tirar pedras com os dados dados e quase so sorte. Nada e apagado.
+    "gamao_tirar": (_publicacao_do_gamao("pedras_tiradas", 4),),
 }
 
 

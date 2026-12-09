@@ -29,6 +29,7 @@ from job.tipos_propostos import (
     PROPOSTAS_PONTINHOS,
 )
 from motores.damas import feitos_damas
+from motores.gamao import feitos_gamao
 from motores.xadrez import feitos_xadrez
 from motores.damas.motor_damas import MotorDamas, estado_inicial
 from motores.pontinhos import feitos_pontinhos
@@ -387,6 +388,14 @@ MEDIDAS_DE_QUEM_NAO_JOGOU: dict[str, float] = {
     # nao foi comida...), e e a `lances_do_jogador >= N` da janela que os poe
     # em falso aqui, como deve ser.
     **{chave: 0 for chave in feitos_xadrez.CHAVES_DAS_MEDIDAS if chave not in ("vitoria", "empate", "lances_do_jogador")},
+    # ── O gamao (T052 da spec 014) ───────────────────────────────────────────
+    # ⚠️ As medidas do gamao sao o MAIOR valor visto ao fim de uma vez da pessoa
+    # (R-29), ou somas desde o inicio: antes da 1a vez dela, todas valem zero,
+    # inclusive a maior pilha e as pilhas da reta final (as que a posicao ja tem
+    # so contam depois de ela jogar). A unica que nao comeca em zero e a das
+    # pedras do adversario em jogo, que nenhuma chegada le.
+    **{chave: 0 for chave in feitos_gamao.CHAVES_DAS_MEDIDAS if chave not in ("vitoria", "empate", "lances_do_jogador")},
+    "pedras_do_adversario_em_jogo": feitos_gamao.PEDRAS_POR_LADO,
 }
 
 #: As respostas dos predicados para quem ainda nao jogou.

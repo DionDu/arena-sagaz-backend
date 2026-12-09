@@ -82,6 +82,12 @@ from .tipos_de_desafio import RECEITAS, Receita, receita_de, tipos_do_jogo
 RAIZ = Path(__file__).resolve().parents[1]
 VETORES = RAIZ / "contratos" / "vetores-verificacao-desafio.json"
 
+#: Os vetores do juiz do GAMAO (spec 014, T049), num arquivo proprio: cada
+#: vetor so se julga com a semente dos dados do dia (`nu_semente`), que os
+#: leitores do arquivo comum (o teste Python e o do app) nao passam. Para a
+#: porta dos vetores ([tipos_com_vetor]) eles contam do mesmo jeito.
+VETORES_DO_GAMAO = RAIZ / "contratos" / "vetores-juiz-gamao.json"
+
 #: Os jogos do rodizio, em ordem estavel.
 #:
 #: ⛔ **A velha NAO entra, e desde 10/09/2026 isso e decisao de PRODUTO, e nao
@@ -708,7 +714,13 @@ def tipos_com_vetor() -> set[str]:
         # O silencio precisa custar caro do lado seguro.
         return set()
     documento = json.loads(VETORES.read_text(encoding="utf-8"))
-    return {v["co_tipo_desafio"] for v in documento["vetores"]}
+    tipos = {v["co_tipo_desafio"] for v in documento["vetores"]}
+    # O gamao (T052): o arquivo dele, com a mesma regra (sem ele, nenhum tipo do
+    # gamao e publicavel).
+    if VETORES_DO_GAMAO.is_file():
+        do_gamao = json.loads(VETORES_DO_GAMAO.read_text(encoding="utf-8"))
+        tipos |= {v["co_tipo_desafio"] for v in do_gamao["vetores"]}
+    return tipos
 
 
 def exigir_vetor(co_tipo_desafio: str) -> None:
@@ -822,6 +834,12 @@ TENTATIVAS_POR_JOGO = {
     # com o perseguidor); a que nao chega custa a janela inteira. Vinte por
     # candidato (60 por dia) e o numero do Pontinhos: no pior dia, ~4 min.
     "xadrez": 20,
+    # ⚠️ O gamao (spec 014, T052): uma tentativa e uma POSICAO inteira
+    # calibrada (`calibrar_desafio_gamao.calibrar`, a busca da sequencia boa da
+    # §8zzzz105), de 1 a 56 s, e 68 de 72 posicoes reais fecharam na conferencia
+    # de 09/12/2026. Seis por candidato deixam a chance de um candidato faltar
+    # abaixo de 1 em 100 mil, a ~1 min no pior caso.
+    "gamao": 6,
 }
 
 #: Quantas tentativas para um jogo que nao esta em [TENTATIVAS_POR_JOGO].
@@ -852,6 +870,11 @@ CANDIDATOS_POR_DIA_PADRAO = 3
 #: primeiros falham (na 6a regua, 19 dias em 99, 6 deles da troca, que sai).
 CANDIDATOS_POR_JOGO = {
     "xadrez": 12,
+    # ⚠️ O gamao pede DOIS, e nao tres: o candidato dele ja chega CALIBRADO (a
+    # calibracao e a escada dele, §8zzzz105), entao o primeiro sempre encaixa. O
+    # segundo existe so para o dia em que o primeiro repetiria um desafio ja
+    # publicado (`assinatura_ja_publicada`); cada um custa a calibracao inteira.
+    "gamao": 2,
 }
 
 

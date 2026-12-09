@@ -225,6 +225,17 @@ def conferir(
         PosicaoInvalida: quando o formato nao existe, a posicao nao e
             reproduzivel, ou os derivados divergem.
     """
+    if posicao.get("jogo") == "gamao":
+        # ⚠️ O gamao tambem antes da `versao`, pelo mesmo motivo do xadrez: a
+        # posicao dele segue o `contracts/desafio-gamao.md` §1, sem `versao`.
+        if co_formato != FORMATO_FEN:
+            raise PosicaoInvalida(
+                f"a posicao do gamao chegou como {co_formato!r}; o formato dele e "
+                f"{FORMATO_FEN!r}. Nao publique este desafio."
+            )
+        _conferir_gamao(posicao, co_modalidade)
+        return
+
     if posicao.get("jogo") == "xadrez":
         # ⚠️ Antes da `versao`: a posicao do xadrez nao a tem (ver o topo).
         if co_formato != FORMATO_FEN:
@@ -490,6 +501,72 @@ def _conferir_xadrez(
         exigir_peca("troca.dele", troca["dele"], outra_cor(cor))
 
 
+#: As chaves da posicao publicada do gamao (`contracts/desafio-gamao.md` §1).
+CHAVES_DA_POSICAO_DO_GAMAO = frozenset({"jogo", "fen", "gnubg_id", "marcadas"})
+
+
+def _conferir_gamao(
+    posicao: Mapping[str, Any], co_modalidade: str, *, motor: Any = None
+) -> None:
+    """A conferencia do gamao (spec 014, T052): o motor diz se a posicao vale.
+
+    O que se confere, na ordem:
+
+      1. as chaves sao as do contrato, e as tres obrigatorias estao la: o
+         `jogo`, o texto em `fen` (T911: a chave que a API serve no
+         `tabuleiro`) e o `gnubg_id`;
+      2. o desafio comeca na vez da pessoa, o J1 (`/1` no fim do texto);
+      3. **o motor** (`estado`) le o texto: a posicao vale (15 pedras de cada
+         lado, nada fora do lugar) e a partida nao acabou;
+      4. o `gnubg_id` e o que o motor escreve para a mesma posicao (`padrao`):
+         a forma padrao nao pode divergir da nossa;
+      5. as `marcadas`, quando ha, sao uma lista de lugares distintos (`m`, o
+         meio, ou um triangulo de 1 a 24). Quem confere que ha uma pedra da
+         pessoa em cada uma e a calibracao, que as marcou.
+
+    Args:
+        motor: o executavel do gamao; sem ele, o desta thread
+            (`jogador_compartilhado`). So os testes o passam.
+    """
+    # Importados aqui, e nao no topo: os outros jogos nao precisam do executavel
+    # do gamao para conferir a posicao deles.
+    from motores.gamao.jogador_gamao import MotorGamaoRecusou, jogador_compartilhado
+
+    def recusar(motivo: str) -> None:
+        raise PosicaoInvalida(f"posicao do gamao: {motivo}. Nao publique este desafio.")
+
+    sobra = set(posicao) - CHAVES_DA_POSICAO_DO_GAMAO
+    if sobra:
+        recusar(f"chaves fora do contrato {sorted(sobra)}")
+    texto, gnubg_id = posicao.get("fen"), posicao.get("gnubg_id")
+    if not isinstance(texto, str) or not texto:
+        recusar("sem o texto em `fen`")
+    if not isinstance(gnubg_id, str) or not gnubg_id:
+        recusar("sem o `gnubg_id`")
+    if not texto.endswith("/1"):
+        recusar(f"o desafio comeca na vez da pessoa (`/1`), e o texto e {texto!r}")
+    motor = motor or jogador_compartilhado()
+    try:
+        estado = motor.estado(modalidade=co_modalidade, posicao=texto)
+    except MotorGamaoRecusou as erro:
+        recusar(f"o motor recusou o texto: {erro}")
+    if estado.get("fim") is not None:
+        recusar(f"a partida ja acabou ({estado['fim']})")
+    escrito = motor.padrao(modalidade=co_modalidade, posicao=texto)["gnubg_id"]
+    if escrito != gnubg_id:
+        recusar(f"o gnubg_id {gnubg_id!r} nao e o da posicao ({escrito!r})")
+    marcadas = posicao.get("marcadas")
+    if marcadas is not None:
+        validas = {"m"} | {str(t) for t in range(1, 25)}
+        if (
+            not isinstance(marcadas, list)
+            or not marcadas
+            or len(set(marcadas)) != len(marcadas)
+            or not set(marcadas) <= validas
+        ):
+            recusar(f"`marcadas` = {marcadas!r}; uma lista de lugares distintos ('m' ou 1 a 24)")
+
+
 def formato_do_jogo(co_jogo: str) -> str:
     """Qual formato aquele jogo usa.
 
@@ -523,6 +600,9 @@ def formato_do_jogo(co_jogo: str) -> str:
 #: nos vetores do juiz (`contratos/vetores-juiz-xadrez.json`).
 VEZ_DA_PESSOA_NO_XADREZ = 1
 
+#: O sinal da pessoa na fita do gamao (spec 014): o J1, sempre.
+VEZ_DA_PESSOA_NO_GAMAO = 1
+
 
 def vez_de_quem_resolve(posicao: Mapping[str, Any]) -> int:
     """O sinal de quem resolve o desafio (`+1`/`-1`), o `jogador` do juiz.
@@ -538,4 +618,8 @@ def vez_de_quem_resolve(posicao: Mapping[str, Any]) -> int:
     """
     if posicao.get("jogo") == "xadrez":
         return VEZ_DA_PESSOA_NO_XADREZ
+    if posicao.get("jogo") == "gamao":
+        # ⚠️ No gamao tambem: o desafio comeca na vez da pessoa, o J1 (`/1` no
+        # fim do texto, conferido por `_conferir_gamao`), e ela e `+1` na fita.
+        return VEZ_DA_PESSOA_NO_GAMAO
     return posicao["vez_de"]

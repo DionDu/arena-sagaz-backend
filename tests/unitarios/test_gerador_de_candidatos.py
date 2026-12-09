@@ -184,6 +184,10 @@ def test_a_receita_monta_uma_chegada_VALIDA() -> None:
         "capturas": 2,   # espia_comer, comer_com, duas_espias
         "xeques": 2,     # espia_xeque, xeques_seguidos
         **PECAS_DO_XADREZ_DE_EXEMPLO,
+        # O gamao (T052 da spec 014): P e J, que a CALIBRACAO escolhe por
+        # posicao (o editorial so guarda a referencia).
+        "p": 3,
+        "j": 5,
     }
     for codigo, receita in RECEITAS.items():
         chegada = LinhaDeChegada.de_dado(receita.montar(parametros))

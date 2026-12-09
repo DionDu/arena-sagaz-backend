@@ -3283,6 +3283,56 @@ RECEITAS: dict[str, Receita] = {
             "personagem": personagem,
         },
     ),
+    # ═════════════════════════════════════════════════════════════════════════
+    # O GAMAO (spec 014, T052; `contracts/desafio-gamao.md` §3)
+    # ═════════════════════════════════════════════════════════════════════════
+    #
+    # ⚠️ **P e J nao vem do editorial: vem da CALIBRACAO** (§8zzzz105 do app),
+    # que mede a posicao, ajusta a proposta e escolhe a sequencia de dados em que
+    # o Tex cumpre e a Cacau quase nao. Os parametros sao `{"p": P, "j": J}`, e a
+    # chegada montada aqui e a MESMA do `Calibrado.js_chegada()` (cadeado em
+    # `test_receitas_do_gamao.py`). Os quatro no ar; o `gamao_tirar` esta em
+    # `RECEITAS_FORA_DO_AR` (a mesma decisao).
+    "gamao_comer": Receita(
+        nu_tipo_desafio=80,
+        co_tipo_desafio="gamao_comer",
+        co_jogo="gamao",
+        co_chave_objetivo="desafioObjetivoGamaoComer",
+        # "Coma P pedras do <adversario> em ate J jogadas."
+        montar=lambda p: _chegada_do_gamao(p, "pedras_comidas"),
+        valores_da_frase=lambda p, personagem: _frase_do_gamao(p, personagem),
+    ),
+    # ─────────────────────────────────────────────────────────────────────────
+    "gamao_trancar": Receita(
+        nu_tipo_desafio=81,
+        co_tipo_desafio="gamao_trancar",
+        co_jogo="gamao",
+        co_chave_objetivo="desafioObjetivoGamaoTrancar",
+        # "Faca P pilhas de 2 ou mais pedras na sua reta final em ate J jogadas."
+        montar=lambda p: _chegada_do_gamao(p, "pilhas_na_reta_final"),
+        valores_da_frase=lambda p, personagem: _frase_do_gamao(p, personagem),
+    ),
+    # ─────────────────────────────────────────────────────────────────────────
+    "gamao_escapar": Receita(
+        nu_tipo_desafio=83,
+        co_tipo_desafio="gamao_escapar",
+        co_jogo="gamao",
+        co_chave_objetivo="desafioObjetivoGamaoEscapar",
+        # "Deixe a salvo as suas P pedras marcadas em ate J jogadas." As
+        # marcadas vem na posicao publicada (`js_posicao_inicial["marcadas"]`).
+        montar=lambda p: _chegada_do_gamao(p, "marcadas_a_salvo"),
+        valores_da_frase=lambda p, personagem: _frase_do_gamao(p, personagem),
+    ),
+    # ─────────────────────────────────────────────────────────────────────────
+    "gamao_pilha": Receita(
+        nu_tipo_desafio=84,
+        co_tipo_desafio="gamao_pilha",
+        co_jogo="gamao",
+        co_chave_objetivo="desafioObjetivoGamaoPilha",
+        # "Monte uma pilha de P pedras em ate J jogadas." (P > 5, RF-GAM-241.)
+        montar=lambda p: _chegada_do_gamao(p, "maior_pilha"),
+        valores_da_frase=lambda p, personagem: _frase_do_gamao(p, personagem),
+    ),
 }
 
 
@@ -3380,6 +3430,27 @@ def _chegada_do_xadrez(lances: int, *clausulas: dict[str, Any]) -> dict[str, Any
     }
 
 
+def _chegada_do_gamao(p: Mapping[str, Any], medida: str) -> dict[str, Any]:
+    """A linha de chegada de um tipo do gamao (`contracts/desafio-gamao.md` §3):
+    a janela das J primeiras jogadas da PESSOA (no gamao, um lance da fita e a
+    vez inteira) e a medida do tipo, `maior_ou_igual P`.
+
+    ⚠️ As chaves na ordem do `Calibrado.js_chegada()` (`versao`, `janela`,
+    `clausulas`): a chegada gravada e a que a calibracao mediu.
+    """
+    return {
+        "versao": VERSAO_CHEGADA,
+        "janela": {"tipo": "lances_do_jogador", "n": p["j"]},
+        "clausulas": [_medida(medida, "maior_ou_igual", p["p"])],
+    }
+
+
+def _frase_do_gamao(p: Mapping[str, Any], personagem: str) -> dict[str, Any]:
+    """Os valores da frase de um tipo do gamao: P, J e o adversario do dia (no
+    `comer` a frase fala dele: "Coma 3 pedras do Tex")."""
+    return {"p": p["p"], "j": p["j"], "personagem": personagem}
+
+
 def _espia_viva() -> dict[str, Any]:
     """"A espia nao foi comida": a clausula dos cinco tipos da espia (RF-XDR-191).
 
@@ -3460,6 +3531,21 @@ RECEITAS_FORA_DO_AR: dict[str, Receita] = {
             "personagem": personagem,
             "lances": p["lances"],
         },
+    ),
+    # ─────────────────────────────────────────────────────────────────────────
+    "gamao_tirar": Receita(
+        nu_tipo_desafio=82,
+        co_tipo_desafio="gamao_tirar",
+        co_jogo="gamao",
+        co_chave_objetivo="desafioObjetivoGamaoTirar",
+        # ⛔ FORA DO RODIZIO desde 09/12/2026 (`DECISOES-do-dono.md` §8zzzz105):
+        # tirar pedras com os dados dados e quase so sorte. Na medicao por
+        # sequencia, em 320 sequencias, nenhuma em que o Tex cumpre e a Cacau
+        # acerta ate 35% (a Cacau acertou de 93% a 96% onde o Tex acertou). O
+        # tipo, a medida, a peneira e o juiz ficam; nada e apagado.
+        # Era "Tire P pedras do tabuleiro em ate J jogadas."
+        montar=lambda p: _chegada_do_gamao(p, "pedras_tiradas"),
+        valores_da_frase=lambda p, personagem: _frase_do_gamao(p, personagem),
     ),
 }
 
