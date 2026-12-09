@@ -935,8 +935,8 @@ async def _condicao_e_gamao(relatorio: Relatorio, motor, *, com_curadoria: bool)
         relatorio.anotar(
             condicao,
             False,
-            "⛔ o `des` nao tem desafio de gamao com dia (gere um pela sequencia de "
-            "tipos, `job/sequencia_de_tipos.py`)",
+            "⛔ o `des` nao tem desafio de gamao com dia (gere com "
+            "`rodar_job_local.py --forcar-jogo gamao`, ou com `--sequencia`)",
         )
         return
     relatorio.anotar(
