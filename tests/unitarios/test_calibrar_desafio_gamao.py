@@ -259,6 +259,37 @@ def test_cada_tentativa_tem_o_veredito_do_juiz(motor):
     assert vistos == {True, False}, "a amostra tem de ter os dois vereditos"
 
 
+def test_a_semente_das_escolhas_muda_so_a_pessoa(motor):
+    """A medição por sequência (09/12/2026): a MESMA sequência de dados, com a
+    Cacau errando de jeitos diferentes.
+
+    - sem o parâmetro, ou com ele igual à semente dos dados, nada muda;
+    - com outra semente, a fita continua julgável com os dados do desafio (os
+      dados e o adversário seguem presos à semente publicada), e a Cacau joga de
+      jeitos diferentes em pelo menos uma das repetições.
+    """
+    posicao = c.gerar_posicao(motor, tipo="gamao_comer", modalidade=MODALIDADE, semente=1)
+    proposta = c.Proposta(3, 4)
+    s = c.sementes_da_medicao(5, 1)[0]
+
+    def jogar(escolhas):
+        return c.jogar_tentativa(
+            motor, posicao, proposta, modalidade=MODALIDADE, pessoa=NivelDeMotor.CACAU,
+            adversario=NivelDeMotor.PITA, semente=s, semente_das_escolhas=escolhas,
+        )
+
+    padrao = jogar(None)
+    assert jogar(s) == padrao
+    fitas = {padrao.lances}
+    for k in range(1, 9):
+        t = jogar(s * 31 + k)
+        # O juiz reproduz a fita com os dados da semente PUBLICADA: se os dados
+        # tivessem mudado, seria dado inválido.
+        assert _julgar(t, posicao, proposta, s).veredito == (CUMPRIU if t.cumpriu else NAO_CUMPRIU)
+        fitas.add(t.lances)
+    assert len(fitas) > 1, "a Cacau jogou igual em todas as repetições: a semente das escolhas não chegou"
+
+
 def test_a_calibracao_publica_uma_sequencia_do_tex_e_o_gabarito_cumpre(motor):
     """Com faixas largas (tudo calibra na 1ª), a sequência publicada é uma das que
     o Tex cumpriu, o gabarito é a partida dele, e o juiz o diz cumprido."""

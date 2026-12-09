@@ -294,10 +294,19 @@ def jogar_tentativa(
     pessoa: NivelDeMotor,
     adversario: NivelDeMotor,
     semente: int,
+    semente_das_escolhas: int | None = None,
 ) -> Tentativa:
     """Uma partida: [pessoa] dirigida à meta contra [adversario] jogando para
     vencer, com os dados da [semente]. Para ao cumprir, no fim da partida, ou
-    depois das J vezes da pessoa."""
+    depois das J vezes da pessoa.
+
+    [semente_das_escolhas], quando vem, troca só a semente do acaso das escolhas
+    da PESSOA simulada (o erro e a cegueira do nível dela). Os dados e as
+    escolhas do adversário continuam presos à [semente], como no desafio
+    publicado. É o que permite jogar a MESMA sequência de dados várias vezes com
+    a Cacau errando de jeitos diferentes, como uma pessoa de verdade que repete
+    o desafio (a medição por sequência, 09/12/2026). Sem ela, tudo sai da
+    [semente], como sempre foi."""
     medida = MEDIDA_DO_TIPO[posicao.tipo]
     publicada = posicao.js_posicao_inicial()
     atual = posicao.texto
@@ -312,7 +321,11 @@ def jogar_tentativa(
             # As J jogadas acabaram sem a meta.
             return Tentativa(False, tuple(lances), vezes_da_pessoa)
         dados = motor.rolar(modalidade=modalidade, semente=semente, numero=indice)
+        # A semente das escolhas de quem joga esta vez (ver a docstring).
+        semente_da_escolha = semente_da_vez(semente, indice)
         if da_pessoa:
+            if semente_das_escolhas is not None:
+                semente_da_escolha = semente_da_vez(semente_das_escolhas, indice)
             progresso = feitos_gamao.medir(publicada, passos)[medida]
             meta: dict[str, Any] = {"tipo": posicao.tipo, "p": proposta.p, "progresso": progresso}
             if marcadas:
@@ -325,7 +338,7 @@ def jogar_tentativa(
             posicao=atual,
             dados=dados,
             nivel=nivel,
-            semente=semente_da_vez(semente, indice),
+            semente=semente_da_escolha,
             meta=pedida,
         )
         aplicada = motor.aplicar(
