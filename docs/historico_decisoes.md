@@ -12748,3 +12748,30 @@ reversível sem deploy, como o `ENV_VERSAO_VIGENTE` já deixa).
 
 **Observação.** `test_legal_1_0_imutavel.py` segue travando a 1.0 por SHA-256; os testes
 novos são `test_legal_versao_vigente.py`, `test_legal_referencias.py` e `test_legal_1_1.py`.
+
+## 2026-12-15 — A calibração do mate do xadrez refeita para o motor 0.12.0
+
+**Contexto.** O log do job do `des`, trazido pelo dono para outra conferência, mostrava a cada sorteio
+*"acervo inteiro, sem calibracao: calibrada com o motor rust_0.10.0, e o de hoje e rust_0.12.0"*. O
+motor do xadrez subiu para a 0.11.0 (23/11) e a 0.12.0 (24/11) e a calibração de 21/11 não foi refeita;
+o sorteio voltou ao acervo inteiro, como projetado. No `des`, o mate de 21/12 saiu fora da escada (a
+Pita 0/20 contra o Magno, nenhum dos 12 candidatos coube). A `main` tem os mesmos dois arquivos. Por
+leitura do `prd` em 15/12: sete desafios de xadrez gerados desde o lançamento, **nenhum de mate**, então
+o defeito não chegou a ninguém.
+
+**Decisão.** Refazer a medição (`scripts/calibrar_mate_xadrez.py`, rodado pelo dono) e versionar o
+resultado. Problemas na escada, de 2 500:
+
+| adversário | motor 0.10.0 | motor 0.12.0 | em comum |
+|---|---|---|---|
+| Cacau | 68 | 460 | 22 |
+| Pita | 174 | 200 | 54 |
+| Tex | 354 | 423 | 128 |
+| Magno | 52 | 58 | 6 |
+
+Quase nada é comum às duas: a lista antiga não servia para o motor de hoje, e ignorá-la estava certo.
+
+**Alternativas consideradas.** Aceitar a calibração de outra versão do motor, com aviso: a coluna "em
+comum" mostra por que não.
+
+⚠️ **Motor novo do xadrez, calibração nova**: entra na lista de quem subir a versão do crate.
