@@ -463,8 +463,29 @@ def _situacao(motor: jg.JogadorGamao, posicao: str, dados: list[int]) -> str:
     return "sem_escolha" if resposta["sem_escolha"] else "escolheu"
 
 
-@pytest.fixture(scope="module")
-def partida_do_app(motor) -> dict[str, Any]:
+#: Uma partida inteira GRAVADA PELO APP (T084): quem a escreve e
+#: `log_gamao_contrato_test.dart`, do frontend, pelo servico de log de verdade. E a
+#: copia que pega uma divergencia entre o que o app manda e o que este arquivo
+#: imagina que ele manda. Para regravar, ver o fim daquele teste.
+PARTIDA_GRAVADA_PELO_APP = RAIZ / "tests" / "dados" / "partida_gamao_do_app.json"
+
+
+@pytest.fixture(scope="module", params=["montada aqui", "gravada pelo app"])
+def partida_do_app(request, motor) -> dict[str, Any]:
+    """Uma partida inteira de gamao como o app a envia, de duas fontes: montada
+    aqui pelo executavel, e gravada pelo app. Todas as invariantes rodam nas duas."""
+    if request.param == "montada aqui":
+        return _partida_montada(motor)
+    payload = json.loads(PARTIDA_GRAVADA_PELO_APP.read_text(encoding="utf-8"))["payload"]
+    vezes = [j["gamao"] for j in payload["jogadas"]]
+    ultima = vezes[-1]
+    final = motor.aplicar(
+        modalidade=MODALIDADE, posicao=ultima["co_posicao_antes"], movimentos=ultima["co_movimentos"].split(",")
+    )["posicao"]
+    return {"partida": payload["partida"]["gamao"], "vezes": vezes, "posicao_final": final}
+
+
+def _partida_montada(motor) -> dict[str, Any]:
     """Uma partida INTEIRA com "Sorte", montada como o app a monta: a pessoa (J1)
     joga pela jogada automatica (uma jogada legal sorteada pela semente da vez) e
     o Tex (J2) pela busca. Cada vez leva as duas escritas, pedidas ao motor, e os
@@ -572,6 +593,25 @@ def test_a_partida_de_exemplo_cabe_inteira_na_0042(partida_do_app, gravado):
     """Nenhuma vez de uma partida real perde o detalhe: todas vao ao banco."""
     assert _problemas_da_partida_gamao(partida_do_app["partida"]) == []
     assert len(gravado["vezes"]) == len(partida_do_app["vezes"]) > 20
+
+
+@pytest.mark.asyncio
+async def test_o_evento_gravado_pelo_app_passa_inteiro_pelo_ingestor(dimensoes_da_0042, caplog):
+    """O evento como sai da fila do app, do envelope a ultima vez: valido, sem
+    aviso nenhum, com a partida, cada vez e as duas recusas gravadas."""
+    evento = json.loads(PARTIDA_GRAVADA_PELO_APP.read_text(encoding="utf-8"))
+    assert validar_evento(evento) is None
+    partida, jogadas = evento["payload"]["partida"], evento["payload"]["jogadas"]
+    sessao = _SessaoQueAnota()
+    with caplog.at_level(logging.WARNING):
+        _avisar_extensao_de_partida_desconhecida(partida)
+        await _repo(sessao)._gravar_partida_gamao(partida["id_partida"], partida["gamao"])
+        for jogada in jogadas:
+            await _repo(sessao)._gravar_jogada(partida["id_partida"], jogada)
+    assert caplog.records == []
+    assert len(sessao.parametros_de("jogo_gamao.tb001_partida")) == 1
+    assert len(sessao.parametros_de("jogo_gamao.tb002_jogada")) == len(jogadas) > 20
+    assert len(sessao.parametros_de("jogo_gamao.tb003_recusa")) == 2
 
 
 def test_I1_texto_do_app_vira_numero_da_dimensao(gravado):
