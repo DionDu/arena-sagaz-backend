@@ -21,6 +21,32 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-15 — O desafio do gamão nasce aprovado, e o quadro dele não tem o Magno (spec 014, T058)
+
+**Contexto.** Desde 09/12 o gamão era o único jogo cujo desafio nascia `candidato`,
+à espera do tabuleiro desenhado no painel (T085, feita). O dono decidiu que os
+desafios são pré-aprovados também no gamão (`DECISOES-do-dono.md` §8zzzz110 do
+aplicativo).
+
+**Decisão.**
+- `job/gravacao.JOGOS_QUE_NASCEM_CANDIDATOS` e
+  `painel/repositorio.JOGOS_COM_APROVACAO_ADIADA` deixam de existir. Nenhum jogo
+  nasce `candidato`, e `test_nenhum_jogo_nasce_candidato` prende isso pelo código.
+- `conferir_portao_t050.py --jogo gamao` lê e resolve pela API um desafio de gamão,
+  como no Quatro e no xadrez. `--com-curadoria` saiu.
+- Os quatro candidatos do `des` foram aprovados pelo botão do painel.
+
+**O que a trava escondia.** Sem ela, a condição (c) leu pela primeira vez o quadro de
+um desafio de gamão, e ele vinha com o Magno, que não joga gamão (RF-GAM-303). Agora
+`mascotes.FORA_DO_JOGO` diz quem não joga cada jogo, e a escada do gamão tem os dois
+que não são o adversário. A alternativa era deixar para a T931, na fase 5, mas ela é
+do aplicativo: a lista do quadro é montada aqui. Nos outros jogos a escada é a mesma,
+linha a linha, e um teste compara.
+
+**Também corrigido:** o aviso do `rodar_job_local.py` para o `prd` dizia que tudo
+nascia `candidato` e passava por aprovação. Desde 02/10/2026 o desafio vai ao ar no
+dia dele.
+
 ## 2026-12-15 - O gamão desenhado na Gestão do Desafio do Dia (spec 014, T085)
 
 **Contexto.** A Gestão mostrava a posição e o gabarito do gamão em texto; os outros

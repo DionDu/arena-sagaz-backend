@@ -258,6 +258,43 @@ def test_adversario_desconhecido_devolve_a_escada_INTEIRA():
     assert len(escada) == 4
 
 
+def _escada(adversario, jogo=None):
+    return linhas_dos_mascotes(
+        id_desafio=ID_DESAFIO,
+        nu_tempo_piso_ms=8_000,
+        nu_tempo_teto_ms=90_000,
+        co_personagem_do_dia=adversario,
+        co_jogo=jogo,
+    )
+
+
+@pytest.mark.parametrize(
+    ("adversario", "esperados"),
+    [("cacau", ["pita", "tex"]), ("pita", ["cacau", "tex"]), ("tex", ["cacau", "pita"])],
+)
+def test_no_gamao_sao_DOIS_mascotes_e_nunca_o_magno(adversario, esperados):
+    """RF-GAM-303: o Magno nao joga gamao, e nao pode ser regua dele."""
+    assert [m.co_personagem for m in _escada(adversario, "gamao")] == esperados
+
+
+@pytest.mark.parametrize("jogo", ["pontinhos", "damas", "quatro", "xadrez", "velha"])
+@pytest.mark.parametrize("adversario", ["cacau", "pita", "tex", "magno"])
+def test_nos_outros_jogos_a_escada_e_a_de_sempre(jogo, adversario):
+    """As linhas inteiras, e nao so os nomes: XP e tempo tambem nao mudam."""
+    assert _escada(adversario, jogo) == _escada(adversario)
+    assert len(_escada(adversario, jogo)) == 3
+
+
+@pytest.mark.asyncio
+async def test_o_quadro_servido_do_gamao_sai_sem_o_magno():
+    """O jogo do desafio chega ate a escada, e nao so a funcao sabe dele."""
+    contexto = await RepoFalso(adversario="pita", jogo="gamao").contexto(ID_DESAFIO)
+    linhas = await ServicoQuadro(RepoFalso(adversario="pita", jogo="gamao"))._mascotes(
+        contexto, ID_DESAFIO
+    )
+    assert [m.co_personagem for m in linhas] == ["cacau", "tex"]
+
+
 def test_o_tempo_do_mascote_e_DETERMINISTICO():
     """⚠️ Todo mundo ve o mesmo numero.
 

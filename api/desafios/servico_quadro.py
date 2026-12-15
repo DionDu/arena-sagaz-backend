@@ -140,6 +140,8 @@ class ServicoQuadro:
             # dia de Cacau, mais dura.
             co_personagem_do_dia=contexto.co_personagem_do_dia,
             taxas=taxas,
+            # E quem nao joga aquele jogo tambem sai: no gamao, o Magno.
+            co_jogo=contexto.co_jogo,
         )
 
     async def _quem_reagiu(

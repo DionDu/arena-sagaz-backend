@@ -88,6 +88,14 @@ from api.desafios.modelos_evento import XP_PISO_POR_RESOLVER, XP_TETO_DO_DIA
 #: `lib/core/jogos/personagem.dart`; um mascote novo entra nos dois lados.
 PERSONAGENS = ("cacau", "pita", "tex", "magno")
 
+#: Quem nao joga cada jogo, e por isso nao pode aparecer no quadro dele.
+#:
+#: ⚠️ **So o gamao** (RF-GAM-303, T058 da spec 014): o 4o nivel exige quase
+#: perfeicao medida, que o gamao nao tem, e o Magno ficou de fora. Poe-lo na
+#: escada diria "voce passou o Magno" num jogo em que ele nao existe, e com um
+#: tempo e um XP que a regua nunca mediu. Jogo fora desta lista tem os quatro.
+FORA_DO_JOGO: Mapping[str, tuple[str, ...]] = {"gamao": ("magno",)}
+
 
 @dataclass(frozen=True, slots=True)
 class FaixaDoMascote:
@@ -256,6 +264,7 @@ def linhas_dos_mascotes(
     nu_tempo_teto_ms: int,
     co_personagem_do_dia: Optional[str] = None,
     taxas: Optional[Mapping[str, float]] = None,
+    co_jogo: Optional[str] = None,
 ) -> list[LinhaDoMascote]:
     """A escada do quadro, desde 00:00 UTC (RF-DES-060a).
 
@@ -263,6 +272,8 @@ def linhas_dos_mascotes(
         co_personagem_do_dia: o adversario daquele desafio. ⛔ **Ele NAO entra na
             escada** (RF-DES-203): nao joga contra si mesmo, logo nao e regua
             naquele dia.
+        co_jogo: o jogo do desafio. Quem nao joga esse jogo (`FORA_DO_JOGO`)
+            tambem fica de fora: no gamao sao DOIS degraus, sem o Magno.
 
     Returns:
         As linhas, na ordem da escada.
@@ -282,7 +293,8 @@ def linhas_dos_mascotes(
     faltava aparecer.
     """
     taxas = taxas or {}
-    escada = [nome for nome in PERSONAGENS if nome != co_personagem_do_dia]
+    de_fora = {co_personagem_do_dia, *FORA_DO_JOGO.get(co_jogo or "", ())}
+    escada = [nome for nome in PERSONAGENS if nome not in de_fora]
     return [
         linha_do_mascote(
             id_desafio=id_desafio,

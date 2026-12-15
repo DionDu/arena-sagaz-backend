@@ -327,16 +327,27 @@ async def test_o_dia_do_gamao_grava_a_regua_da_calibracao(candidato):
     desafio = next(p for sql, p in sessao.executadas if "INSERT INTO desafio.tb001_desafio" in sql)
     assert desafio["nu_semente"] == candidato.nu_semente
     assert desafio["co_jogo"] == "gamao"
-    # Nasce CANDIDATO (§8zzzz101 item 2): a aprovação espera o tabuleiro
-    # desenhado (fase 3), e é condição do portão 3.
-    assert desafio["co_curadoria"] == "candidato"
+    # Nasce aprovado, como nos outros jogos (T058, §8zzzz110).
+    assert desafio["co_curadoria"] == "aprovado"
 
 
-def test_so_o_gamao_nasce_candidato():
-    """Os outros jogos continuam nascendo aprovados (desde 02/10/2026)."""
+def test_nenhum_jogo_nasce_candidato():
+    """Um dia de `candidato` fica SEM desafio no app: a API só serve `aprovado`.
+
+    Vale para qualquer jogo, inclusive o próximo: a linha montada é aprovada sem
+    olhar o jogo, e o código não traz nenhuma outra escrita do estado.
+    """
+    import ast
+    import inspect
+
     from job import gravacao
 
-    assert gravacao.JOGOS_QUE_NASCEM_CANDIDATOS == frozenset({"gamao"})
+    arvore = ast.parse(inspect.getsource(gravacao.montar_linha))
+    (estado,) = [
+        no.value for no in ast.walk(arvore) if isinstance(no, ast.keyword) and no.arg == "co_curadoria"
+    ]
+    # Um literal, e não uma condição por jogo.
+    assert isinstance(estado, ast.Constant) and estado.value == "aprovado"
 
 
 # ═══════════════════════════════════════════════════════════════════════════

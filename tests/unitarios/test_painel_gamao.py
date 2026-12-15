@@ -8,8 +8,8 @@ O que se confere:
    semente dá, a posição depois de cada vez e o juiz confirmando a meta na vez
    marcada; e o que acontece quando algo diverge, ou quando o executável não está
    na máquina (o Railway).
-3. **A aprovação adiada** (`DECISOES-do-dono.md` §8zzzz101 item 2): sem botão de
-   aprovar para o gamão, e as duas consultas de aprovar o deixam de fora.
+3. **A aprovação é a dos outros jogos** (T058, `DECISOES-do-dono.md` §8zzzz110): o
+   botão aparece e as duas consultas não olham o jogo.
 
 ⚠️ Os casos que reproduzem pulam com motivo sem o executável compilado.
 """
@@ -152,15 +152,15 @@ def test_sem_executavel_a_lista_e_a_gravada(monkeypatch, candidato):
     assert len(resultado.vezes) == candidato.nu_lances_solucao
 
 
-def test_o_cartao_mostra_P_J_a_lista_e_nao_oferece_aprovar(motor, candidato):
+def test_o_cartao_mostra_P_J_o_tabuleiro_e_oferece_aprovar(motor, candidato):
     item = _no_painel(candidato)
     cartao = pagina._cartao_do_desafio(
         item, dt_hoje=date(2026, 12, 9), dt_sugerida=date(2026, 12, 30), dt_fim_janela_baixada=date(2026, 12, 12)
     )
     assert "P e J" in cartao and '<svg class="gamao"' in cartao
     assert pagina.LEGENDA_DO_GAMAO in cartao
-    assert "a aprovacao deste jogo espera o tabuleiro desenhado" in cartao.lower()
-    assert "/aprovar\"" not in cartao
+    # Um candidato antigo se aprova pelo botão, como nos outros jogos (T058).
+    assert "/aprovar\"" in cartao
     fita = pagina._fita_da_solucao(item)
     assert "reproduzido pelo executavel" in fita
     assert "gabarito-gamao" in fita
@@ -199,11 +199,11 @@ def test_as_marcadas_seguem_o_motor_vez_a_vez(motor):
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# 3. A aprovação adiada, no banco
+# 3. A aprovação, como nos outros jogos (T058)
 # ═══════════════════════════════════════════════════════════════════════════
 
 
-def test_as_duas_aprovacoes_deixam_o_gamao_de_fora():
-    assert repo_painel.JOGOS_COM_APROVACAO_ADIADA == ("gamao",)
+def test_as_duas_aprovacoes_nao_olham_o_jogo():
+    """Nem a de um desafio, nem a de todos: nenhum jogo fica de fora."""
     for sql in (repo_painel._SQL_APROVAR, repo_painel._SQL_APROVAR_CANDIDATOS):
-        assert "AND co_jogo NOT IN ('gamao')" in sql
+        assert "co_jogo" not in sql

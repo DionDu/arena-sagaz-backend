@@ -65,9 +65,10 @@ rodizio, o job gera os tipos pedidos, um por dia livre, na ordem
 Sem `--dias`, o plano vai ate o teto (30 dias), para a lista caber mesmo com
 dias ja ocupados no meio; acabada a lista, o job para de gerar.
 
-⚠️ **E mesmo no `prd` o estrago possivel e pequeno, de proposito:** tudo o que o
-job grava nasce `candidato` (RF-DES-012a), e nada vai ao ar sem o dono aprovar no
-painel de curadoria. ⛔ O que ele **nao** faz e apagar ou alterar desafio
+⚠️ **No `prd`, o que ele grava VAI AO AR sozinho:** desde 02/10/2026 todo desafio
+nasce `aprovado` (`docs/DECISOES-do-dono.md` §8zk do aplicativo), sem passar por
+aprovacao nenhuma. Quem tira um desafio ruim e o descarte, na Gestao do Desafio do
+Dia. ⛔ O que o job **nao** faz e apagar ou alterar desafio
 existente — dia ja publicado e pulado, nao regravado.
 
 ═══════════════════════════════════════════════════════════════════════════
@@ -338,8 +339,8 @@ def main() -> int:
             "⛔ `--ambiente prd` GRAVA no banco dos usuarios reais.\n"
             "   Se e isso mesmo, repita com "
             "`--confirmo-escrita-em-producao`.\n"
-            "   ⚠️ Tudo o que o job grava nasce `candidato` e passa pela sua "
-            "curadoria antes de ir ao ar."
+            "   ⚠️ Tudo o que o job grava nasce `aprovado` e vai ao ar no dia dele, "
+            "sem passar por aprovacao."
         )
 
     # ⛔ O job le `DATABASE_URL` do ambiente — e e so isto que o Railway faz.

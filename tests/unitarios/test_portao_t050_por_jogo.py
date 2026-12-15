@@ -327,7 +327,6 @@ def test_sem_argumento_a_conferencia_e_a_de_antes(monkeypatch):
     assert _rodar_main(monkeypatch, []) == {
         "com_escrita": True,
         "jogo": None,
-        "com_curadoria": False,
     }
 
 
@@ -335,7 +334,6 @@ def test_o_jogo_chega_a_conferencia(monkeypatch):
     assert _rodar_main(monkeypatch, ["--jogo", "quatro", "--sem-escrita"]) == {
         "com_escrita": False,
         "jogo": "quatro",
-        "com_curadoria": False,
     }
 
 
@@ -343,7 +341,6 @@ def test_o_xadrez_chega_a_conferencia(monkeypatch):
     assert _rodar_main(monkeypatch, ["--jogo", "xadrez"]) == {
         "com_escrita": True,
         "jogo": "xadrez",
-        "com_curadoria": False,
     }
 
 
@@ -482,26 +479,6 @@ def test_o_rodizio_do_gamao_repetindo_a_vespera_reprova():
     assert "vespera" in texto
 
 
-def test_a_curadoria_pede_um_aprovado_de_cada_tipo_no_ar():
-    todos = {tipo: 1 for tipo in portao.TIPOS_DO_GAMAO_NO_AR}
-    assert portao.julgar_curadoria_do_gamao(todos)[0]
-    sem_pilha = {**todos, "gamao_pilha": 0}
-    passou, texto = portao.julgar_curadoria_do_gamao(sem_pilha)
-    assert not passou
-    assert "gamao_pilha" in texto
-
-
-def test_o_tirar_nao_e_cobrado_na_curadoria():
-    """§8zzzz105: o `gamao_tirar` está fora do ar, e o portão 3 não o pede."""
-    assert "gamao_tirar" not in portao.TIPOS_DO_GAMAO_NO_AR
-    assert set(portao.TIPOS_DO_GAMAO_NO_AR) == {
-        "gamao_comer",
-        "gamao_trancar",
-        "gamao_escapar",
-        "gamao_pilha",
-    }
-
-
 def test_a_posicao_do_gamao_e_cobrada_pelo_texto_e_pelo_gnubg_id():
     """O gamão não tem `vez_de` (a vez está no texto): cobra-se `fen` e `gnubg_id`."""
     sql = " ".join(portao.SQL_POSICOES_INCOMPLETAS.split())
@@ -552,32 +529,7 @@ def test_o_gamao_chega_a_conferencia(monkeypatch):
     assert _rodar_main(monkeypatch, ["--jogo", "gamao"]) == {
         "com_escrita": True,
         "jogo": "gamao",
-        "com_curadoria": False,
     }
-
-
-def test_o_portao_3_do_gamao_chega_a_conferencia(monkeypatch):
-    assert _rodar_main(monkeypatch, ["--jogo", "gamao", "--com-curadoria"]) == {
-        "com_escrita": True,
-        "jogo": "gamao",
-        "com_curadoria": True,
-    }
-
-
-@pytest.mark.parametrize("argumentos", [["--com-curadoria"], ["--jogo", "xadrez", "--com-curadoria"]])
-def test_com_curadoria_so_existe_com_o_gamao(monkeypatch, argumentos):
-    with pytest.raises(SystemExit):
-        _rodar_main(monkeypatch, argumentos)
-
-
-def test_o_gamao_e_o_unico_com_curadoria_no_portao_3():
-    """§8zzzz101 item 2: só o gamão nasce candidato (a mesma lista do job)."""
-    from job import gravacao
-
-    assert portao.JOGOS_COM_CURADORIA_NO_PORTAO_3 == ("gamao",)
-    assert set(portao.JOGOS_COM_CURADORIA_NO_PORTAO_3) == set(
-        gravacao.JOGOS_QUE_NASCEM_CANDIDATOS
-    )
 
 
 def test_os_cadeados_do_gamao_sao_os_nove():
@@ -647,7 +599,7 @@ def desafio_do_gamao():
         "dt_dia": date(2026, 12, 20),
         "id_desafio": "g1",
         "co_tipo_desafio": "gamao_comer",
-        "co_curadoria": "candidato",
+        "co_curadoria": "aprovado",
         "co_personagem": candidato.co_personagem,
         "co_modalidade": "tradicional",
         # Como texto, como o driver às vezes devolve o JSONB.
@@ -659,7 +611,7 @@ def desafio_do_gamao():
     }
 
 
-async def _rodar_condicao_e(dias, regua, *, com_curadoria=False) -> portao.Relatorio:
+async def _rodar_condicao_e(dias, regua) -> portao.Relatorio:
     sessao = FakeSessaoSQL(
         respostas={
             "v.co_jogo = 'gamao'": dias,
@@ -667,7 +619,7 @@ async def _rodar_condicao_e(dias, regua, *, com_curadoria=False) -> portao.Relat
         }
     )
     relatorio = portao.Relatorio()
-    await portao._condicao_e_gamao(relatorio, _MotorFalso(sessao), com_curadoria=com_curadoria)
+    await portao._condicao_e_gamao(relatorio, _MotorFalso(sessao))
     return relatorio
 
 
@@ -692,16 +644,6 @@ async def test_a_condicao_e_reprova_um_gabarito_com_outra_semente(desafio_do_gam
 
 
 @pytest.mark.asyncio
-async def test_a_condicao_e_com_curadoria_pede_os_quatro_tipos_aprovados(desafio_do_gamao):
-    """Um só aprovado (o comer) não fecha o portão 3: faltam os outros três."""
-    aprovado = {**desafio_do_gamao, "co_curadoria": "aprovado"}
-    relatorio = await _rodar_condicao_e([aprovado], _regua(5, 3, 20), com_curadoria=True)
-    assert not relatorio.fechou(CONDICAO_E)
-    reprovado = [t for passou, t in relatorio.condicoes[CONDICAO_E] if not passou]
-    assert len(reprovado) == 1 and "gamao_trancar" in reprovado[0]
-
-
-@pytest.mark.asyncio
 async def test_a_condicao_e_sem_desafio_de_gamao_reprova():
     """O `des` ainda sem o gamão: (e) reprova, e o portão sai diferente de 0."""
     relatorio = await _rodar_condicao_e([], [])
@@ -709,14 +651,13 @@ async def test_a_condicao_e_sem_desafio_de_gamao_reprova():
 
 
 @pytest.mark.asyncio
-async def test_o_dia_conferido_do_gamao_e_so_o_aprovado():
-    """A API só serve `aprovado`: no portão 3, (c) lê um gamão aprovado."""
-    sessao = FakeSessaoSQL()
-    await portao._dia_conferido(sessao, hoje=HOJE, jogo="gamao")
-    ((sql, _),) = sessao.executadas
-    assert "v.co_curadoria = 'aprovado'" in sql
-    # E os outros jogos em adoção continuam como antes (prova da F-27).
-    sessao = FakeSessaoSQL()
-    await portao._dia_conferido(sessao, hoje=HOJE, jogo="xadrez")
-    ((sql, _),) = sessao.executadas
-    assert "co_curadoria = 'aprovado'" not in sql
+async def test_o_dia_conferido_do_gamao_e_achado_como_o_dos_outros():
+    """T058: sem filtro de curadoria próprio, como o Quatro e o xadrez."""
+    consultas = []
+    for jogo in ("gamao", "xadrez"):
+        sessao = FakeSessaoSQL()
+        await portao._dia_conferido(sessao, hoje=HOJE, jogo=jogo)
+        ((sql, _),) = sessao.executadas
+        consultas.append(sql)
+    assert consultas[0] == consultas[1]
+    assert "co_curadoria = 'aprovado'" not in consultas[0]

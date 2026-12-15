@@ -333,32 +333,17 @@ SELECT dia.dt_dia,
  WHERE dia.id_desafio = :id_desafio
 """
 
-#: Os jogos cuja aprovacao ainda espera o tabuleiro desenhado no replay.
-#:
-#: ⚠️ **So o gamao, ate a T085 da spec 014** (`DECISOES-do-dono.md` §8zzzz101 item
-#: 2, 04/12/2026): o dono aprova o gabarito dele vendo a partida desenhada, e nao
-#: a lista de vezes em texto da fase 2. Os desafios dele nascem `candidato`
-#: (`job/gravacao.JOGOS_QUE_NASCEM_CANDIDATOS`), e as duas aprovacoes abaixo os
-#: deixam de fora no `WHERE` - e o banco que recusa, e nao so a pagina, que
-#: apenas esconde o botao. A T085 tira o gamao daqui.
-JOGOS_COM_APROVACAO_ADIADA = ("gamao",)
-
-#: A lista acima escrita como literais SQL (`'gamao'`). ⚠️ Codigos fixos do
-#: proprio codigo, e nao entrada de ninguem: por isso podem ir no texto da
-#: consulta.
-_LISTA_DOS_ADIADOS = ", ".join(f"'{co_jogo}'" for co_jogo in JOGOS_COM_APROVACAO_ADIADA)
-
 #: Aprova de uma vez todo `candidato` que sobrou de antes de 02/10/2026.
 #:
 #: ⚠️ **Existe para a transicao**: desde aquele dia nada nasce candidato, e os
 #: que ja estavam na fila continuariam ocupando dias sem ir ao ar — o aviso de
-#: "fila critica" que o dono viu com cinco desafios prontos na fila.
+#: "fila critica" que o dono viu com cinco desafios prontos na fila. O gamao foi
+#: a excecao entre 09 e 15/12/2026 (T053 a T058 da spec 014), e tambem passa.
 _SQL_APROVAR_CANDIDATOS = f"""
 UPDATE {TB_DESAFIO}
    SET co_curadoria = 'aprovado',
        de_motivo_descarte = NULL
  WHERE co_curadoria = 'candidato'
-   AND co_jogo NOT IN ({_LISTA_DOS_ADIADOS})
 RETURNING id_desafio
 """
 
@@ -393,7 +378,6 @@ UPDATE {TB_DESAFIO}
        de_motivo_descarte = NULL
  WHERE id_desafio = :id_desafio
    AND co_curadoria <> 'aprovado'
-   AND co_jogo NOT IN ({_LISTA_DOS_ADIADOS})
 RETURNING id_desafio
 """
 

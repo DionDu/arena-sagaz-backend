@@ -85,7 +85,6 @@ from api.desafios.painel.estatisticas import (
     RaioX,
     ResumoDoDia,
 )
-from api.desafios.painel.repositorio import JOGOS_COM_APROVACAO_ADIADA
 from api.desafios.painel.repositorio import (
     DesafioNoPainel,
     DesafioSemDia,
@@ -114,15 +113,6 @@ ROTULO_DO_JOGO = {
 }
 SIGLA_DO_JOGO = {"pontinhos": "Pont", "damas": "Dama", "quatro": "Q4", "xadrez": "Xdz", "gamao": "Gam"}
 
-#: Os jogos cuja APROVACAO na curadoria ainda espera o tabuleiro desenhado.
-#:
-#: ⚠️ **So o gamao, ate a T085 da spec 014** (`DECISOES-do-dono.md` §8zzzz101 item
-#: 2): o dono aprova o gabarito dele vendo a partida desenhada, e nao a lista de
-#: vezes em texto da fase 2. Ate la o botao de aprovar nao aparece para ele, e o
-#: "aprovar todos" o deixa de fora (`repositorio.JOGOS_COM_APROVACAO_ADIADA`, que
-#: e quem recusa de fato). A T085 tira o gamao das duas listas. A lista mora no
-#: repositorio e e importada no topo deste arquivo.
-
 #: A legenda do tabuleiro do xadrez: as cores sao as da tela do app (azul =
 #: quem resolve, embaixo), e nao o branco e preto das pecas, e o olho e a
 #: estrela sao as marcas do desafio (`desenho.xadrez`).
@@ -132,8 +122,10 @@ LEGENDA_DO_XADREZ = (
 )
 
 #: A legenda do tabuleiro do gamao (T085 da spec 014): as cores da tela do app.
+#: ⚠️ A largura e a do tabuleiro: mais larga, ela empurrava o texto do cartao para
+#: baixo do desenho, em vez de ao lado.
 LEGENDA_DO_GAMAO = (
-    '<p class="nota">azul = voce, que termina embaixo, a direita &middot; vermelho '
+    '<p class="nota" style="max-width:340px">azul = voce, que termina embaixo, a direita &middot; vermelho '
     "= o adversario, que termina embaixo, a esquerda &middot; estrela = pedra "
     "marcada do desafio</p>"
 )
@@ -558,9 +550,7 @@ def _secao_pendencias(
         f'<button class="principal" type="submit">Aprovar os {total_candidatos} '
         "candidato(s) que aguardam</button></form>"
         '<p class="nota">Desde 02/10/2026 tudo nasce aprovado; estes sao de antes. '
-        "Os que ja tem dia aparecem em ouro no calendario. Os do gamao ficam de "
-        "fora: nascem aguardando, e a aprovacao deles espera o tabuleiro desenhado "
-        "(T085).</p>"
+        "Os que ja tem dia aparecem em ouro no calendario.</p>"
         if total_candidatos
         else ""
     )
@@ -736,7 +726,7 @@ def _gabarito_do_gamao(item: DesafioNoPainel) -> str:
         partes.append(
             '<p class="nota">Cada tabuleiro e a posicao ANTES da vez, com os dados '
             "no meio: a seta e o caminho de cada pedra, e o &times; marca a que foi "
-            "comida.</p>" + LEGENDA_DO_GAMAO + _quadros_html(quadros)
+            "comida.</p>" + _quadros_html(quadros)
         )
     else:
         partes.append(
@@ -929,7 +919,7 @@ def _acoes_de_sempre(
         aprovar = (
             f'<form class="acoes" method="post" action="{BASE}/aprovar">{oculto}'
             '<button class="principal" type="submit">Aprovar</button></form>'
-            if item.co_curadoria == "candidato" and item.co_jogo not in JOGOS_COM_APROVACAO_ADIADA
+            if item.co_curadoria == "candidato"
             else ""
         )
         # No modo de teste (so no `des`) a janela nao trava o descarte: espelho de
@@ -946,14 +936,7 @@ def _acoes_de_sempre(
         return '<div class="caixa-acoes">' + aprovar + nota_baixado + descartar + "</div>"
 
     partes: list[str] = []
-    if item.co_curadoria != "aprovado" and item.co_jogo in JOGOS_COM_APROVACAO_ADIADA:
-        # ⚠️ O gamao ate a T085 (§8zzzz101 item 2): a aprovacao espera o
-        # tabuleiro desenhado, e a lista de vezes em texto nao basta.
-        partes.append(
-            '<p class="nota">A aprovacao deste jogo espera o tabuleiro desenhado '
-            "no replay (fase 3 da spec 014, T085). Descartar continua possivel.</p>"
-        )
-    elif item.co_curadoria != "aprovado":
+    if item.co_curadoria != "aprovado":
         rotulo = "Aprovar" if item.co_curadoria == "candidato" else "Reconsiderar e aprovar"
         partes.append(
             f'<form class="acoes" method="post" action="{BASE}/aprovar">{oculto}'
