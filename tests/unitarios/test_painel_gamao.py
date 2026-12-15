@@ -2,9 +2,9 @@
 
 O que se confere:
 
-1. **A posição em lista** (e não um tabuleiro de damas, que é o que o formato
-   `fen` daria sem o desvio): as pilhas, o meio, as marcadas e o GNU Backgammon ID.
-2. **O gabarito em lista de vezes**, reproduzido pelo executável: os dados que a
+1. **A leitura da posição** (o desenho dela está em
+   `test_desenho_gamao_no_painel.py`, T085).
+2. **O gabarito**, um tabuleiro por vez e a lista recolhida, reproduzido pelo executável: os dados que a
    semente dá, a posição depois de cada vez e o juiz confirmando a meta na vez
    marcada; e o que acontece quando algo diverge, ou quando o executável não está
    na máquina (o Railway).
@@ -90,20 +90,8 @@ def _no_painel(candidato, *, co_curadoria: str = "candidato") -> DesafioNoPainel
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# 1. A posição em lista
+# 1. A leitura da posição
 # ═══════════════════════════════════════════════════════════════════════════
-
-
-def test_a_posicao_do_gamao_sai_em_lista_e_nao_como_damas():
-    html = desenho.posicao(
-        "fen", {"jogo": "gamao", "fen": POSICAO, "gnubg_id": "ABC:def", "marcadas": ["m", "21"]}, maior=True
-    )
-    assert "gamao-texto" in html
-    assert "6: 5" in html and "8: 4" in html  # pilhas suas
-    assert "12: 3" in html  # do adversário
-    assert "suas 1" in html  # uma no meio
-    assert "o meio" in html and "triangulo 21" in html
-    assert "ABC:def" in html
 
 
 def test_a_leitura_do_texto():
@@ -169,12 +157,45 @@ def test_o_cartao_mostra_P_J_a_lista_e_nao_oferece_aprovar(motor, candidato):
     cartao = pagina._cartao_do_desafio(
         item, dt_hoje=date(2026, 12, 9), dt_sugerida=date(2026, 12, 30), dt_fim_janela_baixada=date(2026, 12, 12)
     )
-    assert "P e J" in cartao and "gamao-texto" in cartao
+    assert "P e J" in cartao and '<svg class="gamao"' in cartao
+    assert pagina.LEGENDA_DO_GAMAO in cartao
     assert "a aprovacao deste jogo espera o tabuleiro desenhado" in cartao.lower()
     assert "/aprovar\"" not in cartao
     fita = pagina._fita_da_solucao(item)
     assert "reproduzido pelo executavel" in fita
     assert "gabarito-gamao" in fita
+    # Um tabuleiro por vez e a posição final, com o objetivo marcado num deles.
+    assert fita.count('<svg class="gamao"') == candidato.nu_lances_solucao + 1
+    assert fita.count("objetivo</figcaption>") == 1
+
+
+def test_as_marcadas_seguem_o_motor_vez_a_vez(motor):
+    """No "escapar", a estrela anda com a pedra: quem diz para onde é o executável."""
+    inicio = "-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,1,1/0,0/0,0/1"
+    semente = 11
+    posicao, marcadas, lances, posicoes = inicio, ["24"], [], []
+    for n in range(2):
+        dados = motor.rolar(modalidade="tradicional", semente=semente, numero=n)
+        busca = motor.jogadas(modalidade="tradicional", posicao=posicao, dados=dados)
+        # A jogada que mexe na pedra marcada, se houver; senão a primeira.
+        escolhida = next(
+            (j for j in busca if any(m.startswith(marcadas[0] + "-") for m in j["movimentos"])), busca[0]
+        )["movimentos"]
+        lances.append({"n": n + 1, "jogador": 1 if n == 0 else -1, "lance": ",".join(escolhida), "dados": dados})
+        aplicada = motor.aplicar(modalidade="tradicional", posicao=posicao, movimentos=escolhida, marcadas=marcadas)
+        posicao, marcadas = aplicada["posicao"], aplicada["marcadas"]
+        posicoes.append({"n": n + 1, "fen": posicao})
+    resultado = gabarito_gamao.reproduzir(
+        js_posicao_inicial={"jogo": "gamao", "fen": inicio, "marcadas": ["24"]},
+        js_solucao={"lances": lances, "posicoes": posicoes, "lance_chave": 1},
+        js_chegada={},
+        nu_semente=semente,
+        co_modalidade="tradicional",
+        motor=motor,
+    )
+    # O juiz não tem meta para julgar aqui; o que importa é o caminho da marcada.
+    assert resultado.vezes[0].marcadas == ("24",)
+    assert resultado.vezes[1].marcadas is not None and resultado.vezes[1].marcadas != ("24",)
 
 
 # ═══════════════════════════════════════════════════════════════════════════

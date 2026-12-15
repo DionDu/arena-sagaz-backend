@@ -131,6 +131,13 @@ LEGENDA_DO_XADREZ = (
     "adversario &middot; olho dourado = a espia &middot; estrela = a peca-alvo</p>"
 )
 
+#: A legenda do tabuleiro do gamao (T085 da spec 014): as cores da tela do app.
+LEGENDA_DO_GAMAO = (
+    '<p class="nota">azul = voce, que termina embaixo, a direita &middot; vermelho '
+    "= o adversario, que termina embaixo, a esquerda &middot; estrela = pedra "
+    "marcada do desafio</p>"
+)
+
 #: O estado de curadoria como o dono le. ⚠️ `candidato` virou "aguardando":
 #: desde 02/10/2026 so os candidatos ANTIGOS existem, e o nome tecnico fazia
 #: parecer que todo desafio passava por ali.
@@ -692,12 +699,11 @@ def _quadros_html(quadros: Sequence[dict[str, Any]]) -> str:
 
 
 def _gabarito_do_gamao(item: DesafioNoPainel) -> str:
-    """O gabarito do gamao como LISTA DE VEZES, reproduzida pelo executavel (T053).
+    """O gabarito do gamao: um tabuleiro por vez (T085), e a lista recolhida.
 
-    ⚠️ Lista, e nao tabuleiro: o desenho chega na fase 3 (T085), e a aprovacao
-    espera por ele (§8zzzz101 item 2). A 1a linha diz se o executavel refez as
-    vezes (na maquina do dono) ou se a lista e so o que o job gravou (no Railway,
-    onde a imagem da API nao tem os motores).
+    A 1a linha diz se o executavel refez as vezes (na maquina do dono) ou se o que
+    se ve e so o que o job gravou (no Railway, onde a imagem da API nao tem os
+    motores).
     """
     from api.desafios.painel import gabarito_gamao
 
@@ -713,24 +719,48 @@ def _gabarito_do_gamao(item: DesafioNoPainel) -> str:
         gabarito_gamao.DIVERGIU: "&#9940; DIVERGIU",
         gabarito_gamao.SEM_EXECUTAVEL: "&#9888;&#65039; nao reproduzido",
     }[reproducao.estado]
-    linhas = [
-        f'<p class="nota"><strong>{selo}</strong>: {_txt(reproducao.detalhe)}</p>',
-        '<table class="tabela gabarito-gamao"><tr><th>vez</th><th>quem</th>'
-        "<th>dados</th><th>jogada</th><th>posicao depois</th></tr>",
+    # As pedras marcadas so o motor segue: entram nas vezes que ele refez.
+    solucao = dict(item.js_solucao or {})
+    solucao["lances"] = [
+        {**lance, "marcadas": vez.marcadas} if vez.marcadas is not None else lance
+        for lance, vez in zip(solucao.get("lances") or [], reproducao.vezes)
     ]
+    quadros = desenho.fita_da_solucao(
+        item.co_formato_posicao,
+        item.js_posicao_inicial,
+        solucao,
+        js_chegada=item.js_chegada,
+    )
+    partes = [f'<p class="nota"><strong>{selo}</strong>: {_txt(reproducao.detalhe)}</p>']
+    if quadros:
+        partes.append(
+            '<p class="nota">Cada tabuleiro e a posicao ANTES da vez, com os dados '
+            "no meio: a seta e o caminho de cada pedra, e o &times; marca a que foi "
+            "comida.</p>" + LEGENDA_DO_GAMAO + _quadros_html(quadros)
+        )
+    else:
+        partes.append(
+            '<p class="vazio">Sem sequencia desenhavel: o gabarito nao traz a '
+            "posicao de cada vez.</p>"
+        )
+    partes.append(
+        "<details><summary>a lista das vezes em texto</summary>"
+        '<table class="tabela gabarito-gamao"><tr><th>vez</th><th>quem</th>'
+        "<th>dados</th><th>jogada</th><th>posicao depois</th></tr>"
+    )
     for vez in reproducao.vezes:
         quem = "voce" if vez.jogador == 1 else _rotulo_personagem(item.co_personagem)
         jogada = vez.jogada_padrao or vez.lance or "sem jogada: a vez passou"
         marca = " &#10003; objetivo" if vez.chave else ""
         classe = ' class="chave"' if vez.chave else ""
-        linhas.append(
+        partes.append(
             f"<tr{classe}>"
             f"<td>{vez.n}{marca}</td><td>{_txt(quem)}</td>"
             f"<td>{_txt(' e '.join(str(d) for d in vez.dados))}</td>"
             f"<td>{_txt(jogada)}</td><td><code>{_txt(vez.posicao_depois)}</code></td></tr>"
         )
-    linhas.append("</table>")
-    return "".join(linhas)
+    partes.append("</table></details>")
+    return "".join(partes)
 
 
 def _fita_da_solucao(item: DesafioNoPainel) -> str:
@@ -739,8 +769,7 @@ def _fita_da_solucao(item: DesafioNoPainel) -> str:
     ⛔ **Quando nao da para montar a sequencia, diz-se isso** — nada de mostrar
     meia solucao.
     """
-    # ⚠️ O gamao antes de tudo: o formato dele e `fen`, e a fita das damas o
-    # leria como um tabuleiro de damas.
+    # O gabarito do gamao e refeito pelo executavel antes de ser desenhado.
     if item.co_jogo == "gamao":
         return _gabarito_do_gamao(item)
     quadros = desenho.fita_da_solucao(
@@ -1003,7 +1032,7 @@ def _cartao_do_desafio(
         '<article class="cartao">'
         f'<div class="tabuleiro">'
         f"{desenho.posicao(item.co_formato_posicao, item.js_posicao_inicial, numerar=True, maior=True, co_variante=item.co_variante)}"
-        + (LEGENDA_DO_XADREZ if item.co_jogo == "xadrez" else "")
+        + {"xadrez": LEGENDA_DO_XADREZ, "gamao": LEGENDA_DO_GAMAO}.get(item.co_jogo, "")
         + "</div>"
         '<div class="corpo">'
         f"<h2 class=\"titulo-desafio\">{_txt(item.no_tipo_desafio)}</h2>"

@@ -3,9 +3,8 @@
 O desafio do gamão é uma sequência de dados fixa (a semente do dia), e o gabarito
 é a partida do Tex nela (`job/gerador_gamao.py`). O job grava, em cada vez, os
 dados, a jogada (na nossa escrita e no padrão internacional) e a posição depois
-dela. A curadoria mostra isso como **lista**, e não como tabuleiro: o tabuleiro
-desenhado chega na fase 3 (T085), e a aprovação espera por ele
-(`DECISOES-do-dono.md` §8zzzz101 item 2).
+dela. A Gestão desenha um tabuleiro por vez (`desenho_gamao.py`, T085) e guarda a
+lista em texto recolhida logo abaixo.
 
 ⚠️ **A lista é REPRODUZIDA pelo executável quando ele está na máquina** (RF-GAM-236,
 research R-30): a semente dá de novo os dados de cada vez, o motor aplica a jogada
@@ -22,7 +21,7 @@ Nenhuma regra de gamão é escrita aqui: tudo é pergunta ao motor e ao juiz.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Mapping, Optional
 
 #: Os três desfechos da reprodução.
@@ -47,6 +46,9 @@ class VezDoGabarito:
     posicao_depois: str
     #: Esta é a vez em que a meta caiu (o lance-chave do gabarito).
     chave: bool
+    #: Onde estavam as pedras marcadas ("escapar") ANTES desta vez. Só o motor as
+    #: segue: fica `None` quando a vez não foi reproduzida.
+    marcadas: Optional[tuple[str, ...]] = None
 
 
 @dataclass(frozen=True)
@@ -120,7 +122,10 @@ def reproduzir(
     try:
         posicao = str((js_posicao_inicial or {}).get("fen") or "")
         marcadas = list((js_posicao_inicial or {}).get("marcadas") or [])
+        seguidas: list[VezDoGabarito] = []
         for indice, vez in enumerate(vezes):
+            # `replace` copia o objeto congelado trocando um campo.
+            seguidas.append(replace(vez, marcadas=tuple(str(m) for m in marcadas)))
             dados = motor.rolar(modalidade=modalidade, semente=int(nu_semente), numero=indice)
             if tuple(dados) != vez.dados:
                 return Reproducao(
@@ -133,6 +138,8 @@ def reproduzir(
                     DIVERGIU, f"vez {vez.n}: a jogada leva a outra posição que a gravada", vezes
                 )
             posicao, marcadas = aplicada["posicao"], list(aplicada["marcadas"])
+
+        vezes = tuple(seguidas)
 
         # O juiz, com a semente: a meta tem de cair na vez marcada.
         from motores.juiz import julgar_desafio

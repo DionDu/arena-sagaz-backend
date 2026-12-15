@@ -401,6 +401,16 @@ SELECT t.id_tentativa,
  WHERE t.id_tentativa = :id_tentativa
 """
 
+#: Os dados de cada vez de uma partida de gamao (T085 da spec 014). ⚠️ Numa
+#: consulta propria, e nao na `SQL_LANCES`: aquela tambem responde ao aplicativo,
+#: e a vez do gamao so se le no painel com os dados que cairam.
+_SQL_DADOS_DO_GAMAO = """
+SELECT j.nu_ordem, g.nu_dado_1, g.nu_dado_2
+  FROM partida.tb002_jogada j
+  JOIN jogo_gamao.vw002_jogada g ON g.id_jogada = j.id_jogada
+ WHERE j.id_partida = :id_partida
+"""
+
 #: Os poderes usados numa tentativa, na ordem em que foram usados.
 _SQL_PODERES_DA_TENTATIVA = f"""
 SELECT co_tipo_poder, nu_grau, dh_consumo
@@ -534,6 +544,14 @@ class EstatisticasDoDia:
             return None
         c = cabecalho[0]
         lances = await self._linhas(SQL_LANCES, {"id_partida": c["id_partida"]})
+        if (c.get("js_posicao_inicial") or {}).get("jogo") == "gamao":
+            dados = {
+                l["nu_ordem"]: (l["nu_dado_1"], l["nu_dado_2"])
+                for l in await self._linhas(
+                    _SQL_DADOS_DO_GAMAO, {"id_partida": c["id_partida"]}
+                )
+            }
+            lances = [{**l, "dados": dados.get(l["nu_ordem"], ())} for l in lances]
         extrato: list[dict[str, Any]] = []
         if c.get("id_resolucao") is not None:
             extrato = await self._linhas(

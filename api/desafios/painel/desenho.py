@@ -1632,50 +1632,6 @@ def eh_do_gamao(posicao: Mapping[str, Any] | None) -> bool:
     return bool(posicao) and posicao.get("jogo") == "gamao"
 
 
-def gamao_em_texto(js_posicao_inicial: Mapping[str, Any]) -> str:
-    """A posição do gamão em PALAVRAS, e não desenhada (T053 da spec 014).
-
-    ⚠️ **O tabuleiro desenhado chega na fase 3** (T085), quando o widget existir, e
-    a aprovação do gamão espera por ele (`DECISOES-do-dono.md` §8zzzz101 item 2;
-    um 2º desenho do tabuleiro só para o painel foi descartado lá). Até lá a
-    curadoria lê a posição como lista: as pilhas de cada lado por triângulo, o
-    meio, as tiradas, as pedras marcadas e o GNU Backgammon ID, que um programa
-    de gamão abre.
-    """
-    from api.desafios.painel.gabarito_gamao import lugares_do_texto
-
-    texto = str(js_posicao_inicial.get("fen") or "")
-    lido = lugares_do_texto(texto)
-    if not lido:
-        return _svg_vazio("posição de gamão ilegível")
-
-    def pilhas(lista: Sequence[tuple[int, int]]) -> str:
-        # "6: 5 · 8: 3" = 5 pedras no triângulo 6 e 3 no 8.
-        return " &middot; ".join(f"{t}: {n}" for t, n in lista) or "nenhuma"
-
-    marcadas = js_posicao_inicial.get("marcadas") or []
-    linhas = [
-        f"<tr><th>suas (azul)</th><td>{pilhas(lido['suas'])}</td></tr>",
-        f"<tr><th>do adversario (vermelho)</th><td>{pilhas(lido['dele'])}</td></tr>",
-        f"<tr><th>no meio</th><td>suas {lido['meio'][0]} &middot; dele {lido['meio'][1]}</td></tr>",
-        f"<tr><th>fora (tiradas)</th><td>suas {lido['fora'][0]} &middot; dele {lido['fora'][1]}</td></tr>",
-    ]
-    if marcadas:
-        linhas.append(
-            "<tr><th>marcadas</th><td>"
-            + " &middot; ".join("o meio" if m == "m" else f"triangulo {escape(str(m))}" for m in marcadas)
-            + "</td></tr>"
-        )
-    gnubg_id = js_posicao_inicial.get("gnubg_id")
-    if gnubg_id:
-        linhas.append(f"<tr><th>GNU Backgammon ID</th><td><code>{escape(str(gnubg_id))}</code></td></tr>")
-    return (
-        '<div class="gamao-texto"><p class="nota">Gamao: a posicao em lista (o tabuleiro '
-        "desenhado chega na fase 3). Triangulos na numeracao de quem resolve, 1 a 24.</p>"
-        '<table class="tabela">' + "".join(linhas) + "</table></div>"
-    )
-
-
 def posicao(
     co_formato: str,
     js_posicao_inicial: Mapping[str, Any] | None,
@@ -1716,10 +1672,18 @@ def posicao(
     # ⚠️ ANTES das damas: o xadrez grava o mesmo formato (ver o bloco dele).
     if co_formato == "fen" and eh_do_xadrez(js_posicao_inicial):
         return xadrez(js_posicao_inicial, lado_px=34 if maior else 26)
-    # ⚠️ E o gamão também (T053 da spec 014): sem ele, o texto do gamão sairia
-    # como um tabuleiro de damas sem sentido, o defeito que o xadrez já teve.
+    # ⚠️ E o gamão também: sem este desvio, o texto dele sairia como um tabuleiro
+    # de damas sem sentido, o defeito que o xadrez já teve. O desenho mora em
+    # `desenho_gamao.py` (T085 da spec 014), importado aqui dentro porque ele usa
+    # o aviso desenhado deste arquivo.
     if co_formato == "fen" and eh_do_gamao(js_posicao_inicial):
-        return gamao_em_texto(js_posicao_inicial)
+        from api.desafios.painel import desenho_gamao
+
+        return desenho_gamao.tabuleiro(
+            str(js_posicao_inicial.get("fen") or ""),
+            escala=0.95 if maior else 0.62,
+            marcadas=js_posicao_inicial.get("marcadas") or (),
+        )
     if co_formato == "fen":
         return damas(
             js_posicao_inicial,
@@ -1814,7 +1778,10 @@ def _quadros(
     solucionador = js_posicao_inicial.get("vez_de")
     # ⚠️ O xadrez nao tem `vez_de`: quem resolve e a `cor_da_pessoa`, e no
     # gabarito e no log do desafio o lado dela e sempre o `+1` (o J1).
-    if solucionador is None and eh_do_xadrez(js_posicao_inicial):
+    # O gamao tambem nao: quem resolve e sempre o azul.
+    if solucionador is None and (
+        eh_do_xadrez(js_posicao_inicial) or eh_do_gamao(js_posicao_inicial)
+    ):
         solucionador = 1
 
     def de_quem(jogador: Any) -> str:
@@ -1844,6 +1811,10 @@ def _quadros(
             return []
         if eh_do_xadrez(js_posicao_inicial):
             return _quadros_do_xadrez(js_posicao_inicial, lances, fens_depois, base)
+        if eh_do_gamao(js_posicao_inicial):
+            from api.desafios.painel import desenho_gamao
+
+            return desenho_gamao.quadros(js_posicao_inicial, lances, fens_depois, base)
         quadros: list[dict[str, Any]] = []
         fen_antes: Optional[str] = fen_inicial
         for indice, (lance, fen_depois) in enumerate(zip(lances, fens_depois), 1):
@@ -2022,20 +1993,27 @@ def fita_da_partida(
     sem condenadas marcadas e sem quadro final: o que nao se sabe nao se desenha.
     """
     js_posicao_inicial = js_posicao_inicial or {}
+    if eh_do_gamao(js_posicao_inicial):
+        # ⚠️ No gamao a vez sem jogada e texto VAZIO, e e uma vez de verdade (os
+        # dados cairam e nada andou): so sai a linha sem a extensao do jogo.
+        lances_do_log = [l for l in lances_do_log if l.get("co_lance") is not None]
+    else:
+        lances_do_log = [l for l in lances_do_log if l.get("co_lance")]
     lances = [
         {
             "lance": linha.get("co_lance"),
             "jogador": 1 if linha.get("nu_jogador") == 1 else -1,
+            # So o gamao os tem (`estatisticas.raio_x`); nos outros fica vazio.
+            "dados": linha.get("dados") or (),
         }
         for linha in lances_do_log
-        if linha.get("co_lance")
     ]
     if not lances:
         return []
 
     fens_depois: Optional[list[Optional[str]]] = None
     if co_formato == "fen":
-        antes = [linha.get("co_fen_antes") for linha in lances_do_log if linha.get("co_lance")]
+        antes = [linha.get("co_fen_antes") for linha in lances_do_log]
         # O "depois" do lance k e o "antes" do lance k+1; o ultimo nao tem.
         fens_depois = list(antes[1:]) + [None]
         # ⚠️ Se o log trouxer a FEN de antes do primeiro lance, ela e a fonte

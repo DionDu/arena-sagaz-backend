@@ -21,6 +21,26 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-15 - O gamão desenhado na Gestão do Desafio do Dia (spec 014, T085)
+
+**Contexto.** A Gestão mostrava a posição e o gabarito do gamão em texto; os outros
+jogos aparecem desenhados, e a fila que o dono joga precisa do painel completo
+(`DECISOES-do-dono.md` §8zzzz110).
+
+**Decisão.** Um desenho em SVG na própria API (`api/desafios/painel/desenho_gamao.py`):
+a posição grande no cartão e, no gabarito e no raio-x de quem jogou, um tabuleiro por
+vez, com os dados, o caminho de cada pedra e o × da comida. A lista em texto ficou
+recolhida. Os dados de cada vez do raio-x vêm de uma consulta própria; a `SQL_LANCES`,
+que o aplicativo também usa, não mudou.
+
+**Alternativas.** Embutir o replay em Flutter (o `TabuleiroGamao` do app): a página
+também é servida no Railway, onde não há Flutter nem o executável do motor. O risco de
+dois desenhos divergirem fica coberto por `test_desenho_gamao_no_painel.py`, que lê as
+medidas e as cores dos arquivos do aplicativo.
+
+**Nenhuma regra.** A comida sai da diferença entre as duas posições gravadas, e a
+pedra marcada do "escapar" só é seguida quando o executável refaz as vezes.
+
 ## 2026-12-09 — O portão do gamão: a condição (e) e o portão 3 (spec 014, T054)
 
 **Contexto.** O `scripts/conferir_portao_t050.py --jogo <jogo>` é o portão de cada
