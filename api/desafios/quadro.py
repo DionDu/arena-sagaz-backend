@@ -98,7 +98,11 @@ SELECT dia.id_desafio_dia,
        -- do Quatro realca o feito (a figura formada) na parada do objetivo, e
        -- so a chegada diz QUAL figura o desafio pedia. Pelo mesmo motivo dos
        -- quatro de cima: quem abre o Raio-X pelo quadro nao tem o desafio.
-       d.js_chegada
+       d.js_chegada,
+       -- ⚠️ **E a SEMENTE** (T108 da spec 014, 16/12/2026): no gamao os dados de
+       -- cada vez nao estao nos lances, saem dela. Sem a semente o Raio-X dele
+       -- nao se refaz.
+       d.nu_semente
   FROM {VW_DESAFIO_DIA} dia
   JOIN {VW_DESAFIO} d
     ON d.id_desafio = dia.id_desafio
@@ -430,6 +434,10 @@ class ContextoDoQuadro:
     #: "Forme a figura" pedia, para realca-la no Raio-X. ⚠️ Com padrao `None`
     #: so para os duplos de teste que nao a usam; o repositorio sempre a le.
     js_chegada: Optional[dict[str, Any]] = None
+    #: A semente do desafio (`nu_semente`), servida no replay dos dois ramos
+    #: (T108 da spec 014): dela saem os dados de cada vez do gamao. ⚠️ O padrao
+    #: `None` e so para os duplos de teste; o repositorio sempre a le.
+    nu_semente: Optional[int] = None
 
 
 class RepositorioQuadro:
@@ -459,6 +467,7 @@ class RepositorioQuadro:
             co_formato_posicao=linha["co_formato_posicao"],
             js_posicao_inicial=linha["js_posicao_inicial"],
             js_chegada=linha["js_chegada"],
+            nu_semente=linha["nu_semente"],
         )
 
     async def medicoes(self, id_desafio: UUID) -> list[dict[str, Any]]:

@@ -12821,3 +12821,18 @@ Quase nada é comum às duas: a lista antiga não servia para o motor de hoje, e
 comum" mostra por que não.
 
 ⚠️ **Motor novo do xadrez, calibração nova**: entra na lista de quem subir a versão do crate.
+
+## 2026-12-16 - A semente do desafio vai no replay do quadro (spec 014, T108)
+
+**Contexto.** O Raio-X do aplicativo refaz a partida de quem jogou e a do gabarito a partir da posição
+inicial e dos lances. No gamão isso não basta: os dados de cada vez saem da semente publicada, e o log
+do quadro traz só os movimentos.
+
+**Decisão.** `nu_semente` entra na `SQL_DIA_DO_DESAFIO` e no `ContextoDoQuadro`, e o replay ganha o campo
+`semente`, nos dois ramos (quem jogou e o gabarito), em todos os jogos. É aditivo: o aplicativo antigo
+ignora o campo, e o novo, sem ele, não mostra o replay do gamão em vez de mostrar dados inventados.
+
+**Alternativas.** Mandar os dados vez a vez pediria uma consulta a mais nas tabelas do gamão, com um ramo
+por jogo numa rota que hoje não conhece jogo nenhum.
+
+**Não é segredo novo:** o desafio publicado já leva a semente ao aparelho de quem o joga.

@@ -435,6 +435,13 @@ class ServicoQuadro:
             # ADITIVO: aplicativo antigo o ignora. Nao revela nada novo: o
             # desafio publicado ja leva a chegada, e o replay so abre depois.
             "parametros": contexto.js_chegada,
+            # ⚠️ **A semente, com o MESMO nome do desafio publicado** (T108 da
+            # spec 014, 16/12/2026). So o gamao a le: os dados de cada vez saem
+            # dela e do numero da vez, e nao vao escritos nos lances. Vai para
+            # todos os jogos porque e do desafio, e nao do jogo. ⚠️ Campo
+            # ADITIVO: aplicativo antigo o ignora. Nao revela nada novo: o
+            # desafio publicado ja a leva.
+            "semente": contexto.nu_semente,
         }
 
     async def replay(

@@ -67,7 +67,11 @@ class RepoFalso:
         extrato=None,
         quem_reagiu=None,
         chegada=None,
+        semente=None,
     ) -> None:
+        # A semente do desafio (`nu_semente`, T108 da spec 014): so os casos do
+        # gamao a olham.
+        self._semente = semente
         # A linha de chegada do desafio (`js_chegada`, T156): `None` nos casos
         # que nao a olham.
         self._chegada = chegada
@@ -113,6 +117,7 @@ class RepoFalso:
             co_formato_posicao=self._formato_posicao,
             js_posicao_inicial=self._posicao_inicial,
             js_chegada=self._chegada,
+            nu_semente=self._semente,
         )
 
     async def medicoes(self, id_desafio):
@@ -1481,6 +1486,39 @@ async def test_o_replay_leva_a_LINHA_DE_CHEGADA_nos_dois_ramos():
 
 
 @pytest.mark.asyncio
+async def test_o_replay_leva_a_SEMENTE_nos_dois_ramos():
+    """⚠️ A semente viaja no replay de quem jogou E no do gabarito (T108 da 014).
+
+    No gamao os dados de cada vez saem da semente do dia, e nao dos lances: sem
+    ela o Raio-X nao tem como refazer a partida, nas tres portas.
+    """
+    repo = RepoFalso(
+        minha=_minha(),
+        partida=_partida_de(jogo="gamao"),
+        gabarito={"js_solucao": {"lances": ["8-5,6-5"]}, "nu_lances_solucao": 1},
+        jogo="gamao",
+        modalidade="tradicional",
+        formato_posicao="fen",
+        posicao_inicial={"jogo": "gamao", "fen": "0,0/0,0/0,0/1", "marcadas": ["14"]},
+        semente=240349960,
+    )
+    servico = ServicoQuadro(repo)
+
+    de_quem_jogou = await servico.replay(
+        id_desafio=ID_DESAFIO, sujeito="eu", id_usuario=EU, agora=AGORA
+    )
+    do_gabarito = await servico.replay(
+        id_desafio=ID_DESAFIO,
+        sujeito="desafio",
+        id_usuario=None,
+        agora=ENCERRA + timedelta(minutes=1),
+    )
+
+    assert de_quem_jogou["semente"] == 240349960
+    assert do_gabarito["semente"] == 240349960
+
+
+@pytest.mark.asyncio
 async def test_o_repositorio_LE_a_chegada_da_linha_do_banco():
     """🔒 O SQL pede `d.js_chegada`, e o repositorio a passa ao contexto (T156).
 
@@ -1506,6 +1544,7 @@ async def test_o_repositorio_LE_a_chegada_da_linha_do_banco():
         "co_formato_posicao": "sequencia_lances",
         "js_posicao_inicial": {"sequencia_lances": ["s4"], "vez_de": -1},
         "js_chegada": chegada,
+        "nu_semente": 77,
     }
     # O trecho que so a consulta do dia tem: a linha de chegada.
     sessao = FakeSessaoSQL(respostas={"d.js_chegada": [linha]})
@@ -1516,6 +1555,9 @@ async def test_o_repositorio_LE_a_chegada_da_linha_do_banco():
     assert sessao.executadas[0][0] == SQL_DIA_DO_DESAFIO
     assert contexto is not None
     assert contexto.js_chegada == chegada
+    # A semente entra pelo mesmo caminho (T108 da spec 014).
+    assert "d.nu_semente" in SQL_DIA_DO_DESAFIO
+    assert contexto.nu_semente == 77
 
 
 @pytest.mark.asyncio
