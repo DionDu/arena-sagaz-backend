@@ -157,6 +157,8 @@ async def test_a_conquista_do_desafio_continua_pagando_ao_ser_inserida():
         ("quatro_folego_longo", 120),
         # O xadrez (T118 da spec 012): a permissiva do Magno, o maior código.
         ("xadrez_derrotar_magno_com_poder", 120),
+        # O gamão (T106 da spec 014).
+        ("gamao_intocavel", 220),
     ],
 )
 async def test_a_conquista_de_JOGO_agora_paga_ao_ser_inserida(co_conquista, bonus):
@@ -175,7 +177,7 @@ async def test_a_conquista_de_JOGO_agora_paga_ao_ser_inserida(co_conquista, bonu
 @pytest.mark.asyncio
 @pytest.mark.parametrize("co_conquista", sorted(BONUS_DAS_CONQUISTAS))
 async def test_toda_conquista_da_tabela_paga_o_seu_valor(co_conquista):
-    """Todas (107 desde a T118 da spec 012): cada uma credita exatamente o número da tabela, uma vez, para o
+    """Todas: cada uma credita exatamente o número da tabela, uma vez, para o
     dono do token."""
     sessao = _SessaoQueAnota(inserido=True)
     repo = RepositorioSincronizacao(sessao)  # type: ignore[arg-type]
@@ -218,7 +220,7 @@ async def test_conquista_que_o_servidor_nao_conhece_grava_e_nao_paga():
     ⚠️ O código é de um jogo que nenhuma spec planeja (``mancala_``), como o
     canário do app (``conquista_desconhecida_app_antigo_test.dart``). Era
     ``xadrez_vitorias_1`` até a T118 da spec 012, quando o xadrez entrou na
-    tabela; o Gamão, o próximo do PRD, também não serve.
+    tabela; o Gamão entrou na T106 da spec 014.
     """
     assert "mancala_vitorias_1" not in BONUS_DAS_CONQUISTAS
     sessao = _SessaoQueAnota(inserido=True)
@@ -501,18 +503,14 @@ PUBLICADOS_NA_1_4_0: dict[str, int] = {
 }
 
 #: As do Xadrez (as dezesseis de sempre da T118 da spec 012, §8zzzz53, e os
-#: cinco feitos próprios da T119, RF-XDR-162), que chegam com a 1.6.0. ⚠️ **AINDA
-#: NÃO congeladas**: nenhum app em campo as conhece, e o valor pode mudar até a
-#: publicação (mudando aqui, no app e no arquivo comum, na mesma resposta). Ao
-#: publicar a 1.6.0, este grupo passa a ``PUBLICADOS_NA_1_6_0`` e entra no caso
-#: "o valor de uma conquista publicada não muda".
+#: cinco feitos próprios da T119, RF-XDR-162). Congeladas: a 1.6.1 está nas duas
+#: lojas desde 03/12/2026.
 #:
-#: ⚠️ **Não há grupo da 1.5.0**: a versão em campo é a 1.4.0+18, e a 1.5.0 (os
-#: cards, spec 011) não foi às lojas sozinha - a 1.6.0 leva os cards e o xadrez
-#: juntos (``arena-sagaz-frontend/docs/DECISOES-do-dono.md`` §8zzzz67). E os
+#: ⚠️ **Não há grupo da 1.5.0**: a 1.5.0 (os cards, spec 011) não foi às lojas
+#: sozinha - a 1.6.0 levou os cards e o xadrez juntos (``arena-sagaz-frontend/docs/DECISOES-do-dono.md`` §8zzzz67). E os
 #: cards não trouxeram conquista nenhuma: o catálogo do app é o mesmo entre a
 #: 1.4.0+18 e a 1.5.0+19 (conferido em 22/11/2026).
-CHEGAM_NA_1_6_0: dict[str, int] = {
+PUBLICADOS_NA_1_6_0: dict[str, int] = {
     "xadrez_vitorias_1": 80,
     "xadrez_vitorias_10": 200,
     "xadrez_vitorias_50": 400,
@@ -536,10 +534,38 @@ CHEGAM_NA_1_6_0: dict[str, int] = {
     "xadrez_davi_golias": 220,
 }
 
+#: As do Gamão (T106 da spec 014): as doze de sempre, sem as do Magno, e as
+#: quatro próprias. ⚠️ **AINDA NÃO congeladas**: chegam com a 1.7.0, e até lá o
+#: valor pode mudar (aqui, no app e no arquivo comum, na mesma resposta). Ao
+#: publicá-la, o grupo vira ``PUBLICADOS_NA_1_7_0``.
+CHEGAM_NA_1_7_0: dict[str, int] = {
+    "gamao_vitorias_1": 80,
+    "gamao_vitorias_10": 200,
+    "gamao_vitorias_50": 400,
+    "gamao_vitorias_100": 700,
+    "gamao_derrotar_cacau": 80,
+    "gamao_derrotar_pita": 140,
+    "gamao_derrotar_tex": 200,
+    "gamao_derrotar_cacau_com_poder": 30,
+    "gamao_derrotar_pita_com_poder": 50,
+    "gamao_derrotar_tex_com_poder": 80,
+    "gamao_lenda": 350,
+    "gamao_lenda_com_poder": 140,
+    "gamao_cacador": 40,
+    "gamao_porta_trancada": 120,
+    "gamao_virada": 120,
+    "gamao_intocavel": 220,
+}
+
 
 def test_o_valor_de_uma_conquista_publicada_nao_muda():
     """Conquista nova entra com valor novo; conquista publicada fica como está."""
-    for codigo, bonus in {**PUBLICADOS_ATE_A_1_3_1, **PUBLICADOS_NA_1_4_0}.items():
+    publicadas = {
+        **PUBLICADOS_ATE_A_1_3_1,
+        **PUBLICADOS_NA_1_4_0,
+        **PUBLICADOS_NA_1_6_0,
+    }
+    for codigo, bonus in publicadas.items():
         assert BONUS_DAS_CONQUISTAS.get(codigo) == bonus, (
             f"{codigo}: o app em campo soma {bonus}, e o servidor creditaria "
             f"{BONUS_DAS_CONQUISTAS.get(codigo)}"
@@ -547,18 +573,20 @@ def test_o_valor_de_uma_conquista_publicada_nao_muda():
 
 
 def test_controle_os_congelados_cobrem_a_tabela_de_hoje():
-    """CONTROLE: os dois grupos congelados têm 69 + 22, e o do xadrez, que
-    chega com a 1.6.0, 21 (as 16 de sempre e os 5 feitos próprios): as 112 da
-    tabela. Se uma conquista nova entrar na tabela, este caso lembra de
-    congelá-la quando ela for publicada."""
+    """CONTROLE: os três grupos congelados têm 69 + 22 + 21, e o do gamão, que
+    chega com a 1.7.0, 16: as 128 da tabela. Se uma conquista nova entrar na
+    tabela, este caso lembra de congelá-la quando ela for publicada."""
     assert len(PUBLICADOS_ATE_A_1_3_1) == 69
     assert len(PUBLICADOS_NA_1_4_0) == 22
-    assert len(CHEGAM_NA_1_6_0) == 21
-    assert (
-        set(PUBLICADOS_ATE_A_1_3_1) | set(PUBLICADOS_NA_1_4_0) | set(CHEGAM_NA_1_6_0)
-        == set(BONUS_DAS_CONQUISTAS)
+    assert len(PUBLICADOS_NA_1_6_0) == 21
+    assert len(CHEGAM_NA_1_7_0) == 16
+    assert set(BONUS_DAS_CONQUISTAS) == (
+        set(PUBLICADOS_ATE_A_1_3_1)
+        | set(PUBLICADOS_NA_1_4_0)
+        | set(PUBLICADOS_NA_1_6_0)
+        | set(CHEGAM_NA_1_7_0)
     )
-    # O xadrez paga o que a tabela diz (os números escritos à mão acima, e não
+    # O gamão paga o que a tabela diz (os números escritos à mão acima, e não
     # lidos dela: um teste que lesse a tabela passaria com qualquer valor).
-    for codigo, bonus in CHEGAM_NA_1_6_0.items():
+    for codigo, bonus in CHEGAM_NA_1_7_0.items():
         assert BONUS_DAS_CONQUISTAS[codigo] == bonus, codigo

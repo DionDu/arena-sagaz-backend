@@ -497,10 +497,10 @@ def semear_cenario_completo_prd(con: sqlite3.Connection) -> None:
 
 
 #: Os prefixos das conquistas que entraram na tabela DEPOIS da entrega do `.sql`
-#: (03/11/2026): o xadrez, na T118 da spec 012. O `.sql` é histórico (rodou no
+#: (03/11/2026): o xadrez, na T118 da spec 012, e o gamão, na T106 da 014. O `.sql` é histórico (rodou no
 #: `prd` uma vez) e fica como foi entregue; o script continua montando o SQL com
 #: a tabela de hoje, que é a certa para quem o rodar de novo.
-CHEGARAM_DEPOIS_DA_ENTREGA: tuple[str, ...] = ("xadrez_",)
+CHEGARAM_DEPOIS_DA_ENTREGA: tuple[str, ...] = ("xadrez_", "gamao_")
 
 
 def _tabela_da_entrega() -> dict[str, int]:

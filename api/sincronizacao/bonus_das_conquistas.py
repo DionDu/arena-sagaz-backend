@@ -183,6 +183,23 @@ BONUS_DAS_CONQUISTAS: dict[str, int] = {
     "xadrez_mate_relampago": 120,
     "xadrez_corte_completa": 220,
     "xadrez_davi_golias": 220,
+    # ── Gamão (chega com a 1.7.0; T106 da spec 014). Três adversários: sem as do Magno.
+    "gamao_vitorias_1": 80,
+    "gamao_vitorias_10": 200,
+    "gamao_vitorias_50": 400,
+    "gamao_vitorias_100": 700,
+    "gamao_derrotar_cacau": 80,
+    "gamao_derrotar_pita": 140,
+    "gamao_derrotar_tex": 200,
+    "gamao_derrotar_cacau_com_poder": 30,
+    "gamao_derrotar_pita_com_poder": 50,
+    "gamao_derrotar_tex_com_poder": 80,
+    "gamao_lenda": 350,
+    "gamao_lenda_com_poder": 140,
+    "gamao_cacador": 40,
+    "gamao_porta_trancada": 120,
+    "gamao_virada": 120,
+    "gamao_intocavel": 220,
 }
 
 
