@@ -1,7 +1,7 @@
 {
  "de_documento": "Vetores do juiz do gamao (spec 014, T049; contracts/desafio-gamao.md §4): a fita com os fatos do motor, as medidas e o veredito. GERADO por scripts/gerar_vetores_juiz_gamao.py - nao edite a mao.",
  "versao": 1,
- "versao_do_motor": "0.7.0",
+ "versao_do_motor": "0.8.0",
  "casos_obrigatorios": [
   "sem_jogada_conta",
   "fim_pelo_adversario",
@@ -1638,7 +1638,7 @@
      },
      "marcadas": [
       "22",
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 2
     },
@@ -1666,7 +1666,7 @@
      },
      "marcadas": [
       "22",
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 2
     },
@@ -1699,7 +1699,7 @@
      },
      "marcadas": [
       "22",
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 2
     },
@@ -1729,7 +1729,7 @@
      },
      "marcadas": [
       "22",
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 2
     },
@@ -1762,7 +1762,7 @@
      },
      "marcadas": [
       "22",
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 2
     },
@@ -1792,7 +1792,7 @@
      },
      "marcadas": [
       "22",
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 2
     },
@@ -1825,7 +1825,7 @@
      },
      "marcadas": [
       "22",
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 2
     },
@@ -1862,7 +1862,7 @@
      },
      "marcadas": [
       "22",
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 2
     }
@@ -2942,7 +2942,7 @@
       "tiradas": 0
      },
      "marcadas": [
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 1
     },
@@ -2969,7 +2969,7 @@
       "tiradas": 0
      },
      "marcadas": [
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 1
     },
@@ -2996,7 +2996,7 @@
       "tiradas": 0
      },
      "marcadas": [
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 1
     },
@@ -3025,7 +3025,7 @@
       "tiradas": 0
      },
      "marcadas": [
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 1
     },
@@ -3052,7 +3052,7 @@
       "tiradas": 0
      },
      "marcadas": [
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 1
     },
@@ -3081,7 +3081,7 @@
       "tiradas": 0
      },
      "marcadas": [
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 1
     },
@@ -3108,7 +3108,7 @@
       "tiradas": 0
      },
      "marcadas": [
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 1
     },
@@ -3135,7 +3135,7 @@
       "tiradas": 0
      },
      "marcadas": [
-      "22"
+      "22+1"
      ],
      "marcadas_a_salvo": 1
     }

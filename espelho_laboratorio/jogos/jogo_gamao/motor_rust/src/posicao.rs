@@ -200,7 +200,7 @@ impl fmt::Display for PosicaoInvalida {
 
 /// Lê um número natural escrito na forma canônica (`0`, `7`, `15`): sem sinal,
 /// sem espaço e sem zero à esquerda. `None` para qualquer outra coisa.
-fn ler_natural_canonico(texto: &str) -> Option<u64> {
+pub(crate) fn ler_natural_canonico(texto: &str) -> Option<u64> {
     if texto.is_empty() || texto.len() > 3 || !texto.bytes().all(|b| b.is_ascii_digit()) {
         return None;
     }

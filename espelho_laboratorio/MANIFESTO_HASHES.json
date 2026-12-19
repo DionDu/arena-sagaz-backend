@@ -474,12 +474,12 @@
     },
     {
       "caminho": "jogos/jogo_gamao/motor_rust/Cargo.toml",
-      "sha256": "efd94ed9d140be9402456bc37f978a643c96f48308a6ebf1618e8a0b0f42bd4a",
-      "tamanho_bytes": 3073
+      "sha256": "f205cdcd1284ce09f3e836e050e0c536d76bcd477a77dfba4fd2756e87c2eb27",
+      "tamanho_bytes": 3365
     },
     {
       "caminho": "jogos/jogo_gamao/motor_rust/Cargo.lock",
-      "sha256": "354ea7ce143a9caeb089071b78fe8874875c98f5dfe67b1787157d4a80ce7fa6",
+      "sha256": "f46b1be89f6d865ab461dac84b28a2d2c9af857a4dc0622c4348a5a93f5bbaf6",
       "tamanho_bytes": 2669
     },
     {
@@ -519,13 +519,13 @@
     },
     {
       "caminho": "jogos/jogo_gamao/motor_rust/src/despacho.rs",
-      "sha256": "32d47902bf78ff7e5c6dfac0d49fdd4cf17cf6563b941750459e6a72760d1fae",
-      "tamanho_bytes": 22428
+      "sha256": "2f2b2027dfdba2c74104030fc488b589efbfe804b509df7a85cd87fdf6853ddf",
+      "tamanho_bytes": 22576
     },
     {
       "caminho": "jogos/jogo_gamao/motor_rust/src/fatos.rs",
-      "sha256": "270081e8f7c1e68ecfe01e021ae684ba431c3374d1ac617f68783880f60b4a21",
-      "tamanho_bytes": 7021
+      "sha256": "61cebd52d32732ec4d663c70570caf75038929cf8e0fbf2efe2b5ef5e544953b",
+      "tamanho_bytes": 9029
     },
     {
       "caminho": "jogos/jogo_gamao/motor_rust/src/ffi.rs",
@@ -544,8 +544,8 @@
     },
     {
       "caminho": "jogos/jogo_gamao/motor_rust/src/meta.rs",
-      "sha256": "8e2af8c12d94efd2140e9ff4d6fbfda6fcfb014c70feb553b3fcf04ce382cf9e",
-      "tamanho_bytes": 7473
+      "sha256": "9d721c2185488af1526355bd2653839471cca91d727256b67cc8cf83aea40531",
+      "tamanho_bytes": 7500
     },
     {
       "caminho": "jogos/jogo_gamao/motor_rust/src/niveis.rs",
@@ -559,8 +559,8 @@
     },
     {
       "caminho": "jogos/jogo_gamao/motor_rust/src/posicao.rs",
-      "sha256": "61597ad062877542c6dd9900988855a7e16973d3dce14651e678a1510fdde4b9",
-      "tamanho_bytes": 11057
+      "sha256": "118ba0a7dbea1cb7046c59c19e331bb3a268b1b4d745499ef25f9a7e3099374f",
+      "tamanho_bytes": 11068
     },
     {
       "caminho": "jogos/jogo_gamao/motor_rust/src/recusa.rs",
@@ -599,17 +599,17 @@
     },
     {
       "caminho": "jogos/jogo_gamao/vetores/vetores_dados_gamao.json",
-      "sha256": "f7f0972ca8d88a42b97cb1eedc433773ff3523604872b7c7f3ae4395c324b63d",
+      "sha256": "e47fcf1fceb636e969cb40aaeb245dd7a8095cd02ebb40333f95b08097520467",
       "tamanho_bytes": 8950
     },
     {
       "caminho": "jogos/jogo_gamao/vetores/vetores_paridade_gamao.json",
-      "sha256": "530163e7c6ace7fca9f440f76aa34da9fc936a94835faae8bee7393ce4a4ae3a",
+      "sha256": "94eb5c816601d28b717029db50bf52a648c7006691ba79c2e1091a20b87304ef",
       "tamanho_bytes": 345966
     },
     {
       "caminho": "jogos/jogo_gamao/vetores/vetores_padrao_gamao.json",
-      "sha256": "7147d78b3cba1edc13886c6365edd15fbb378bb5e7903d701d2e89652cc35808",
+      "sha256": "e2075654b6c7eaa40b435bfc1b6714bac6338a10aac3d8052c9d3249f6906ddf",
       "tamanho_bytes": 175501
     },
     {

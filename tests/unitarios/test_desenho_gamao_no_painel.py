@@ -132,6 +132,17 @@ def test_as_marcadas_ganham_a_estrela_so_onde_ha_pedra_azul() -> None:
     assert svg.count('class="marcada"') == 2
 
 
+def test_a_marcada_coberta_tem_a_estrela_na_altura_dela() -> None:
+    # Três azuis no 4: a estrela na de cima, e na que tem duas por cima. A tirada
+    # não tem estrela.
+    texto = "0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0/0,0/12,15/1"
+    lido = desenho_gamao.lugares_do_texto(texto)
+    assert desenho_gamao._centros_das_marcadas(lido, ["4", "4+2", "f"]) == [
+        desenho_gamao.centro_da_pedra(4, 2, 3),
+        desenho_gamao.centro_da_pedra(4, 0, 3),
+    ]
+
+
 def test_texto_torto_vira_aviso_e_nao_erro() -> None:
     assert "ilegivel" in desenho.posicao("fen", {"jogo": "gamao", "fen": "torto"})
 

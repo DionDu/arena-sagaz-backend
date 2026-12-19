@@ -30,7 +30,12 @@ name = "motor_gamao"
 # 0.6.0 (08/12/2026): a recalibração (§8zzzz103) - a tabela por triângulo
 # (`pesos.por_triangulo` do contrato, `avaliacao::posicional`) somada à nota com
 # contato; sem a tabela no contrato, a nota é a de antes.
-version = "0.7.0"
+#
+# 0.8.0 (19/12/2026): as pedras marcadas do desafio numa pilha de verdade - quem
+# chega fica em cima, e sai a de cima (§8zzzz136). A marcada coberta se escreve
+# `8+1`. Até aqui saía primeiro uma não marcada. Só muda o `aplicar` com
+# `marcadas` e a busca com a meta `gamao_escapar`.
+version = "0.8.0"
 edition = "2021"
 
 [lib]

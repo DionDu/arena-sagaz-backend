@@ -339,21 +339,26 @@ def _xis(centro: Ponto) -> str:
 def _centros_das_marcadas(lido: Mapping[str, Any], marcadas: Sequence[str]) -> list[Ponto]:
     """Onde pôr a estrela das pedras marcadas, que são sempre de quem resolve.
 
-    Duas no mesmo lugar são a de cima e a seguinte (o `Counter` conta quantas vezes
-    cada lugar aparece na lista). Lugar sem pedra azul não ganha estrela.
+    O motor escreve `8` para a de cima da pilha e `8+1` para a que tem uma pedra por
+    cima. Lugar sem pedra azul não ganha estrela, nem a pedra já tirada (`f`).
     """
     pilhas = _pilhas(lido)
     centros: list[Ponto] = []
-    for lugar, vezes in Counter(str(m) for m in marcadas).items():
-        for i in range(vezes):
-            if lugar == "m":
-                quantas = lido["meio"][0]
-                if quantas > i:
-                    centros.append(centro_no_meio(1, max(0, min(quantas, 4) - 1 - i), quantas))
-            elif lugar.isdigit():
-                dono, quantas = pilhas.get(int(lugar), (0, 0))
-                if dono == 1 and quantas > i:
-                    centros.append(centro_da_pedra(int(lugar), quantas - 1 - i, quantas))
+    for marcada in marcadas:
+        # `partition` corta no primeiro `+`; sem ele, a altura vem vazia (= 0).
+        lugar, _, altura = str(marcada).partition("+")
+        por_cima = int(altura or 0)
+        if lugar == "m":
+            quantas = lido["meio"][0]
+            # No meio só aparecem até quatro pedras.
+            k = min(quantas, 4) - 1 - por_cima
+            if k >= 0:
+                centros.append(centro_no_meio(1, k, quantas))
+        elif lugar.isdigit():
+            dono, quantas = pilhas.get(int(lugar), (0, 0))
+            k = quantas - 1 - por_cima
+            if dono == 1 and k >= 0:
+                centros.append(centro_da_pedra(int(lugar), k, quantas))
     return centros
 
 

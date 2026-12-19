@@ -21,6 +21,23 @@ contexto, decisão, alternativas consideradas e motivo.
 
 ---
 
+## 2026-12-19 — A pedra marcada do gamão numa pilha de verdade (motor 0.8.0)
+
+**Contexto.** No desafio de deixar a salvo, saía da pilha primeiro uma pedra não
+marcada, e o dono viu a estrela trocar de pedra (`DECISOES-do-dono.md` §8zzzz136 do
+aplicativo).
+
+**Decisão.** Quem chega fica em cima, e sai a de cima. O motor escreve a marcada
+coberta como `8+1` (uma pedra por cima dela). O job, o juiz e o painel só repassam esse
+texto; quem o lê é o desenho (`desenho_gamao.py`). O espelho, o carimbo e os vetores do
+juiz foram regerados. O banco não muda: a posição publicada só diz o lugar das marcadas,
+que começam sozinhas, e os gabaritos já gravados continuam cumprindo.
+
+**Alternativa recusada.** A marcada sempre no topo: uma pedra comum passando por cima
+dela levaria a estrela embora.
+
+---
+
 ## 2026-12-15 — O desafio do gamão nasce aprovado, e o quadro dele não tem o Magno (spec 014, T058)
 
 **Contexto.** Desde 09/12 o gamão era o único jogo cujo desafio nascia `candidato`,

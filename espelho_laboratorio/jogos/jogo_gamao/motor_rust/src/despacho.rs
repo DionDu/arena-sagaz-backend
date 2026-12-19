@@ -33,7 +33,7 @@ use crate::padrao::{gnubg_id, jogada_padrao, lugar_padrao};
 use crate::contrato::{Contrato, Modalidade};
 use crate::corrida::{estado, vencedor};
 use crate::dados::{abertura, rolada_valida, rolar, Rolada};
-use crate::fatos::{aplicar, ErroAplicar};
+use crate::fatos::{aplicar, ErroAplicar, Marcada};
 use crate::gerador::{contar, jogadas, sequencias_legais};
 use crate::posicao::{Jogador, Lugar, Movimento, Posicao};
 use crate::recusa::{recusar, ErroDaRecusa, Recusa};
@@ -185,7 +185,7 @@ fn lista_de_movimentos(lista: Option<&Vec<String>>) -> Result<Vec<Movimento>, St
         .collect()
 }
 
-/// Um lugar do pedido (`de`, `para`, as marcadas).
+/// Um lugar do pedido (`de`, `para`).
 fn lugar(texto: &str, nome: &str) -> Result<Lugar, String> {
     Lugar::ler(texto).ok_or_else(|| erro("pedido_invalido", format!("{nome} = {texto:?}: esperava 1 a 24, m ou f")))
 }
@@ -268,12 +268,15 @@ fn operacao_aplicar(pedido: &Pedido) -> Result<Value, String> {
     let (_, m) = contrato_e_modalidade(pedido)?;
     let p = posicao_do_pedido(pedido)?;
     let movimentos = lista_de_movimentos(pedido.movimentos.as_ref())?;
-    let marcadas: Vec<Lugar> = pedido
+    let marcadas: Vec<Marcada> = pedido
         .marcadas
         .as_deref()
         .unwrap_or_default()
         .iter()
-        .map(|t| lugar(t, "marcadas"))
+        .map(|t| {
+            Marcada::ler(t)
+                .ok_or_else(|| erro("pedido_invalido", format!("marcadas = {t:?}: esperava um lugar, ou lugar+quantas por cima")))
+        })
         .collect::<Result<_, _>>()?;
     let a = aplicar(&p, &movimentos, &marcadas, m.tamanho_da_reta_final).map_err(|e| match e {
         ErroAplicar::PartidaTerminada => erro("partida_terminada", "a partida ja tinha acabado"),
@@ -295,7 +298,7 @@ fn operacao_aplicar(pedido: &Pedido) -> Result<Value, String> {
             "sem_jogada": f.sem_jogada,
             "fim": fim_em_json(f.fim),
         },
-        "marcadas": a.marcadas.iter().map(|l| l.texto()).collect::<Vec<_>>(),
+        "marcadas": a.marcadas.iter().map(|m| m.texto()).collect::<Vec<_>>(),
         "marcadas_a_salvo": a.marcadas_a_salvo,
     }))
 }

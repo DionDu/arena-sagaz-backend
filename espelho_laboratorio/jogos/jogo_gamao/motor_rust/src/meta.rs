@@ -44,9 +44,9 @@
 
 use serde::Deserialize;
 
-use crate::fatos::{aplicar, ErroAplicar, DONO_DAS_MARCADAS};
+use crate::fatos::{aplicar, ErroAplicar, Marcada, DONO_DAS_MARCADAS};
 use crate::gerador::Jogada;
-use crate::posicao::{Lugar, Posicao, PEDRAS_POR_LADO};
+use crate::posicao::{Posicao, PEDRAS_POR_LADO};
 
 /// O peso de uma unidade de avanço na nota dirigida: maior que a distância
 /// entre a pior e a melhor avaliação (−1 000 000 a +1 000 000).
@@ -106,7 +106,7 @@ pub struct Meta {
     /// Quanto já se fez até a posição do pedido.
     pub progresso: u32,
     /// Onde estão as pedras marcadas (só o `gamao_escapar` as usa).
-    pub marcadas: Vec<Lugar>,
+    pub marcadas: Vec<Marcada>,
 }
 
 /// Lê e confere a meta de um pedido. O erro é o texto do `detalhe` (a
@@ -127,7 +127,7 @@ pub fn ler_meta(valor: &serde_json::Value, pos: &Posicao, reta: u8) -> Result<Me
     let marcadas = crua
         .marcadas
         .iter()
-        .map(|t| Lugar::ler(t).ok_or_else(|| format!("meta.marcadas = {t:?}: esperava 1 a 24, m ou f")))
+        .map(|t| Marcada::ler(t).ok_or_else(|| format!("meta.marcadas = {t:?}: esperava um lugar, ou lugar+quantas por cima")))
         .collect::<Result<Vec<_>, _>>()?;
     if (tipo == TipoMeta::Escapar) == marcadas.is_empty() {
         return Err("meta.marcadas: so o gamao_escapar tem marcadas, e ele precisa delas".to_string());
