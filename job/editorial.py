@@ -1062,9 +1062,9 @@ def _medidas_do_gamao(criterio: str) -> Callable[[Mapping[str, Any]], list[dict[
     """As medidas de saida de um tipo do gamao (spec 014, T052).
 
     ⚠️ **O molde e o dos tipos de MARCO do xadrez** (`_medidas_do_xadrez` com
-    `chave_do_alvo=None`): a partida do desafio acaba ao cumprir
-    (`ic_chegada_encerra_partida`), e por isso a medida do tipo vale P para todo
-    mundo que cumpriu e nao separa ninguem. O que separa e o merito do contrato
+    `chave_do_alvo=None`): o desafio fecha na vez em que se cumpre, e por isso a
+    medida do tipo vale P para quase todo mundo que cumpriu e nao separa
+    ninguem. O que separa e o merito do contrato
     (`contracts/desafio-gamao.md` §5): as jogadas usadas, menos e melhor - a
     economia de lances, de L (as do gabarito) a 3L, com peso 1. A medida do tipo
     aparece com peso zero, no Raio-X.
@@ -1092,7 +1092,9 @@ def _publicacao_do_gamao(criterio: str, p_de_referencia: int) -> Publicacao:
     return Publicacao(
         parametros={"p": p_de_referencia, "j": 5},
         nu_maximo_de_meios_lances=2 * JOGADAS_MAXIMAS_DO_GAMAO,
-        ic_chegada_encerra_partida=True,
+        # O desafio fecha no meio, e o app deixa a pessoa continuar a partida
+        # (`DECISOES-do-dono.md` §8zzzz134). Ate 19/12/2026 era TRUE.
+        ic_chegada_encerra_partida=False,
         medidas=_medidas_do_gamao(criterio),
         co_versao_minima=VERSAO_MINIMA_DO_GAMAO,
         co_personagens=PERSONAGENS_DO_GAMAO,

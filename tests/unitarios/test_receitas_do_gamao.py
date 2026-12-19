@@ -39,6 +39,7 @@ from job.tipos_de_desafio import RECEITAS, RECEITAS_FORA_DO_AR
 from job import calibracao_gamao as calibracao
 from motores.gamao import contrato_gamao
 from motores.gamao import jogador_gamao as jg
+from motores.nucleo.chegada import LinhaDeChegada, chegada_encerra_partida
 from tests.unitarios.fakes_desafio import FakeSessaoSQL
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -103,6 +104,23 @@ def test_o_editorial_tem_os_tres_personagens_e_a_versao_minima(co_tipo):
     for publicacao in editorial_mod.EDITORIAL[co_tipo]:
         assert tuple(publicacao.co_personagens) == ("cacau", "pita", "tex")
         assert publicacao.co_versao_minima == "1.7.0"
+
+
+def test_nenhum_tipo_do_gamao_encerra_a_partida():
+    """🔒 O desafio fecha no meio, e o app deixa a pessoa continuar jogando
+    (`DECISOES-do-dono.md` §8zzzz134). O valor e o que a chegada diz: com limite
+    de jogadas, ela nunca encerra (`chegada_encerra_partida`)."""
+    publicacoes = {
+        **editorial_mod.EDITORIAL,
+        **editorial_mod.EDITORIAL_FORA_DO_AR,
+    }
+    do_gamao = {tipo: p for tipo, p in publicacoes.items() if tipo.startswith("gamao_")}
+    assert len(do_gamao) == 5
+    for co_tipo, (publicacao,) in do_gamao.items():
+        receita = {**RECEITAS, **RECEITAS_FORA_DO_AR}[co_tipo]
+        chegada = LinhaDeChegada.de_dado(receita.montar(publicacao.parametros))
+        assert publicacao.ic_chegada_encerra_partida is chegada_encerra_partida(chegada)
+        assert publicacao.ic_chegada_encerra_partida is False, co_tipo
 
 
 def test_a_escada_do_gamao_sai_do_contrato():
