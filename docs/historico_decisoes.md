@@ -12878,3 +12878,26 @@ entrada de 27/11/2026:
 **Alternativas consideradas.** *Pôr o Gamão em primeiro, como o hub do app:* o Xadrez é o jogo mais
 procurado e abre as fichas, e site e loja têm de contar a mesma história. *Traduzir a página para o alemão
 e o francês agora:* é outro trabalho (selos, telas e textos próprios), fora deste pedido.
+
+---
+
+## 2026-12-22 — O mês escolhido no Histórico e as partidas terminadas por jogo (spec 015 do app, T006 a T009)
+
+**Contexto.** Na 1.8.0 a tela do Histórico do Desafio do Dia ganha setas de mês, e o convite do
+tutorial aparece para quem terminou menos de 3 partidas do jogo. A rota do mês só respondia o atual, e o
+servidor só contava vitórias.
+
+**Decisão.** Dois acréscimos, sem migração:
+1. **`GET /v1/desafios/meu-mes?mes=AAAA-MM`**, com o campo novo `primeiro_mes` (o mês do primeiro
+   desafio aprovado e publicado até hoje). O corte é o menor entre o fim do mês e hoje: nenhum dia futuro
+   sai. `422 mes_invalido` para o malformado e o vazio; `404 mes_sem_desafio`, com o mesmo corpo, para o
+   mês que vem e para antes do primeiro, porque uma resposta diferente contaria que já há algo aprovado.
+2. **`partidas_terminadas_por_jogo`** na progressão, nas duas saídas: a `concluida` em qualquer modo, mais
+   a do desafio **resolvido**. Pelo status, quem para no objetivo parece ter largado a partida.
+
+**A prova de que a 1.7.0 não sente.** `tests/unitarios/corpos_da_1_7_0.py` guarda a resposta da rota
+gravada antes da mudança; sem `mes`, ela é a mesma, caractere a caractere, com um campo a mais no fim.
+
+**Alternativas recusadas.** *Validar o mês pelo `Query` do FastAPI:* o `422` dele não traz `codigo`, que é
+o que o app lê. *Tratar `?mes=` vazio como o mês atual:* esconderia um defeito do app. *Contar as
+terminadas pelo status:* somaria a tentativa largada, ou perderia o desafio resolvido.

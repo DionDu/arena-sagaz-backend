@@ -305,7 +305,7 @@ class ProximosPublicados(BaseModel):
 
 
 class DiaDoCalendario(BaseModel):
-    """Um dia publicado do mes corrente, para o calendario e para o card.
+    """Um dia publicado do mes pedido, para o calendario e para o card.
 
     ⚠️ **So os dias que JA CHEGARAM.** A fila tem dias futuros publicados, e eles
     ⛔ nao entram: servir um dia que ainda nao aconteceu daria ao aplicativo o que
