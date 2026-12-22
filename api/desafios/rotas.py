@@ -36,7 +36,7 @@ o esqueleto de um desafio que nao existe.
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Annotated, Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Response
@@ -65,7 +65,7 @@ from api.desafios.repositorio import DIAS_DE_CACHE, RepositorioDesafio
 from api.desafios.quadro import RepositorioQuadro
 from api.desafios.reacoes import RepositorioReacao, ServicoReacao
 from api.desafios.impedido import RepositorioImpedido
-from api.desafios.mes import RepositorioMes, ServicoMes
+from api.desafios.mes import RepositorioMes, ServicoMes, ler_mes
 from api.desafios.meu_dia import RepositorioMeuDia, ServicoMeuDia
 from api.desafios.repositorio_envio import RepositorioEnvio
 from api.desafios.servico_envio import ServicoEnvio
@@ -228,11 +228,19 @@ def obter_servico_mes(
 
 @router.get("/meu-mes", response_model=ResumoDoMes)
 async def meu_mes(
+    mes: Annotated[Optional[str], Query()] = None,
     servico: ServicoMes = Depends(obter_servico_mes),
     dono: Optional[UsuarioAutenticado] = Depends(usuario_opcional),
     _contexto: ContextoRequisicao = Depends(exigir_cabecalhos),
 ) -> ResumoDoMes:
-    """O resumo do mes corrente: o calendario, os dias passados e o total.
+    """O resumo de um mes: o calendario, os dias passados e o total.
+
+    [mes] e `AAAA-MM`; sem ele, o mes atual, que e o pedido da 1.7.0 e das
+    anteriores. Contrato: `contracts/mes-no-historico.md` (spec 015).
+
+    ⚠️ O [mes] e `str`, e nao `date` nem um padrao no `Query`: a validacao do
+    FastAPI responderia um `422` sem `codigo`, no formato dela, e o aplicativo le o
+    `codigo` (`mes_invalido`).
 
     ⚠️ **Esta rota precisa ser declarada ANTES de `/{id_desafio}`**, e a ordem e
     o unico motivo. O FastAPI casa a **primeira** que serve: com `/{id_desafio}`
@@ -256,6 +264,9 @@ async def meu_mes(
             # do dia UTC (RF-DES-007), e dois fusos veriam calendarios diferentes
             # do mesmo mes.
             dt_hoje=agora_utc().date(),
+            # `is None`, e nao "se vazio": `?mes=` chega como texto vazio, e e um
+            # pedido errado, nao um pedido pelo mes atual.
+            mes=None if mes is None else ler_mes(mes),
         )
     )
 

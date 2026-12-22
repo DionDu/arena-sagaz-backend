@@ -381,9 +381,9 @@ class MeuDia(BaseModel):
 
 
 class ResumoDoMes(BaseModel):
-    """O mes corrente de uma pessoa (RF-DES-067).
+    """Um mes de uma pessoa (RF-DES-067): o atual, ou o que ela pediu.
 
-    ⚠️ **Ele zera todo mes**, e e de proposito: todos recomecam juntos no dia 1.
+    ⚠️ **O total zera todo mes**, e e de proposito: todos recomecam juntos no dia 1.
     O acumulado de longo prazo ja tem dono (RF-DES-068) — o ranking geral por XP.
 
     ⚠️ **`resolvidos: 0` e resposta valida**, ao contrario do zero do quadro
@@ -391,6 +391,10 @@ class ResumoDoMes(BaseModel):
     propria pessoa, e a tela o traduz em convite.
     """
 
+    #: O mes RESPONDIDO, `AAAA-MM`.
     mes: str
     dias: list[DiaDoCalendario]
     resolvidos: int
+    #: O mes do primeiro desafio publicado, `AAAA-MM`: ate onde da para voltar.
+    #: ⚠️ Campo ADITIVO (spec 015): a 1.7.0 o ignora. Vai em toda resposta.
+    primeiro_mes: str

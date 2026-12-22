@@ -1,4 +1,5 @@
-"""O RESUMO DO MES — T072a (`contracts/resumo-do-mes.md`).
+"""O RESUMO DO MES — T072a (`contracts/resumo-do-mes.md`), e o mes escolhido da
+spec 015 (T006, `contracts/mes-no-historico.md`).
 
 O que estes casos protegem:
 
@@ -9,17 +10,31 @@ O que estes casos protegem:
     mesma tabela, e eles nao saem daqui;
   · ⚠️ **zero e resposta valida**, ao contrario do zero do quadro;
   · ⛔ **a ordem das rotas** — `/meu-mes` antes de `/{id_desafio}`, senao o
-    caminho vira um `422` mudo.
+    caminho vira um `422` mudo;
+  · **sem mes, a resposta e a da 1.7.0** (o retrato de `corpos_da_1_7_0.py`), e o
+    mes pedido nunca traz dia futuro. ⚠️ Estes rodam o SQL de verdade: um dublê
+    devolveria os dias que o teste escreveu, com corte ou sem corte.
 """
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from uuid import UUID, uuid4
 
 import pytest
 
-from api.desafios.mes import SQL_DIAS_DO_MES, ServicoMes, primeiro_dia_do_mes
+from api.desafios.mes import (
+    SQL_DIAS_DO_MES,
+    RepositorioMes,
+    ServicoMes,
+    ler_mes,
+    primeiro_dia_do_mes,
+    ultimo_dia_do_mes,
+)
+from api.desafios.modelos_resposta import ResumoDoMes
+from api.nucleo.excecoes import ErroNaoEncontrado, ErroNegocio
+from tests.unitarios import corpos_da_1_7_0 as da_1_7_0
 
 HOJE = date(2026, 9, 18)
 EU = "uid-eu"
@@ -34,13 +49,16 @@ class RepoFalso:
         self._linhas = linhas or []
         self.pedido: dict = {}
 
-    async def dias(self, *, id_usuario, primeiro_dia, dt_hoje):
+    async def dias(self, *, id_usuario, primeiro_dia, ultimo_dia):
         self.pedido = {
             "id_usuario": id_usuario,
             "primeiro_dia": primeiro_dia,
-            "dt_hoje": dt_hoje,
+            "ultimo_dia": ultimo_dia,
         }
         return self._linhas
+
+    async def primeiro_dia_publicado(self, *, dt_hoje):
+        return None
 
 
 def linha(
@@ -92,7 +110,7 @@ class TestOMesZera:
         await ServicoMes(repo).montar(id_usuario=EU, dt_hoje=HOJE)
 
         assert repo.pedido["primeiro_dia"] == date(2026, 9, 1)
-        assert repo.pedido["dt_hoje"] == HOJE
+        assert repo.pedido["ultimo_dia"] == HOJE
 
     @pytest.mark.asyncio
     async def test_o_mes_sai_como_ano_e_mes(self):
@@ -333,3 +351,138 @@ class TestOConvidado:
 
         dono = inspect.signature(meu_mes).parameters["dono"].default
         assert dono.dependency is usuario_opcional
+
+
+async def _montar(quem, mes=None, *, hoje=da_1_7_0.HOJE, calendario=None):
+    """O corpo do mes pelo SQL de verdade, no formato que sai pela rota."""
+    async with da_1_7_0.banco_do_mes(calendario) as sessao:
+        repo = RepositorioMes(da_1_7_0.SessaoComoADoPostgres(sessao))
+        corpo = await ServicoMes(repo).montar(
+            id_usuario=quem, dt_hoje=hoje, mes=mes and ler_mes(mes)
+        )
+    return ResumoDoMes(**corpo).model_dump(mode="json")
+
+
+def _dias(corpo):
+    """So o que decide o calendario: {dia: resolvido}."""
+    return {d["dia"]: d["resolvido"] for d in corpo["dias"]}
+
+
+class TestSemMesERetratoDa1_7_0:
+    """⚠️ F-11: a 1.7.0 esta nos aparelhos e pede sem parametro, para sempre."""
+
+    @pytest.mark.parametrize(
+        "quem, retrato",
+        [
+            (da_1_7_0.EU, da_1_7_0.RETRATO_DA_CONTA),
+            (None, da_1_7_0.RETRATO_DO_CONVIDADO),
+        ],
+        ids=["conta", "convidado"],
+    )
+    async def test_os_tres_campos_tem_o_valor_do_retrato(self, quem, retrato):
+        corpo = await _montar(quem)
+        novo = corpo.pop("primeiro_mes")
+
+        assert corpo == json.loads(retrato)
+        assert novo == "2026-09"
+
+    async def test_pedir_o_mes_atual_da_a_mesma_resposta(self):
+        assert await _montar(da_1_7_0.EU, "2026-10") == await _montar(da_1_7_0.EU)
+
+
+class TestOMesEscolhido:
+    """RF-HIS-002, 006 e 007, pelo SQL de verdade."""
+
+    async def test_o_mes_passado_vai_do_dia_1_ao_ultimo(self):
+        # ⚠️ O dia 30 e o ultimo de setembro, e o dia 1 de outubro ja e de outro
+        # mes: um corte errado em uma das pontas aparece aqui.
+        corpo = await _montar(da_1_7_0.EU, "2026-09")
+
+        assert corpo["mes"] == "2026-09"
+        assert _dias(corpo) == {"2026-09-30": True, "2026-09-10": False}
+        assert corpo["resolvidos"] == 1
+
+    async def test_o_dia_1_do_mes_passado_entra(self):
+        corpo = await _montar(None, "2026-10", hoje=date(2026, 12, 2))
+
+        assert min(_dias(corpo)) == "2026-10-01"
+        # E, visto de dezembro, outubro ja tem os dias que em 15/10 eram futuros.
+        assert max(_dias(corpo)) == "2026-10-16"
+
+    async def test_nada_de_amanha_e_nada_do_mes_que_vem(self):
+        # ⛔ O calendario do banco TEM um aprovado para 16/10 e outro para 03/11.
+        corpo = await _montar(da_1_7_0.EU)
+
+        assert max(_dias(corpo)) == "2026-10-15"
+        assert corpo["primeiro_mes"] == "2026-09"
+
+    async def test_quem_chegou_depois_ve_os_dias_como_nao_resolvidos(self):
+        # A outra pessoa so aparece no banco em outubro. Setembro vem inteiro, e
+        # sem emprestar a resolucao de ninguem.
+        corpo = await _montar(da_1_7_0.OUTRA_PESSOA, "2026-09")
+
+        assert _dias(corpo) == {"2026-09-30": False, "2026-09-10": False}
+        assert corpo["resolvidos"] == 0
+
+    async def test_mes_sem_desafio_no_meio_do_caminho_nao_e_erro(self):
+        corpo = await _montar(da_1_7_0.EU, "2026-11", hoje=date(2027, 1, 5),
+                              calendario=[c for c in da_1_7_0.CALENDARIO if c[0][:7] != "2026-11"])
+
+        assert (corpo["dias"], corpo["resolvidos"]) == ([], 0)
+
+
+class TestOPrimeiroMes:
+    """Ate onde da para voltar - e o que nao pode vazar por ele."""
+
+    async def test_o_candidato_nao_abre_mes(self):
+        # Agosto tem um desafio no banco, mas so candidato: ninguem o viu.
+        assert (await _montar(None))["primeiro_mes"] == "2026-09"
+
+    @pytest.mark.parametrize("dias", [[], ["2026-11-03"]],
+                             ids=["base vazia", "so futuro"])
+    async def test_sem_desafio_ate_hoje_e_o_mes_atual(self, dias):
+        # ⛔ So o aprovado de novembro: "2026-11" contaria que ha algo aprovado la.
+        corpo = await _montar(
+            None, calendario=[c for c in da_1_7_0.CALENDARIO if c[0] in dias]
+        )
+
+        assert corpo["primeiro_mes"] == corpo["mes"] == "2026-10"
+        assert corpo["dias"] == []
+
+    async def test_vai_tambem_na_resposta_do_mes_passado(self):
+        assert (await _montar(None, "2026-09"))["primeiro_mes"] == "2026-09"
+
+    @pytest.mark.parametrize("mes", ["2026-08", "2026-11", "2027-01"])
+    async def test_fora_do_intervalo_a_recusa_e_uma_so(self, mes):
+        with pytest.raises(ErroNaoEncontrado) as recusa:
+            await _montar(None, mes)
+
+        # ⚠️ Agosto (antes do primeiro) e novembro (futuro, com um aprovado no
+        # banco) respondem igual, letra por letra.
+        assert recusa.value.codigo == "mes_sem_desafio"
+        assert recusa.value.detalhe == "Nao ha desafios publicados neste mes."
+
+
+class TestAFormaDoMes:
+    """`AAAA-MM`, e mais nada."""
+
+    def test_o_mes_vira_o_dia_1(self):
+        assert ler_mes("2026-02") == date(2026, 2, 1)
+
+    @pytest.mark.parametrize(
+        "escrito",
+        ["", " ", "2026-13", "2026-00", "2026-1", "10/2026", "2026-10-01",
+         "2026-10\n", "0000-01", "26-10", "\u0662\u0660\u0662\u0666-10"],
+    )
+    def test_o_resto_e_recusado(self, escrito):
+        with pytest.raises(ErroNegocio) as recusa:
+            ler_mes(escrito)
+
+        assert (recusa.value.codigo, recusa.value.status_http) == ("mes_invalido", 422)
+
+    @pytest.mark.parametrize(
+        "dia, ultimo", [(date(2026, 2, 3), 28), (date(2028, 2, 3), 29),
+                        (date(2026, 4, 30), 30), (date(2026, 12, 1), 31)]
+    )
+    def test_o_ultimo_dia_do_mes(self, dia, ultimo):
+        assert ultimo_dia_do_mes(dia) == dia.replace(day=ultimo)
