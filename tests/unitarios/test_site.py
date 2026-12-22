@@ -147,12 +147,12 @@ def test_imagens_da_vitrine_respondem(cliente: TestClient):
     idiomas) e 6 selos de loja em base64 levariam o HTML de 210 KB para ~450 KB,
     que todo visitante baixaria inteiro — inclusive os idiomas que ele não vê.
     Desde o site dos quatro jogos (11/11/2026) eram 33 telas, e desde o do
-    xadrez (1.6.0) são 36: o argumento só ficou mais forte.
+    xadrez (1.6.0), 36; com o gamão (1.7.0) são 39: o argumento só ficou mais forte.
     """
     for nome, tipo in [
-        ("vitrine_inicio_pt.webp", "image/webp"),
+        ("vitrine_arena_pt.webp", "image/webp"),
         ("jogo_xadrez_es.webp", "image/webp"),
-        ("desafio_xadrez_en.webp", "image/webp"),
+        ("desafio_gamao_en.webp", "image/webp"),
         ("vitrine_rivais_en_escuro.webp", "image/webp"),
         ("jogo_quatro_es.webp", "image/webp"),
         ("appstore_pt.svg", "image/svg+xml"),
@@ -180,8 +180,8 @@ def test_todo_idioma_tem_captura_e_selo(cliente: TestClient):
     # como EXEMPLO, e isso não é uma tela da página.
     html = re.sub(r"<script>.*?</script>", "", cliente.get("/").text, flags=re.DOTALL)
     telas = re.findall(r'<img data-tela="([a-z_]+)"( data-tema)?', html)
-    # Os 5 jogos + o Desafio do Dia + o trio "por dentro".
-    assert len(telas) == 9, telas
+    # Os 6 jogos + o Desafio do Dia + o trio "por dentro".
+    assert len(telas) == 10, telas
     for idioma in ("pt", "en", "es"):
         for chave, tem_tema in telas:
             assert cliente.get(f"/img/{chave}_{idioma}.webp").status_code == 200, (chave, idioma)
@@ -198,12 +198,12 @@ def test_moldura_de_celular_sem_notch_proprio(cliente: TestClient):
     assert ".fone::before" not in cliente.get("/").text
 
 
-def test_os_cinco_jogos_estao_na_pagina(cliente: TestClient):
+def test_os_seis_jogos_estao_na_pagina(cliente: TestClient):
     """O site nasceu quando só existia o Jogo dos Pontinhos e ficou três versões
-    do app falando só dele. Este teste trava a vitrine dos cinco jogos (o xadrez
-    desde a 1.6.0): cada um tem o seu cartão, com captura, nome e descrição."""
+    do app falando só dele. Este teste trava a vitrine dos seis jogos (o xadrez
+    desde a 1.6.0, o gamão desde a 1.7.0): cada um tem o seu cartão, com captura, nome e descrição."""
     html = cliente.get("/").text
-    for jogo in ("xadrez", "damas", "velha", "pontinhos", "quatro"):
+    for jogo in ("xadrez", "damas", "gamao", "velha", "pontinhos", "quatro"):
         assert f'data-tela="jogo_{jogo}"' in html, jogo
         assert f'data-i="jogo_{jogo}_d"' in html, jogo
     assert 'id="desafio"' in html  # a seção do Desafio do Dia
@@ -245,20 +245,44 @@ def test_o_video_e_o_poster_que_o_script_pede_existem(cliente: TestClient):
         assert cliente.get(f"/img/{poster.group(1)}_{idioma}.webp").status_code == 200, idioma
 
 
-def test_o_site_fala_dos_cinco_jogos(cliente: TestClient):
-    """O texto sai das fichas da 1.6.0 (a v7): cinco jogos, nos três idiomas. O
-    "quatro jogos" da 1.4.0 só pode sobrar nos comentários que contam a história
-    (fora do `<script>` e do texto visível), e o FAQ responde quem não sabe xadrez."""
+def test_o_site_fala_dos_seis_jogos(cliente: TestClient):
+    """O texto sai das fichas da 1.7.0 (a v9): seis jogos, nos três idiomas. A
+    contagem das versões anteriores ("quatro", "cinco") só pode sobrar nos
+    comentários que contam a história, e o FAQ responde quem não sabe xadrez
+    (faq8) e quem nunca jogou gamão (faq9)."""
     import re
 
     script = re.search(r"<script>(.*?)</script>", cliente.get("/").text, flags=re.DOTALL).group(1)
-    # As linhas de comentário (`//`) saem: lá o histórico pode citar a 1.4.0.
-    textos = "\n".join(l for l in script.splitlines() if not l.strip().startswith("//"))
-    for velho in ("quatro jogos", "four games", "cuatro juegos", "Quatro clássicos", "Four classics"):
+    # As linhas de comentário (`//`) saem: lá o histórico pode citar versões antigas.
+    textos = "\n".join(l for l in script.splitlines() if not l.strip().startswith("//")).lower()
+    for velho in (
+        "quatro jogos", "four games", "cuatro juegos", "quatro clássicos", "four classics", "cuatro clásicos",
+        "cinco jogos", "five games", "cinco juegos", "cinco clássicos", "five classics", "cinco clásicos",
+    ):
         assert velho not in textos, velho
-    for novo in ('jogo_xadrez_t: "Xadrez"', 'jogo_xadrez_t: "Chess"', 'jogo_xadrez_t: "Ajedrez"'):
+    for novo in (
+        'jogo_xadrez_t: "xadrez"', 'jogo_xadrez_t: "chess"', 'jogo_xadrez_t: "ajedrez"',
+        'jogo_gamao_t: "gamão"', "seis clássicos", "six classics", "seis clásicos",
+    ):
         assert novo in textos, novo
+    # Em inglês e em espanhol o jogo tem o mesmo nome: por isso a conta é dois.
+    assert textos.count('jogo_gamao_t: "backgammon"') == 2
+    # Uma pergunta por idioma: três de cada.
     assert textos.count("faq8_q:") == 3
+    assert textos.count("faq9_q:") == 3
+
+
+def test_o_magno_nao_e_prometido_no_gamao(cliente: TestClient):
+    """No gamão só jogam Cacau, Pita e Tex (o nível Sagaz exige quase perfeição
+    medida). O cartão do jogo nomeia os três, e não pode citar o Magno nem
+    prometer "os quatro rivais", como o cartão do xadrez faz com razão."""
+    import re
+
+    descricoes = re.findall(r'jogo_gamao_d: "([^"]+)"', cliente.get("/").text)
+    assert len(descricoes) == 3
+    for texto in descricoes:
+        assert all(nome in texto for nome in ("Cacau", "Pita", "Tex")), texto
+        assert not re.search(r"Magno|quatro rivais|four rivals|cuatro rivales", texto), texto
 
 
 # ── O vídeo da vitrine ───────────────────────────────────────────────────────
@@ -267,7 +291,7 @@ def test_o_site_fala_dos_cinco_jogos(cliente: TestClient):
 def test_video_existe_nos_tres_idiomas(cliente: TestClient):
     """A prévia do hero troca com o idioma, como as capturas."""
     for idioma in ("pt", "en", "es"):
-        r = cliente.get(f"/video/previa_xadrez_{idioma}.mp4", headers={"Range": "bytes=0-1023"})
+        r = cliente.get(f"/video/previa_gamao_{idioma}.mp4", headers={"Range": "bytes=0-1023"})
         assert r.status_code == 206, idioma
         assert r.headers["content-type"].startswith("video/mp4"), idioma
 
@@ -279,7 +303,7 @@ def test_video_atende_faixa_de_bytes(cliente: TestClient):
     preto justamente no aparelho do público do app. O pedido de uma faixa tem
     de voltar `206`, com exatamente os bytes pedidos e o `Content-Range`.
     """
-    r = cliente.get("/video/previa_xadrez_pt.mp4", headers={"Range": "bytes=0-99"})
+    r = cliente.get("/video/previa_gamao_pt.mp4", headers={"Range": "bytes=0-99"})
     assert r.status_code == 206
     assert len(r.content) == 100
     assert r.headers["content-range"].startswith("bytes 0-99/")

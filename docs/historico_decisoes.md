@@ -12853,3 +12853,28 @@ ignora o campo, e o novo, sem ele, não mostra o replay do gamão em vez de most
 por jogo numa rota que hoje não conhece jogo nenhum.
 
 **Não é segredo novo:** o desafio publicado já leva a semente ao aparelho de quem o joga.
+
+## 2026-12-22 — O site com o Gamão: seis jogos, o texto da v9 e as telas da 1.7.0
+
+**Contexto.** A 1.7.0 está no ar nas duas lojas, e o site (`site/index.html`) ainda falava de cinco
+jogos, com o hub, o desafio e o vídeo da 1.6.0.
+
+**Decisão** (pedido do dono, 22/12/2026, direto na `main`, sem branch própria). O mesmo caminho da
+entrada de 27/11/2026:
+1. **O texto sai das fichas da v9** (`arena-sagaz-frontend/specs/014-jogo-gamao/textos-fichas-lojas.md`),
+   nos 3 idiomas: "Seis clássicos", o gamão no hero, no desafio do dia e no rodapé, e "os seis jogos" no
+   "Sem internet" e no FAQ. O FAQ ganhou "Nunca joguei gamão. Dá para aprender?", com a resposta das
+   novidades da App Store. O cartão do Gamão nomeia Cacau, Pita e Tex, porque o Magno não joga; há teste.
+2. **O cartão do Gamão é o terceiro**, na ordem da descrição curta das fichas (Xadrez, Damas, Gamão): o
+   Xadrez segue na frente, e a novidade fecha a primeira linha. A grade passa a 3 + 3 sem mudar o CSS.
+3. **Telas e vídeo da 1.7.0, com nomes novos** (o cache é de 1 dia), das capturas cruas de iOS de
+   21/12/2026 (1320x2868 → 440x956, WebP 82): `jogo_gamao`, `desafio_gamao`, `vitrine_arena[_escuro]` (o
+   hub de seis jogos, também o pôster) e `previa_gamao_<idioma>.mp4` (886x1920, 26,5 s, ~5 MB). As telas
+   dos rivais e do ranking não mudaram e ficaram.
+4. **As peças da 1.6.0 foram arquivadas** em `site/_arquivo/site_1.6.0_dez2026/` pelo `mover_com_log.ps1`.
+5. **Correção no caminho:** o site ainda dizia que o app tem três idiomas. São cinco desde a 1.6.1
+   (alemão e francês); o FAQ e o bloco "Claro ou escuro" foram corrigidos.
+
+**Alternativas consideradas.** *Pôr o Gamão em primeiro, como o hub do app:* o Xadrez é o jogo mais
+procurado e abre as fichas, e site e loja têm de contar a mesma história. *Traduzir a página para o alemão
+e o francês agora:* é outro trabalho (selos, telas e textos próprios), fora deste pedido.
