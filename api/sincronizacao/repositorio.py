@@ -2421,6 +2421,50 @@ class RepositorioSincronizacao:
         )
         return {linha[0]: int(linha[1]) for linha in resultado.all()}
 
+    async def partidas_terminadas_por_jogo(self, id_usuario: str) -> dict[str, int]:
+        """Quantas partidas a pessoa TERMINOU em cada jogo, derivadas do log.
+
+        É o que diz ao app se a pessoa ainda é nova naquele jogo: o convite do
+        tutorial aparece para quem terminou menos de 3 (spec 015, RF-TUT-020). Sem o
+        número do servidor, quem troca de aparelho seria convidado de novo a
+        aprender um jogo que joga há meses.
+
+        ⚠️ **Não é a consulta de [vitorias_por_jogo] sem um filtro.** Aqui valem os
+        três modos (contra a CPU, 2 jogadores e desafio) e qualquer resultado: perder
+        também é ter jogado. Conta a partida que está:
+
+        * ``concluida``, em qualquer modo; ou
+        * num desafio que ela **resolveu**, seja qual for o status. Quem para no
+          objetivo deixa a partida ``em_andamento``, e o job de 7 dias a passa a
+          ``abandonada``: pelo status, um desafio resolvido parece partida largada.
+
+        O desafio que ela tentou e não resolveu não conta (RF-TUT-114).
+
+        ⚠️ O desafio entra por ``EXISTS``, e não por ``JOIN``: o ``JOIN`` repetiria a
+        partida a cada linha que casasse, e quem resolve e joga até o fim contaria
+        duas vezes. Com ``EXISTS``, cada partida é uma linha só.
+
+        Derivado a cada leitura, sem coluna nova, pelo mesmo motivo das vitórias.
+        Devolve ``{}`` para quem não terminou nada."""
+        resultado = await self.sessao.execute(
+            text(
+                """
+                SELECT p.co_jogo, count(*) AS nu
+                  FROM partida.vw001_partida p
+                 WHERE p.id_usuario = :id
+                   AND (p.co_status = 'concluida'
+                        OR EXISTS (SELECT 1
+                                     FROM desafio_dia.vw003_resolucao r
+                                     JOIN desafio_dia.vw002_tentativa t
+                                       ON t.id_tentativa = r.id_tentativa
+                                    WHERE t.id_partida = p.id_partida))
+                 GROUP BY p.co_jogo
+                """
+            ),
+            {"id": id_usuario},
+        )
+        return {linha[0]: int(linha[1]) for linha in resultado.all()}
+
     async def dias_com_desafio_resolvido(self, id_usuario: str) -> list[str]:
         """Os dias (``AAAA-MM-DD``) em que a pessoa resolveu o Desafio do Dia,
         em ordem crescente - a base das conquistas do desafio (05/10/2026).
@@ -2488,6 +2532,9 @@ class RepositorioSincronizacao:
         # resolução na fila, por exemplo). Por isso ele é lido aqui, antes do
         # desvio de "usuário sem linha", e vai nas duas saídas.
         por_jogo = await self.vitorias_por_jogo(id_usuario)
+        # As partidas terminadas por jogo, também do log: quem só joga a dois ou só
+        # o desafio não tem linha de progressão, e já conhece o jogo.
+        terminadas = await self.partidas_terminadas_por_jogo(id_usuario)
         # Os dias com desafio resolvido, pelo mesmo motivo: a resolução existe
         # mesmo para quem nunca pontuou numa partida (quem só joga o desafio).
         dias_desafio = await self.dias_com_desafio_resolvido(id_usuario)
@@ -2512,6 +2559,7 @@ class RepositorioSincronizacao:
                 "nu_dias_jogados": 0,
                 "vitorias_por_jogo": por_jogo,
                 "dias_desafio_resolvido": dias_desafio,
+                "partidas_terminadas_por_jogo": terminadas,
                 "nu_nivel": 1,
                 "co_patente": "aprendiz",
                 "conquistas": conquistas,
@@ -2535,6 +2583,10 @@ class RepositorioSincronizacao:
         # contrato: app antigo ignora, e app novo lê a AUSÊNCIA como "não sei" -
         # nunca como "nenhum dia". Vai sempre, inclusive vazio.
         saida["dias_desafio_resolvido"] = dias_desafio
+        # `partidas_terminadas_por_jogo` é campo ADITIVO (22/12/2026, spec 015), pelo
+        # mesmo contrato: app antigo ignora, e app novo lê a AUSÊNCIA como "não sei".
+        # Vai sempre, inclusive vazio.
+        saida["partidas_terminadas_por_jogo"] = terminadas
         if ultimo is not None:
             saida["nu_sequencia_atual"] = seq
             saida["dt_ultimo_dia_jogado"] = ultimo
