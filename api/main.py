@@ -21,6 +21,7 @@ from api.ranking import rotas as rotas_ranking
 from api.sincronizacao import rotas as rotas_sync
 from api.site import pagina_card_do_dia
 from api.site import rotas as rotas_site
+from api.tutoriais import rotas as rotas_tutoriais
 
 log = obter_logger("api.main")
 
@@ -98,6 +99,10 @@ app.include_router(rotas_desafios.router, prefix="/v1/desafios")
 # aparelho. A VERSAO do dia nao depende desta rota - quem a grava e a leitura
 # do desafio de hoje, que o app 1.3 ja chama.
 app.include_router(rotas_aparelhos.router, prefix="/v1/aparelhos")
+# O uso do tutorial (spec 015): quem aceitou o convite e ate que passo foi, do app
+# 1.8.0 em diante. Aceita convidado, mas um token que nao vale e 401, e nao
+# convidado (ver `api/tutoriais/dependencias.py`).
+app.include_router(rotas_tutoriais.router, prefix="/v1/tutoriais")
 # O card do dia (PRD dos cards de compartilhamento, §4): a leitura da página do
 # dono que desenha os stories. ⚠️ Pública e só de leitura, como o `/hoje`, e sem
 # anotar visita de aparelho (ver a docstring de `api/card_do_dia/rotas.py`).

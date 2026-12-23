@@ -12901,3 +12901,32 @@ gravada antes da mudança; sem `mes`, ela é a mesma, caractere a caractere, com
 **Alternativas recusadas.** *Validar o mês pelo `Query` do FastAPI:* o `422` dele não traz `codigo`, que é
 o que o app lê. *Tratar `?mes=` vazio como o mês atual:* esconderia um defeito do app. *Contar as
 terminadas pelo status:* somaria a tentativa largada, ou perderia o desafio resolvido.
+
+---
+
+## 2026-12-23 — O registro de uso do tutorial (spec 015 do app, T052 a T056)
+
+**Contexto.** A 1.8.0 leva o tutorial no tabuleiro aos seis jogos, e o dono quer saber se ele funciona:
+quem aceita o convite, até que passo vai e onde para. Na 1.7.0 isso ia no `js_extra` da partida do gamão,
+que só sobe com conta: o convidado, a resposta que mais interessa, ficava de fora.
+
+**Decisão.** A tabela `log.tb005_uso_tutorial` (migração `0044`, validada pelo dono em 23/12/2026) e
+`POST /v1/tutoriais/usos`, no módulo `api/tutoriais/`:
+1. **A linha é do aparelho que a criou.** O identificador nasce no app, e o reenvio cai na mesma linha: fica
+   o maior passo e o maior tempo de cada passo, e só o `INSERT` escreve a pessoa. A exclusão de conta a
+   esvazia, e um reenvio atrasado não a traz de volta.
+2. **Token que não vale é `401`**, e não convidado como nas outras rotas de conta opcional: aqui isso
+   gravaria sem pessoa, para sempre, a linha de uma conta. O app guarda a linha e tenta depois.
+3. **O que o banco recusaria sai como `422`.** O app descarta um `422` e reenvia um `500`. Isso vale também
+   para escrever a recusa: o `422` padrão do FastAPI repete o valor recusado e estoura com um `NaN` ou um
+   emoji cortado. Por isso a rota tem uma `APIRoute` própria, que diz o lugar e não o valor.
+
+⚠️ **A `0044` vem antes do deploy**, no `des` e no `prd`: sem a tabela, a exclusão de conta quebra.
+
+**A prova no Postgres.** Os testes rodam o upsert num SQLite, com seis trechos trocados. O que é só do
+Postgres (a junção dos JSON, `GREATEST`, `LEAST`) roda no `des` pelo `scripts/conferir_uso_do_tutorial.py`, que
+importa as mesmas expressões e as aplica a duas linhas escritas num `SELECT` só-leitura.
+
+**Alternativas recusadas.** *Trocar o `422` da API inteira:* muda a resposta de rotas publicadas sem
+necessidade. *Uma tabela filha para o tempo por passo:* até 20 linhas por uso para uma pergunta só, que
+`jsonb_each_text` responde.
