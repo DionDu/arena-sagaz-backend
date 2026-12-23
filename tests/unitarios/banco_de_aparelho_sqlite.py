@@ -18,14 +18,20 @@ O SQLite entende `ON CONFLICT ... DO NOTHING/DO UPDATE`, `RETURNING`, `COALESCE`
 e `CASE`, e o `ATTACH` dá a ele schemas com nome (`log.`, `conta.`,
 `partida.`), como o Postgres tem. ⚠️ **O que ele NÃO prova** é o que é só do
 Postgres: os tipos `UUID`, `NUMERIC(4,2)` e `JSONB`, e o `CAST(... AS JSONB)`.
-Esse último é a ÚNICA troca feita no SQL do repositório (ver
+Esse último é a ÚNICA troca feita no SQL do repositório do aparelho (ver
 `trocar_cast_jsonb`); os tipos são conferidos contra o documento validado pelo
 dono em `test_migracao_aparelho_bate_com_data_model.py`.
+
+⚠️ **O uso do tutorial (spec 015, T054) mora no mesmo banco**, porque a linha dele
+aponta para a do aparelho e a exclusão de conta mexe nas duas tabelas. O upsert dele
+usa mais do Postgres, e as trocas estão todas em `TROCAS_DO_USO`; a junção dos dois
+JSON, que elas reescrevem, é provada no Postgres de verdade por
+`scripts/conferir_uso_do_tutorial.py`.
 """
 from __future__ import annotations
 
 import sqlite3
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 
 import pytest
@@ -34,6 +40,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.pool import StaticPool
 
 from api.aparelhos import repositorio
+from api.tutoriais import repositorio as repositorio_do_uso
 
 # O `sqlite3` do Python não sabe guardar `date` nem `Decimal` sem um adaptador
 # (o de `date` existia e foi depreciado no 3.12). O repositório manda os dois
@@ -41,6 +48,9 @@ from api.aparelhos import repositorio
 # guarda de qualquer forma.
 sqlite3.register_adapter(date, lambda d: d.isoformat())
 sqlite3.register_adapter(Decimal, str)
+# O instante também vira texto. ⚠️ A ordem do texto é a do tempo só porque todos
+# chegam em UTC (`api/tutoriais/regras.py::em_utc`): é o que o `max` do SQLite compara.
+sqlite3.register_adapter(datetime, lambda d: d.isoformat())
 
 #: O trecho que o SQLite não entende, e o que entra no lugar dele.
 CAST_JSONB = "CAST(:js_espaco_app AS JSONB)"
@@ -59,6 +69,32 @@ def trocar_cast_jsonb(monkeypatch: pytest.MonkeyPatch) -> None:
         original = getattr(repositorio, nome)
         assert CAST_JSONB in original, f"{nome} já não grava o JSONB com CAST"
         monkeypatch.setattr(repositorio, nome, original.replace(CAST_JSONB, ":js_espaco_app"))
+
+
+#: O que o upsert do uso escreve no jeito do Postgres, e o mesmo no do SQLite.
+TROCAS_DO_USO = (
+    ("CAST(:js_tempo_passos AS JSONB)", ":js_tempo_passos"),
+    ("'{}'::jsonb", "'{}'"),
+    # Com dois valores, o `max` e o `min` do SQLite são o maior e o menor DOS DOIS;
+    # com um só, são a agregação, que se escreve igual nos dois bancos.
+    ("GREATEST(", "max("),
+    ("LEAST(", "min("),
+    ("jsonb_each_text(", "json_each("),
+    ("jsonb_object_agg(", "json_group_object("),
+)
+
+
+def trocar_sql_do_uso(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Escreve o upsert do uso do tutorial no jeito do SQLite.
+
+    ⚠️ **Confere antes de trocar**, como em `trocar_cast_jsonb`: um trecho que suma do
+    repositório falha aqui, em vez de o teste rodar um SQL que não é o de produção.
+    """
+    sql = repositorio_do_uso.SQL_GRAVAR_USO
+    for do_postgres, do_sqlite in TROCAS_DO_USO:
+        assert do_postgres in sql, f"o upsert do uso já não tem {do_postgres}"
+        sql = sql.replace(do_postgres, do_sqlite)
+    monkeypatch.setattr(repositorio_do_uso, "SQL_GRAVAR_USO", sql)
 
 
 #: As tabelas, na forma mais próxima da `0036` que o SQLite aceita. A ordem e os
@@ -100,11 +136,50 @@ _ESQUEMA = (
         PRIMARY KEY (id_aparelho, dt_dia_local)
     )
     """,
+    # O uso do tutorial (a 0044), com os cinco `CHECK`: eles são SQL comum, e o upsert
+    # tem de deixar toda linha de acordo com eles.
+    """
+    CREATE TABLE log.tb005_uso_tutorial (
+        id_uso_tutorial      TEXT PRIMARY KEY,
+        id_aparelho          TEXT NOT NULL REFERENCES tb003_aparelho(id_aparelho),
+        id_usuario           TEXT,
+        co_jogo              TEXT NOT NULL,
+        co_variante          TEXT NOT NULL,
+        nu_versao_tutorial   INTEGER NOT NULL,
+        co_personagem        TEXT NOT NULL,
+        co_origem            TEXT NOT NULL,
+        co_modo              TEXT,
+        co_resposta_convite  TEXT,
+        qt_passos            INTEGER NOT NULL,
+        nu_passo_maximo      INTEGER NOT NULL DEFAULT 0,
+        ic_concluido         BOOLEAN NOT NULL DEFAULT FALSE,
+        js_tempo_passos      TEXT NOT NULL DEFAULT '{}',
+        dh_inicio            TEXT NOT NULL,
+        dh_fim               TEXT NOT NULL,
+        nu_offset_minuto     INTEGER,
+        co_versao_app        TEXT NOT NULL,
+        co_idioma            TEXT,
+        dh_registro          TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT ck001_origem
+            CHECK (co_origem IN ('convite', 'botao_partida', 'botao_escolha')),
+        CONSTRAINT ck002_modo
+            CHECK (co_modo IS NULL OR co_modo IN ('vs_cpu', 'pvp_local', 'desafio')),
+        CONSTRAINT ck003_resposta
+            CHECK (co_resposta_convite IS NULL
+                   OR (co_origem = 'convite'
+                       AND co_resposta_convite IN ('aceito', 'recusado'))),
+        CONSTRAINT ck004_passos
+            CHECK (qt_passos > 0 AND nu_passo_maximo BETWEEN 0 AND qt_passos),
+        CONSTRAINT ck005_concluido
+            CHECK (ic_concluido = (nu_passo_maximo = qt_passos))
+    )
+    """,
     # As views moram no MESMO banco anexado das tabelas, e por isso as citam
     # sem o prefixo: no SQLite uma view de um banco anexado só enxerga o
     # próprio banco.
     "CREATE VIEW log.vw003_aparelho AS SELECT * FROM tb003_aparelho",
     "CREATE VIEW log.vw004_aparelho_dia AS SELECT * FROM tb004_aparelho_dia",
+    "CREATE VIEW log.vw005_uso_tutorial AS SELECT * FROM tb005_uso_tutorial",
     # A conta: a view que o repositório lê, e as quatro tabelas que a exclusão
     # apaga (`api/conta/repositorio.py::remover_dados_vinculados`).
     "CREATE TABLE conta.vw001_usuario (id_usuario TEXT, co_identidade_externa TEXT)",
