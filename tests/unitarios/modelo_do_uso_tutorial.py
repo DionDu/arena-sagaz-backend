@@ -133,3 +133,29 @@ def linhas_de_exemplo() -> dict[str, dict[str, Any]]:
         exemplos[pedaco[2]] = linha
     assert sorted(exemplos) == list("ABCDE"), "o §1.3 mudou de forma"
     return exemplos
+
+
+def corpo_do_exemplo(linha: dict[str, Any]) -> dict[str, Any]:
+    """A linha do §1.3 como o app a mandaria (`uso-do-tutorial.md` §1).
+
+    ⚠️ O aparelho e a pessoa não entram (vêm do pedido), nem a conclusão (o
+    servidor a calcula).
+    """
+    return {
+        "id": linha["id_uso_tutorial"],
+        "jogo": linha["co_jogo"],
+        "variante": linha["co_variante"],
+        "versao_tutorial": linha["nu_versao_tutorial"],
+        "personagem": linha["co_personagem"],
+        "origem": linha["co_origem"],
+        "modo": linha["co_modo"],
+        "resposta": linha["co_resposta_convite"],
+        "passos": linha["qt_passos"],
+        "passo_maximo": linha["nu_passo_maximo"],
+        "tempos": linha["js_tempo_passos"],
+        "inicio": linha["dh_inicio"].replace(" ", "T"),
+        "fim": linha["dh_fim"].replace(" ", "T"),
+        "offset": linha["nu_offset_minuto"],
+        "versao_app": linha["co_versao_app"],
+        "idioma": linha["co_idioma"],
+    }
