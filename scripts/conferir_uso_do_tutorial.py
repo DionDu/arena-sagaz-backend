@@ -1,4 +1,4 @@
-"""A prova do uso do tutorial contra o Postgres do `des`, SÓ LENDO (spec 015, T054).
+"""A prova do uso do tutorial contra o Postgres do `des`, SÓ LENDO (spec 015, T054 e T062).
 
 ═══════════════════════════════════════════════════════════════════════════
 POR QUE ESTE SCRIPT EXISTE
@@ -17,6 +17,13 @@ apelidos, roda as mesmas expressões.
 ⚠️ **As expressões são importadas do repositório, e não copiadas.** Uma cópia
 continuaria verde no dia em que o original mudasse.
 
+Pelo mesmo caminho se prova a consulta do painel
+(`ferramentas/consultas_sql/uso_do_tutorial_por_jogo.sql`, na raiz): o arquivo de
+verdade, dividido em blocos pelo divisor do painel, com a view trocada por linhas
+escritas à mão. Primeiro as cinco do `data-model.md` §1.3, que o dono validou; depois
+um grupo de pessoas do mesmo jogo, porque com uma linha por jogo a mediana e a ordem
+dos passos não teriam como errar.
+
 ═══════════════════════════════════════════════════════════════════════════
 ⚠️ SOMENTE LEITURA, E SÓ O `des`
 ═══════════════════════════════════════════════════════════════════════════
@@ -34,9 +41,11 @@ Saída 0 só quando todas as condições fecham.
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import json
 import sys
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -55,8 +64,18 @@ from sqlalchemy.pool import NullPool  # noqa: E402
 from api.tutoriais.repositorio import REENVIO  # noqa: E402
 from scripts.conferir_portao_t050 import Relatorio, url_do_des  # noqa: E402
 from scripts.identificar_banco import _nomear_ambiente  # noqa: E402
+from tests.unitarios.modelo_do_uso_tutorial import (  # noqa: E402
+    linhas_da_tabela_de_colunas,
+    linhas_de_exemplo,
+    secao_1,
+)
+
+RAIZ_ECOSSISTEMA = RAIZ_BACKEND.parent
+CONSULTA = RAIZ_ECOSSISTEMA / "ferramentas" / "consultas_sql" / "uso_do_tutorial_por_jogo.sql"
 
 C_REENVIO = "(a) o reenvio: o maior passo, o maior tempo de cada passo e a conclusão recalculada"
+C_EXEMPLOS = "(b) a consulta do painel sobre as cinco linhas de exemplo do data-model.md"
+C_GRUPO = "(c) a consulta do painel sobre sete pessoas no mesmo tutorial"
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -194,6 +213,244 @@ async def _conferir_reenvio(conexao: AsyncConnection, relatorio: Relatorio) -> N
 
 
 # ═══════════════════════════════════════════════════════════════════════════
+# (b) e (c) A consulta do painel
+# ═══════════════════════════════════════════════════════════════════════════
+
+VIEW = "log.vw005_uso_tutorial"
+
+#: O que uma linha de resultado é aqui: os valores, na ordem das colunas.
+Tabela = list[tuple[Any, ...]]
+
+
+def _blocos_da_consulta() -> list[str]:
+    """O `.sql` de verdade, dividido pelo divisor do próprio painel.
+
+    O painel não é um pacote instalável, e o `sql_em_blocos.py` só depende da
+    biblioteca padrão: é carregado pelo caminho, sem pôr a pasta dele no `sys.path`.
+    """
+    caminho = RAIZ_ECOSSISTEMA / "painel" / "servidor" / "sql_em_blocos.py"
+    receita = importlib.util.spec_from_file_location("sql_em_blocos", caminho)
+    modulo = importlib.util.module_from_spec(receita)
+    # O `@dataclass` procura o módulo em `sys.modules` ao montar a classe.
+    sys.modules[receita.name] = modulo
+    receita.loader.exec_module(modulo)
+    return [bloco.codigo for bloco in modulo.dividir(CONSULTA.read_text(encoding="utf-8"))]
+
+
+def _no_lugar_da_view(linhas: list[dict[str, Any]]) -> str:
+    """As [linhas] como uma subconsulta com as colunas e os tipos da view.
+
+    Os tipos saem do §1.1 do documento, que o cadeado da migração já compara com a
+    `0044`. O JSON vai dentro do texto do SQL, com a aspa simples dobrada, porque a
+    consulta não tem parâmetros.
+    """
+    tipos = ", ".join(
+        f"{coluna} {tipo}" for coluna, tipo, _ in linhas_da_tabela_de_colunas(secao_1())
+    )
+    dado = json.dumps(linhas, ensure_ascii=False).replace("'", "''")
+    return f"(SELECT * FROM jsonb_to_recordset('{dado}'::jsonb) AS linha({tipos}))"
+
+
+async def _rodar_a_consulta(
+    conexao: AsyncConnection, linhas: list[dict[str, Any]]
+) -> list[Tabela]:
+    """O resultado de cada bloco do `.sql`, com [linhas] no lugar da view."""
+    tabelas: list[Tabela] = []
+    for codigo in _blocos_da_consulta():
+        if VIEW not in codigo:
+            raise SystemExit(f"⛔ um bloco de {CONSULTA.name} não lê a {VIEW}.")
+        # O `AS vista` é para o bloco que lê a view sem apelido.
+        fonte = _no_lugar_da_view(linhas)
+        sem_apelido = codigo.replace(f"{VIEW} as U", f"{fonte} as U")
+        sql = sem_apelido.replace(VIEW, f"{fonte} as vista")
+        # `exec_driver_sql` manda o texto como está: o `text()` leria os `::` do JSON.
+        resultado = await conexao.exec_driver_sql(sql)
+        tabelas.append([tuple(linha) for linha in resultado])
+    return tabelas
+
+
+def _d(texto: str) -> Decimal:
+    return Decimal(texto)
+
+
+#: Os três blocos sobre as cinco linhas do §1.3, contados à mão no documento.
+ESPERADO_DOS_EXEMPLOS: list[tuple[str, Tabela]] = [
+    (
+        "o convite",
+        # jogo, versão, convidados, aceitaram, recusaram, sem resposta, % aceitou,
+        # pelo botão, concluíram, % concluiu
+        [
+            ("damas", 1, 0, 0, 0, 0, None, 1, 0, _d("0.0")),
+            ("pontinhos", 1, 0, 0, 0, 0, None, 1, 1, _d("100.0")),
+            ("quatro", 1, 1, 1, 0, 0, _d("100.0"), 0, 1, _d("100.0")),
+            # Recusou: ninguém aprendeu, e não há sobre quem calcular a conclusão.
+            ("velha", 1, 1, 0, 1, 0, _d("0.0"), 0, 0, None),
+            ("xadrez", 1, 1, 1, 0, 0, _d("100.0"), 0, 0, _d("0.0")),
+        ],
+    ),
+    (
+        "em que passo param",
+        # Uma pessoa por jogo: tirando a chegada, a ordem ainda não dá para saber.
+        [
+            (
+                "damas", 1, "anglo", 9, 14, "parou aqui",
+                "um destes: alcance_da_dama, comer, comer_varias, coroacao, "
+                "objetivo, obrigatorio, pedra_anda, recuo_da_pedra",
+                1, _d("100.0"),
+            ),
+            (
+                "pontinhos", 1, "(todas)", 9, 9, "foi até o fim",
+                "um destes: entregar_poucas, fechar, fim, joga_de_novo, "
+                "objetivo, poderes, riscar, terceiro_lado",
+                1, _d("100.0"),
+            ),
+            (
+                "quatro", 1, "(todas)", 9, 9, "foi até o fim",
+                "um destes: bloquear, centro, duas_ameacas, empate, objetivo, "
+                "poderes, queda, vez",
+                1, _d("100.0"),
+            ),
+            (
+                "xadrez", 1, "(todas)", 4, 20, "parou aqui",
+                "um destes: bispo, objetivo, torre",
+                1, _d("100.0"),
+            ),
+        ],
+    ),
+    (
+        "o tempo mediano por passo",
+        # Com uma pessoa por jogo, a mediana é o tempo dela.
+        [
+            (jogo, 1, roteiro, "1" if passo == "chegada" else f"2 a {len(passos)}", passo, 1, _d(segundos))
+            for jogo, roteiro, passos in [
+                (
+                    "damas",
+                    "anglo",
+                    {
+                        "chegada": "1.2", "alcance_da_dama": "8.8", "comer": "2.1",
+                        "comer_varias": "1.9", "coroacao": "2.3", "objetivo": "1.5",
+                        "obrigatorio": "2.6", "pedra_anda": "1.4", "recuo_da_pedra": "6.1",
+                    },
+                ),
+                (
+                    "pontinhos",
+                    "(todas)",
+                    {
+                        "chegada": "2.0", "entregar_poucas": "9.1", "fechar": "3.5",
+                        "fim": "2.7", "joga_de_novo": "4.2", "objetivo": "3.9",
+                        "poderes": "4.4", "riscar": "3.0", "terceiro_lado": "6.3",
+                    },
+                ),
+                (
+                    "quatro",
+                    "(todas)",
+                    {
+                        "chegada": "2.8", "bloquear": "6.0", "centro": "4.1",
+                        "duas_ameacas": "7.2", "empate": "3.3", "objetivo": "5.1",
+                        "poderes": "5.6", "queda": "4.7", "vez": "4.3",
+                    },
+                ),
+                (
+                    "xadrez",
+                    "(todas)",
+                    {"chegada": "3.1", "bispo": "2.9", "objetivo": "6.4", "torre": "5.2"},
+                ),
+            ]
+            for passo, segundos in passos.items()
+        ],
+    ),
+]
+
+
+def _grupo() -> list[dict[str, Any]]:
+    """Sete pessoas convidadas ao Quatro em Linha, a partir do exemplo C, e uma no
+    tutorial de versão 2, que não pode se misturar com elas.
+
+    O tempo de cada passo é `segundos` vezes a posição dele, para a mediana de cada um
+    ser diferente.
+    """
+    modelo = linhas_de_exemplo()["C"]
+    ordem = ["chegada", "objetivo", "vez", "queda", "bloquear", "empate", "centro",
+             "duas_ameacas", "poderes"]
+
+    def pessoa(resposta: str | None, ate: int, segundos: int, versao: int = 1) -> dict[str, Any]:
+        return modelo | {
+            "nu_versao_tutorial": versao,
+            "co_resposta_convite": resposta,
+            "nu_passo_maximo": ate,
+            "ic_concluido": ate == 9,
+            "js_tempo_passos": {p: segundos * 1000 * (i + 1) for i, p in enumerate(ordem[:ate])},
+        }
+
+    return [
+        pessoa(None, 0, 0),
+        pessoa("recusado", 0, 0),
+        pessoa("aceito", 1, 1),
+        pessoa("aceito", 2, 3),
+        pessoa("aceito", 4, 2),
+        pessoa("aceito", 4, 10),
+        pessoa("aceito", 9, 4),
+        pessoa("aceito", 1, 99, versao=2),
+    ]
+
+
+ESPERADO_DO_GRUPO: list[tuple[str, Tabela]] = [
+    (
+        "o convite, com quem não respondeu, e as versões separadas",
+        [
+            ("quatro", 1, 7, 5, 1, 1, _d("71.4"), 0, 1, _d("20.0")),
+            ("quatro", 2, 1, 1, 0, 0, _d("100.0"), 0, 0, _d("0.0")),
+        ],
+    ),
+    (
+        "em que passo param, já com o nome de quem parou sozinho na sua vez",
+        [
+            ("quatro", 1, "(todas)", 1, 9, "parou aqui", "chegada", 1, _d("20.0")),
+            ("quatro", 1, "(todas)", 2, 9, "parou aqui", "objetivo", 1, _d("20.0")),
+            ("quatro", 1, "(todas)", 4, 9, "parou aqui", "um destes: queda, vez", 2, _d("40.0")),
+            (
+                "quatro", 1, "(todas)", 9, 9, "foi até o fim",
+                "um destes: bloquear, centro, duas_ameacas, empate, poderes", 1, _d("20.0"),
+            ),
+            ("quatro", 2, "(todas)", 1, 9, "parou aqui", "chegada", 1, _d("100.0")),
+        ],
+    ),
+    (
+        "o tempo mediano, e quantos viram cada passo",
+        [
+            # chegada: 1, 2, 3, 4 e 10 s. objetivo: 4, 6, 8 e 20 s, entre dois valores.
+            ("quatro", 1, "(todas)", "1", "chegada", 5, _d("3.0")),
+            ("quatro", 1, "(todas)", "2", "objetivo", 4, _d("7.0")),
+            ("quatro", 1, "(todas)", "3 a 4", "queda", 3, _d("16.0")),
+            ("quatro", 1, "(todas)", "3 a 4", "vez", 3, _d("12.0")),
+            ("quatro", 1, "(todas)", "5 a 9", "bloquear", 1, _d("20.0")),
+            ("quatro", 1, "(todas)", "5 a 9", "centro", 1, _d("28.0")),
+            ("quatro", 1, "(todas)", "5 a 9", "duas_ameacas", 1, _d("32.0")),
+            ("quatro", 1, "(todas)", "5 a 9", "empate", 1, _d("24.0")),
+            ("quatro", 1, "(todas)", "5 a 9", "poderes", 1, _d("36.0")),
+            ("quatro", 2, "(todas)", "1", "chegada", 1, _d("99.0")),
+        ],
+    ),
+]
+
+
+async def _conferir_a_consulta(conexao: AsyncConnection, relatorio: Relatorio) -> None:
+    for condicao, linhas, esperado in (
+        (C_EXEMPLOS, list(linhas_de_exemplo().values()), ESPERADO_DOS_EXEMPLOS),
+        (C_GRUPO, _grupo(), ESPERADO_DO_GRUPO),
+    ):
+        achado = await _rodar_a_consulta(conexao, linhas)
+        # `strict`: um bloco a mais ou a menos no `.sql` é falha, e não um caso a menos.
+        for (nome, tabela), veio in zip(esperado, achado, strict=True):
+            passou = veio == tabela
+            corpo = "".join(f"\n     {' · '.join(str(v) for v in linha)}" for linha in veio)
+            relatorio.anotar(condicao, passou, nome + corpo)
+            if not passou:
+                falta = [linha for linha in tabela if linha not in veio]
+                relatorio.anotar(condicao, False, f"{nome}: faltou {falta}")
+
+
+# ═══════════════════════════════════════════════════════════════════════════
 
 
 async def conferir() -> int:
@@ -211,6 +468,7 @@ async def conferir() -> int:
             # A trava que o banco impõe, e não o script.
             await conexao.execute(text("SET TRANSACTION READ ONLY"))
             await _conferir_reenvio(conexao, relatorio)
+            await _conferir_a_consulta(conexao, relatorio)
     finally:
         await motor.dispose()
     return 0 if relatorio.imprimir() else 1
