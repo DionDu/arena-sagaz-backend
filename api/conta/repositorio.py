@@ -421,7 +421,8 @@ class RepositorioUsuario:
         (tb002), consentimento (tb004), tokens de dispositivo (tb005) e
         preferências de notificação (tb006). E zera o "de quem" do dia do
         aparelho (`log.tb004_aparelho_dia`), que fica sem a pessoa e continua
-        valendo como amostra da adoção.
+        valendo como amostra da adoção, e do uso do tutorial
+        (`log.tb005_uso_tutorial`), pelo mesmo motivo.
 
         **Mantemos `tb003_aceite_legal`** de propósito: é registro de auditoria
         legal (qual versão de termos foi aceita, quando) e **não contém PII** —
@@ -447,6 +448,19 @@ class RepositorioUsuario:
         await self.sessao.execute(
             text(
                 "UPDATE log.tb004_aparelho_dia SET id_usuario = NULL "
+                "WHERE id_usuario = :id"
+            ),
+            {"id": id_usuario},
+        )
+
+        # O uso do tutorial (T056 da spec 015) e o mesmo caso: a pessoa sem FK, a
+        # linha FICA (alguem viu aquele tutorial ate ali) e some so o "de quem".
+        # Um reenvio atrasado do app nao traz a pessoa de volta: so o INSERT do uso
+        # a escreve (`api/tutoriais/repositorio.py`). ⚠️ A tabela e da 0044: esta
+        # versao da API so sobe num banco que ja a tem, senao a exclusao quebra.
+        await self.sessao.execute(
+            text(
+                "UPDATE log.tb005_uso_tutorial SET id_usuario = NULL "
                 "WHERE id_usuario = :id"
             ),
             {"id": id_usuario},
