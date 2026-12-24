@@ -12925,7 +12925,8 @@ que só sobe com conta: o convidado, a resposta que mais interessa, ficava de fo
 
 **A prova no Postgres.** Os testes rodam o upsert num SQLite, com seis trechos trocados. O que é só do
 Postgres (a junção dos JSON, `GREATEST`, `LEAST`) roda no `des` pelo `scripts/conferir_uso_do_tutorial.py`, que
-importa as mesmas expressões e as aplica a duas linhas escritas num `SELECT` só-leitura.
+importa as mesmas expressões e as aplica a duas linhas escritas num `SELECT` só-leitura. Com a `0044` no `des`
+(24/12/2026), o `--transacao-desfeita` do mesmo script roda o upsert inteiro e a exclusão de conta, e desfaz tudo.
 
 **Alternativas recusadas.** *Trocar o `422` da API inteira:* muda a resposta de rotas publicadas sem
 necessidade. *Uma tabela filha para o tempo por passo:* até 20 linhas por uso para uma pergunta só, que
